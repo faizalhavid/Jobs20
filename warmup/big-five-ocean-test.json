@@ -1,0 +1,936 @@
+{
+  "type": "psychological",
+  "title": "Big Five Personality (OCEAN) Workplace Warmup",
+  "description": "Asesmen lima dimensi kepribadian kerja (Openness, Conscientiousness, Extraversion, Agreeableness, Emotional Stability) yang umum digunakan dalam seleksi HRD.",
+  "instructions": "Tentukan seberapa sesuai setiap pernyataan dengan diri Anda di lingkungan kerja. Tidak ada jawaban benar atau salah; pilih yang paling jujur menggambarkan kebiasaan Anda.",
+  "durationMinutes": 15,
+  "scoring": "profile",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Saya senang mencoba pendekatan atau metode baru untuk menyelesaikan pekerjaan rutin.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "openness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "openness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "openness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "openness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "openness",
+          "score": 5
+        }
+      ],
+      "category": "innovation"
+    },
+    {
+      "no": 2,
+      "prompt": "Saya selalu memeriksa ulang pekerjaan saya sebelum menyerahkannya kepada atasan atau klien.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "conscientiousness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "conscientiousness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "conscientiousness",
+          "score": 5
+        }
+      ],
+      "category": "thoroughness"
+    },
+    {
+      "no": 3,
+      "prompt": "Saya merasa bersemangat ketika berdiskusi dan berkolaborasi dengan banyak orang.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "extraversion",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "extraversion",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "extraversion",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "extraversion",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "extraversion",
+          "score": 5
+        }
+      ],
+      "category": "sociability"
+    },
+    {
+      "no": 4,
+      "prompt": "Saya berusaha memahami sudut pandang rekan kerja sebelum memberikan tanggapan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "agreeableness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "agreeableness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "agreeableness",
+          "score": 5
+        }
+      ],
+      "category": "empathy"
+    },
+    {
+      "no": 5,
+      "prompt": "Saya tetap dapat berpikir jernih ketika menghadapi tekanan waktu yang tinggi.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "emotional_stability",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "emotional_stability",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "emotional_stability",
+          "score": 5
+        }
+      ],
+      "category": "composure"
+    },
+    {
+      "no": 6,
+      "prompt": "Saya tertarik mempelajari ide, teknologi, atau sudut pandang di luar bidang utama saya.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "openness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "openness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "openness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "openness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "openness",
+          "score": 5
+        }
+      ],
+      "category": "curiosity"
+    },
+    {
+      "no": 7,
+      "prompt": "Saya membuat rencana kerja yang terstruktur dan menepati tenggat waktu yang disepakati.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "conscientiousness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "conscientiousness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "conscientiousness",
+          "score": 5
+        }
+      ],
+      "category": "organization"
+    },
+    {
+      "no": 8,
+      "prompt": "Saya mudah memulai percakapan dengan rekan kerja baru atau klien yang baru dikenal.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "extraversion",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "extraversion",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "extraversion",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "extraversion",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "extraversion",
+          "score": 5
+        }
+      ],
+      "category": "gregariousness"
+    },
+    {
+      "no": 9,
+      "prompt": "Saya bersedia membantu rekan tim yang kesulitan meskipun di luar tugas utama saya.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "agreeableness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "agreeableness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "agreeableness",
+          "score": 5
+        }
+      ],
+      "category": "cooperation"
+    },
+    {
+      "no": 10,
+      "prompt": "Saya mudah merasa cemas atau khawatir ketika ada perubahan mendadak di pekerjaan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "emotional_stability",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "emotional_stability",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "emotional_stability",
+          "score": 1
+        }
+      ],
+      "category": "stress-tolerance"
+    },
+    {
+      "no": 11,
+      "prompt": "Saya lebih nyaman bekerja dengan cara yang sudah pasti daripada bereksperimen dengan ide baru.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "openness",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "openness",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "openness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "openness",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "openness",
+          "score": 1
+        }
+      ],
+      "category": "adaptability"
+    },
+    {
+      "no": 12,
+      "prompt": "Terkadang saya menunda tugas yang kurang menarik hingga mendekati batas waktu.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "conscientiousness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "conscientiousness",
+          "score": 1
+        }
+      ],
+      "category": "self-discipline"
+    },
+    {
+      "no": 13,
+      "prompt": "Saya lebih memilih bekerja sendiri dalam suasana tenang daripada sering rapat kelompok.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "extraversion",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "extraversion",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "extraversion",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "extraversion",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "extraversion",
+          "score": 1
+        }
+      ],
+      "category": "energy-source"
+    },
+    {
+      "no": 14,
+      "prompt": "Saya lebih mementingkan memenangkan argumen daripada menjaga hubungan baik di tim.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "agreeableness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "agreeableness",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "agreeableness",
+          "score": 1
+        }
+      ],
+      "category": "harmony"
+    },
+    {
+      "no": 15,
+      "prompt": "Ketika mendapat kritik tajam, saya dapat mengelola emosi tanpa bereaksi defensif.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "emotional_stability",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "emotional_stability",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "emotional_stability",
+          "score": 5
+        }
+      ],
+      "category": "resilience"
+    },
+    {
+      "no": 16,
+      "prompt": "Saya sering memunculkan gagasan kreatif ketika menghadapi kebuntuan dalam proyek.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "openness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "openness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "openness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "openness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "openness",
+          "score": 5
+        }
+      ],
+      "category": "creativity"
+    },
+    {
+      "no": 17,
+      "prompt": "Saya menjaga dokumen, file, dan ruang kerja saya tetap rapi agar mudah ditemukan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "conscientiousness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "conscientiousness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "conscientiousness",
+          "score": 5
+        }
+      ],
+      "category": "orderliness"
+    },
+    {
+      "no": 18,
+      "prompt": "Saya percaya diri menyampaikan pendapat di depan forum atau rapat besar.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "extraversion",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "extraversion",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "extraversion",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "extraversion",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "extraversion",
+          "score": 5
+        }
+      ],
+      "category": "assertiveness"
+    },
+    {
+      "no": 19,
+      "prompt": "Saya mudah memercayai niat baik rekan kerja selama tidak ada bukti sebaliknya.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "agreeableness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "agreeableness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "agreeableness",
+          "score": 5
+        }
+      ],
+      "category": "trust"
+    },
+    {
+      "no": 20,
+      "prompt": "Suasana hati saya mudah terpengaruh oleh masalah kecil di tempat kerja.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "emotional_stability",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "emotional_stability",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "emotional_stability",
+          "score": 1
+        }
+      ],
+      "category": "mood-stability"
+    },
+    {
+      "no": 21,
+      "prompt": "Saya kurang menyukai diskusi yang terlalu abstrak atau teoretis.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "openness",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "openness",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "openness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "openness",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "openness",
+          "score": 1
+        }
+      ],
+      "category": "intellect"
+    },
+    {
+      "no": 22,
+      "prompt": "Ketika berkomitmen pada suatu target, saya menyelesaikannya meskipun muncul hambatan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "conscientiousness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "conscientiousness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "conscientiousness",
+          "score": 5
+        }
+      ],
+      "category": "reliability"
+    },
+    {
+      "no": 23,
+      "prompt": "Saya cenderung pendiam saat berada di lingkungan kerja yang belum akrab.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "extraversion",
+          "score": 5
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "extraversion",
+          "score": 4
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "extraversion",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "extraversion",
+          "score": 2
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "extraversion",
+          "score": 1
+        }
+      ],
+      "category": "expressiveness"
+    },
+    {
+      "no": 24,
+      "prompt": "Saya menghargai masukan orang lain bahkan ketika berbeda dari pendapat saya.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "agreeableness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "agreeableness",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "agreeableness",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "agreeableness",
+          "score": 5
+        }
+      ],
+      "category": "humility"
+    },
+    {
+      "no": 25,
+      "prompt": "Saya cepat bangkit dan fokus mencari solusi setelah mengalami kegagalan atau kesalahan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sangat Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 1
+        },
+        {
+          "key": "B",
+          "text": "Tidak Setuju",
+          "trait": "emotional_stability",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Netral",
+          "trait": "emotional_stability",
+          "score": 3
+        },
+        {
+          "key": "D",
+          "text": "Setuju",
+          "trait": "emotional_stability",
+          "score": 4
+        },
+        {
+          "key": "E",
+          "text": "Sangat Setuju",
+          "trait": "emotional_stability",
+          "score": 5
+        }
+      ],
+      "category": "recovery"
+    }
+  ]
+}

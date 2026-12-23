@@ -1,0 +1,40 @@
+{
+  "name": "job20",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Job20 — personal workspace for capturing jobs, tailoring truthful applications, and tracking your pipeline.",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 3000",
+    "build": "next build",
+    "postinstall": "prisma generate",
+    "start": "next start -H 127.0.0.1 -p 3000",
+    "test": "bun test",
+    "spike:fetch": "bun run scripts/spike-fetch-url.ts",
+    "spike:extract": "bun run scripts/spike-extract.ts",
+    "spike:gmail-auth": "bun run scripts/spike-gmail-auth.ts",
+    "spike:gmail-draft": "bun run scripts/spike-gmail-draft.ts",
+    "spike:vision": "bun run scripts/spike-vision.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32",
+    "@neondatabase/serverless": "^1.2.2",
+    "@prisma/adapter-neon": "6.19.0",
+    "@prisma/client": "^6.19.0",
+    "googleapis": "^144.0.0",
+    "next": "^15.3.0",
+    "openai": "^4.100.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "sharp": "^0.35.6",
+    "unpdf": "^3.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "prisma": "^6.19.0",
+    "typescript": "^5.8.0"
+  }
+}

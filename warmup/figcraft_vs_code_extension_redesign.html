@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figcraft VS Code Extension — Native Workspace Redesign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       SEMANTIC VS CODE THEME VARIABLES (Dark Modern, Light Modern, High Contrast)
+       ===================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --vscode-titleBar-activeBackground: #181818;
+      --vscode-titleBar-activeForeground: #cccccc;
+      --vscode-titleBar-border: #2b2b2b;
+      --vscode-activityBar-background: #181818;
+      --vscode-activityBar-foreground: #d7d7d7;
+      --vscode-activityBar-inactiveForeground: #868686;
+      --vscode-activityBar-activeBorder: #0078d4;
+      --vscode-activityBar-border: #2b2b2b;
+      --vscode-sideBar-background: #181818;
+      --vscode-sideBar-foreground: #cccccc;
+      --vscode-sideBar-border: #2b2b2b;
+      --vscode-sideBarSectionHeader-background: #181818;
+      --vscode-sideBarSectionHeader-foreground: #bbbbbb;
+      --vscode-editor-background: #1f1f1f;
+      --vscode-editor-foreground: #d4d4d4;
+      --vscode-editorGroupHeader-tabsBackground: #181818;
+      --vscode-editorGroupHeader-tabsBorder: #2b2b2b;
+      --vscode-tab-activeBackground: #1f1f1f;
+      --vscode-tab-activeForeground: #ffffff;
+      --vscode-tab-activeBorderTop: #0078d4;
+      --vscode-tab-inactiveBackground: #181818;
+      --vscode-tab-inactiveForeground: #9d9d9d;
+      --vscode-breadcrumb-background: #1f1f1f;
+      --vscode-breadcrumb-foreground: #a9a9a9;
+      --vscode-breadcrumb-focusForeground: #ffffff;
+      --vscode-panel-background: #181818;
+      --vscode-panel-border: #2b2b2b;
+      --vscode-panelTitle-activeBorder: #0078d4;
+      --vscode-panelTitle-activeForeground: #ffffff;
+      --vscode-panelTitle-inactiveForeground: #9d9d9d;
+      --vscode-statusBar-background: #181818;
+      --vscode-statusBar-foreground: #cccccc;
+      --vscode-statusBar-border: #2b2b2b;
+      --vscode-statusBarItem-hoverBackground: rgba(255, 255, 255, 0.12);
+      --vscode-input-background: #313131;
+      --vscode-input-foreground: #cccccc;
+      --vscode-input-border: #3c3c3c;
+      --vscode-button-background: #0078d4;
+      --vscode-button-hoverBackground: #026ec1;
+      --vscode-button-foreground: #ffffff;
+      --vscode-button-secondaryBackground: #313131;
+      --vscode-button-secondaryHoverBackground: #3c3c3c;
+      --vscode-button-secondaryForeground: #cccccc;
+      --vscode-list-hoverBackground: #2a2d2e;
+      --vscode-list-activeSelectionBackground: #04395e;
+      --vscode-list-activeSelectionForeground: #ffffff;
+      --vscode-badge-background: #2b2b2b;
+      --vscode-badge-foreground: #cccccc;
+      --vscode-descriptionForeground: #8b949e;
+      --vscode-border: #2b2b2b;
+      --vscode-focusBorder: #0078d4;
+      --vscode-canvas-bg: #141414;
+      --vscode-canvas-dot: #262626;
+      --vscode-widget-shadow: rgba(0, 0, 0, 0.45);
+      /* Syntax highlighting tokens */
+      --syn-comment: #6a9955;
+      --syn-keyword: #569cd6;
+      --syn-selector: #d7ba7d;
+      --syn-prop: #9cdcfe;
+      --syn-string: #ce9178;
+      --syn-number: #b5cea8;
+      --syn-punct: #d4d4d4;
+      --syn-tag: #4ec9b0;
+      --status-connected: #3fb950;
+      --selection-blue: #0d99ff;
+      --measure-pink: #f14c4c;
+    }
+
+    [data-theme="light"] {
+      --vscode-titleBar-activeBackground: #f8f8f8;
+      --vscode-titleBar-activeForeground: #3b3b3b;
+      --vscode-titleBar-border: #e5e5e5;
+      --vscode-activityBar-background: #f8f8f8;
+      --vscode-activityBar-foreground: #1f1f1f;
+      --vscode-activityBar-inactiveForeground: #616161;
+      --vscode-activityBar-activeBorder: #005fb8;
+      --vscode-activityBar-border: #e5e5e5;
+      --vscode-sideBar-background: #f8f8f8;
+      --vscode-sideBar-foreground: #3b3b3b;
+      --vscode-sideBar-border: #e5e5e5;
+      --vscode-sideBarSectionHeader-background: #f8f8f8;
+      --vscode-sideBarSectionHeader-foreground: #3b3b3b;
+      --vscode-editor-background: #ffffff;
+      --vscode-editor-foreground: #3b3b3b;
+      --vscode-editorGroupHeader-tabsBackground: #f8f8f8;
+      --vscode-editorGroupHeader-tabsBorder: #e5e5e5;
+      --vscode-tab-activeBackground: #ffffff;
+      --vscode-tab-activeForeground: #1f1f1f;
+      --vscode-tab-activeBorderTop: #005fb8;
+      --vscode-tab-inactiveBackground: #f8f8f8;
+      --vscode-tab-inactiveForeground: #616161;
+      --vscode-breadcrumb-background: #ffffff;
+      --vscode-breadcrumb-foreground: #616161;
+      --vscode-breadcrumb-focusForeground: #1f1f1f;
+      --vscode-panel-background: #f8f8f8;
+      --vscode-panel-border: #e5e5e5;
+      --vscode-panelTitle-activeBorder: #005fb8;
+      --vscode-panelTitle-activeForeground: #1f1f1f;
+      --vscode-panelTitle-inactiveForeground: #616161;
+      --vscode-statusBar-background: #f8f8f8;
+      --vscode-statusBar-foreground: #3b3b3b;
+      --vscode-statusBar-border: #e5e5e5;
+      --vscode-statusBarItem-hoverBackground: rgba(0, 0, 0, 0.08);
+      --vscode-input-background: #ffffff;
+      --vscode-input-foreground: #3b3b3b;
+      --vscode-input-border: #cecece;
+      --vscode-button-background: #005fb8;
+      --vscode-button-hoverBackground: #0258a8;
+      --vscode-button-foreground: #ffffff;
+      --vscode-button-secondaryBackground: #e5e5e5;
+      --vscode-button-secondaryHoverBackground: #d6d6d6;
+      --vscode-button-secondaryForeground: #1f1f1f;
+      --vscode-list-hoverBackground: #f2f2f2;
+      --vscode-list-activeSelectionBackground: #e8e8e8;
+      --vscode-list-activeSelectionForeground: #000000;
+      --vscode-badge-background: #e5e5e5;
+      --vscode-badge-foreground: #3b3b3b;
+      --vscode-descriptionForeground: #6b7280;
+      --vscode-border: #e5e5e5;
+      --vscode-focusBorder: #005fb8;
+      --vscode-canvas-bg: #eef0f3;
+      --vscode-canvas-dot: #d6dbe1;
+      --vscode-widget-shadow: rgba(0, 0, 0, 0.14);
+      /* Syntax highlighting tokens */
+      --syn-comment: #008000;
+      --syn-keyword: #0000ff;
+      --syn-selector: #800000;
+      --syn-prop: #0451a5;
+      --syn-string: #a31515;
+      --syn-number: #098658;
+      --syn-punct: #3b3b3b;
+      --syn-tag: #267f99;
+      --status-connected: #1a7f37;
+      --selection-blue: #0066cc;
+      --measure-pink: #d1242f;
+    }
+
+    [data-theme="hc"] {
+      --vscode-titleBar-activeBackground: #000000;
+      --vscode-titleBar-activeForeground: #ffffff;
+      --vscode-titleBar-border: #6fc3df;
+      --vscode-activityBar-background: #000000;
+      --vscode-activityBar-foreground: #ffffff;
+      --vscode-activityBar-inactiveForeground: #ffffff;
+      --vscode-activityBar-activeBorder: #f38518;
+      --vscode-activityBar-border: #6fc3df;
+      --vscode-sideBar-background: #000000;
+      --vscode-sideBar-foreground: #ffffff;
+      --vscode-sideBar-border: #6fc3df;
+      --vscode-sideBarSectionHeader-background: #000000;
+      --vscode-sideBarSectionHeader-foreground: #ffffff;
+      --vscode-editor-background: #000000;
+      --vscode-editor-foreground: #ffffff;
+      --vscode-editorGroupHeader-tabsBackground: #000000;
+      --vscode-editorGroupHeader-tabsBorder: #6fc3df;
+      --vscode-tab-activeBackground: #000000;
+      --vscode-tab-activeForeground: #ffffff;
+      --vscode-tab-activeBorderTop: #f38518;
+      --vscode-tab-inactiveBackground: #000000;
+      --vscode-tab-inactiveForeground: #ffffff;
+      --vscode-breadcrumb-background: #000000;
+      --vscode-breadcrumb-foreground: #ffffff;
+      --vscode-breadcrumb-focusForeground: #f38518;
+      --vscode-panel-background: #000000;
+      --vscode-panel-border: #6fc3df;
+      --vscode-panelTitle-activeBorder: #f38518;
+      --vscode-panelTitle-activeForeground: #ffffff;
+      --vscode-panelTitle-inactiveForeground: #ffffff;
+      --vscode-statusBar-background: #000000;
+      --vscode-statusBar-foreground: #ffffff;
+      --vscode-statusBar-border: #6fc3df;
+      --vscode-statusBarItem-hoverBackground: rgba(255, 255, 255, 0.2);
+      --vscode-input-background: #000000;
+      --vscode-input-foreground: #ffffff;
+      --vscode-input-border: #6fc3df;
+      --vscode-button-background: #0e639c;
+      --vscode-button-hoverBackground: #1177bb;
+      --vscode-button-foreground: #ffffff;
+      --vscode-button-secondaryBackground: #000000;
+      --vscode-button-secondaryHoverBackground: #1a1a1a;
+      --vscode-button-secondaryForeground: #ffffff;
+      --vscode-list-hoverBackground: #111111;
+      --vscode-list-activeSelectionBackground: #000000;
+      --vscode-list-activeSelectionForeground: #f38518;
+      --vscode-badge-background: #000000;
+      --vscode-badge-foreground: #ffffff;
+      --vscode-descriptionForeground: #d0d0d0;
+      --vscode-border: #6fc3df;
+      --vscode-focusBorder: #f38518;
+      --vscode-canvas-bg: #050505;
+      --vscode-canvas-dot: #2e4a57;
+      --vscode-widget-shadow: rgba(0, 0, 0, 0.8);
+      --syn-comment: #7ca668;
+      --syn-keyword: #569cd6;
+      --syn-selector: #ffd700;
+      --syn-prop: #9cdcfe;
+      --syn-string: #ce9178;
+      --syn-number: #b5cea8;
+      --syn-punct: #ffffff;
+      --syn-tag: #4ec9b0;
+      --status-connected: #89d185;
+      --selection-blue: #f38518;
+      --measure-pink: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      background: var(--vscode-editor-background);
+      color: var(--vscode-editor-foreground);
+      user-select: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 1px solid var(--vscode-focusBorder);
+      outline-offset: -1px;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.35);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(128, 128, 128, 0.55);
+    }
+
+    /* =====================================================================
+       WORKBENCH SHELL
+       ===================================================================== */
+    .workbench {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Titlebar */
+    .titlebar {
+      height: 34px;
+      min-height: 34px;
+      background: var(--vscode-titleBar-activeBackground);
+      color: var(--vscode-titleBar-activeForeground);
+      border-bottom: 1px solid var(--vscode-titleBar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 12px;
+      z-index: 40;
+    }
+
+    .titlebar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .window-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .dot-close { background: #ff5f57; }
+    .dot-min { background: #febc2e; }
+    .dot-max { background: #28c840; }
+
+    .titlebar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--vscode-titleBar-activeForeground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .command-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--vscode-border);
+      background: rgba(128, 128, 128, 0.08);
+      font-size: 11.5px;
+      color: var(--vscode-titleBar-activeForeground);
+    }
+
+    .titlebar-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tb-icon-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--vscode-titleBar-activeForeground);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .tb-icon-btn:hover {
+      background: rgba(128, 128, 128, 0.2);
+    }
+    .tb-icon-btn.active {
+      color: var(--vscode-focusBorder);
+      background: rgba(0, 120, 212, 0.14);
+    }
+
+    .theme-select {
+      background: var(--vscode-input-background);
+      color: var(--vscode-input-foreground);
+      border: 1px solid var(--vscode-input-border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 6px;
+      font-family: inherit;
+    }
+
+    /* Main Middle Area */
+    .main-area {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Activity Bar */
+    .activity-bar {
+      width: 48px;
+      min-width: 48px;
+      background: var(--vscode-activityBar-background);
+      border-right: 1px solid var(--vscode-activityBar-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 0;
+      z-index: 20;
+    }
+
+    .activity-group {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .activity-btn {
+      width: 48px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--vscode-activityBar-inactiveForeground);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.12s;
+    }
+    .activity-btn:hover {
+      color: var(--vscode-activityBar-foreground);
+    }
+    .activity-btn.active {
+      color: var(--vscode-activityBar-foreground);
+    }
+    .activity-btn.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--vscode-activityBar-activeBorder);
+    }
+
+    .activity-status-dot {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-connected);
+      border: 1.5px solid var(--vscode-activityBar-background);
+    }
+
+    /* Primary Sidebar */
+    .sidebar {
+      width: 268px;
+      min-width: 200px;
+      max-width: 440px;
+      background: var(--vscode-sideBar-background);
+      color: var(--vscode-sideBar-foreground);
+      border-right: 1px solid var(--vscode-sideBar-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sidebar.hidden {
+      display: none;
+    }
+
+    .sidebar-header {
+      height: 35px;
+      min-height: 35px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--vscode-sideBarSectionHeader-foreground);
+      border-bottom: 1px solid var(--vscode-border);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .acc-section {
+      border-bottom: 1px solid var(--vscode-border);
+    }
+    .acc-header {
+      width: 100%;
+      height: 26px;
+      padding: 0 8px;
+      background: var(--vscode-sideBarSectionHeader-background);
+      border: none;
+      color: var(--vscode-sideBarSectionHeader-foreground);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-header:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .acc-body {
+      padding: 4px 0 8px;
+    }
+    .acc-section.collapsed .acc-body {
+      display: none;
+    }
+    .acc-section.collapsed .acc-chevron {
+      transform: rotate(-90deg);
+    }
+    .acc-chevron {
+      transition: transform 0.15s ease;
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+
+    .search-box-wrap {
+      padding: 4px 10px 8px;
+    }
+    .search-input {
+      width: 100%;
+      height: 24px;
+      padding: 0 8px 0 24px;
+      font-size: 11.5px;
+      background: var(--vscode-input-background);
+      color: var(--vscode-input-foreground);
+      border: 1px solid var(--vscode-input-border);
+      border-radius: 3px;
+      font-family: inherit;
+    }
+    .search-wrap-rel {
+      position: relative;
+    }
+    .search-wrap-rel svg {
+      position: absolute;
+      left: 7px;
+      top: 5px;
+      color: var(--vscode-descriptionForeground);
+      pointer-events: none;
+    }
+
+    /* Layer Tree */
+    .tree-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 23px;
+      padding-right: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--vscode-sideBar-foreground);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid transparent;
+    }
+    .tree-item:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .tree-item.selected {
+      background: var(--vscode-list-activeSelectionBackground);
+      color: var(--vscode-list-activeSelectionForeground);
+    }
+    [data-theme="hc"] .tree-item.selected {
+      border-color: #f38518;
+    }
+    .tree-tag {
+      font-size: 9.5px;
+      padding: 0 4px;
+      border-radius: 2px;
+      background: rgba(128, 128, 128, 0.16);
+      color: var(--vscode-descriptionForeground);
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .ready-pill {
+      font-size: 9.5px;
+      padding: 1px 4px;
+      border-radius: 2px;
+      background: rgba(63, 185, 80, 0.15);
+      color: var(--status-connected);
+      font-weight: 500;
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Token Row */
+    .token-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 11.5px;
+      gap: 8px;
+    }
+    .token-row:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .token-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      flex-shrink: 0;
+    }
+    .token-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .token-hex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--vscode-descriptionForeground);
+      flex-shrink: 0;
+    }
+
+    /* Connection Card */
+    .conn-card {
+      padding: 6px 12px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .conn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(63, 185, 80, 0.14);
+      color: var(--status-connected);
+      font-weight: 600;
+    }
+    .status-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-connected);
+    }
+
+    .vscode-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .vscode-btn-primary {
+      background: var(--vscode-button-background);
+      color: var(--vscode-button-foreground);
+    }
+    .vscode-btn-primary:hover {
+      background: var(--vscode-button-hoverBackground);
+    }
+    .vscode-btn-secondary {
+      background: var(--vscode-button-secondaryBackground);
+      color: var(--vscode-button-secondaryForeground);
+      border-color: var(--vscode-border);
+    }
+    .vscode-btn-secondary:hover {
+      background: var(--vscode-button-secondaryHoverBackground);
+    }
+    .vscode-btn-ghost {
+      background: transparent;
+      color: var(--vscode-editor-foreground);
+    }
+    .vscode-btn-ghost:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .vscode-btn-sm {
+      padding: 2px 7px;
+      font-size: 11px;
+    }
+
+    /* Resize Handles */
+    .resizer-v {
+      width: 4px;
+      cursor: col-resize;
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 15;
+    }
+    .resizer-v:hover,
+    .resizer-v.dragging {
+      background: var(--vscode-focusBorder);
+    }
+    .resizer-h {
+      height: 4px;
+      cursor: row-resize;
+      background: transparent;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 15;
+    }
+    .resizer-h:hover,
+    .resizer-h.dragging {
+      background: var(--vscode-focusBorder);
+    }
+
+    /* =====================================================================
+       CENTER COLUMN: EDITOR + BOTTOM PANEL
+       ===================================================================== */
+    .center-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .editor-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 180px;
+      background: var(--vscode-editor-background);
+      overflow: hidden;
+    }
+
+    /* Tabs */
+    .editor-tabs {
+      height: 35px;
+      min-height: 35px;
+      background: var(--vscode-editorGroupHeader-tabsBackground);
+      border-bottom: 1px solid var(--vscode-editorGroupHeader-tabsBorder);
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+    }
+    .editor-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      font-size: 12px;
+      background: var(--vscode-tab-inactiveBackground);
+      color: var(--vscode-tab-inactiveForeground);
+      border-right: 1px solid var(--vscode-border);
+      border-top: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .editor-tab.active {
+      background: var(--vscode-tab-activeBackground);
+      color: var(--vscode-tab-activeForeground);
+      border-top-color: var(--vscode-tab-activeBorderTop);
+    }
+    .editor-tab:hover:not(.active) {
+      background: var(--vscode-list-hoverBackground);
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb-bar {
+      height: 24px;
+      min-height: 24px;
+      background: var(--vscode-breadcrumb-background);
+      border-bottom: 1px solid var(--vscode-border);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 12px;
+      font-size: 11.5px;
+      color: var(--vscode-breadcrumb-foreground);
+      overflow-x: auto;
+    }
+    .crumb {
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .crumb:hover {
+      background: var(--vscode-list-hoverBackground);
+      color: var(--vscode-breadcrumb-focusForeground);
+    }
+    .crumb.current {
+      color: var(--vscode-breadcrumb-focusForeground);
+      font-weight: 500;
+    }
+    .crumb-sep {
+      opacity: 0.55;
+      font-size: 10px;
+    }
+
+    /* Slim Canvas Action Toolbar */
+    .canvas-toolbar {
+      height: 36px;
+      min-height: 36px;
+      background: var(--vscode-editor-background);
+      border-bottom: 1px solid var(--vscode-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .toolbar-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--vscode-border);
+      margin: 0 4px;
+    }
+    .tool-btn {
+      height: 24px;
+      padding: 0 7px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--vscode-editor-foreground);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .tool-btn:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .tool-btn.active {
+      background: rgba(0, 120, 212, 0.16);
+      border-color: var(--vscode-focusBorder);
+      color: var(--vscode-tab-activeForeground);
+    }
+    .zoom-readout {
+      min-width: 44px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    /* Interactive Canvas Viewport */
+    .canvas-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--vscode-canvas-bg);
+      background-image: radial-gradient(var(--vscode-canvas-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-viewport.panning-mode {
+      cursor: grab;
+    }
+    .canvas-viewport.is-panning {
+      cursor: grabbing;
+    }
+
+    .canvas-stage {
+      position: absolute;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      will-change: transform;
+    }
+    .canvas-stage.no-transition {
+      transition: none;
+    }
+
+    /* Floating frame label above artboard */
+    .frame-top-label {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--vscode-descriptionForeground);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .frame-top-label strong {
+      color: var(--vscode-editor-foreground);
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       TECH.20 MOBILE FRAME (Exact Design from Original Screenshot)
+       ===================================================================== */
+    .tech20-frame {
+      width: 350px;
+      background: #FFFFFF;
+      color: #172D28;
+      border-radius: 6px;
+      box-shadow: 0 18px 48px var(--vscode-widget-shadow), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: visible;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .canvas-layer {
+      position: relative;
+      cursor: pointer;
+      outline: 1px solid transparent;
+      transition: outline-color 0.1s;
+    }
+    .canvas-layer:hover {
+      outline: 1px solid rgba(13, 153, 255, 0.65);
+    }
+    .canvas-layer.selected {
+      outline: 1.5px solid var(--selection-blue) !important;
+      z-index: 5;
+    }
+    .layer-dim-pill {
+      display: none;
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--selection-blue);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .canvas-layer.selected > .layer-dim-pill {
+      display: block;
+    }
+
+    /* Corner resize handles on selected layer */
+    .layer-handle {
+      display: none;
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border: 1.5px solid var(--selection-blue);
+      z-index: 21;
+      pointer-events: none;
+    }
+    .canvas-layer.selected > .layer-handle {
+      display: block;
+    }
+    .lh-tl { top: -3px; left: -3px; }
+    .lh-tr { top: -3px; right: -3px; }
+    .lh-bl { bottom: -3px; left: -3px; }
+    .lh-br { bottom: -3px; right: -3px; }
+
+    /* Prototype badges */
+    .proto-badge {
+      display: none;
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #0d99ff;
+      color: #fff;
+      font-size: 9px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(13, 153, 255, 0.5);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .canvas-viewport.show-proto .proto-badge {
+      display: flex;
+    }
+
+    /* Measure overlays */
+    .measure-line {
+      display: none;
+      position: absolute;
+      background: var(--measure-pink);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .canvas-viewport.show-measure .measure-line {
+      display: block;
+    }
+
+    /* Tech20 Inner Elements */
+    .t20-topbar {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #f0f1ee;
+    }
+    .t20-logo {
+      font-size: 13px;
+      font-weight: 700;
+      color: #172D28;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .t20-logo-mark {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #172D28;
+      border-radius: 2px;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 1px;
+      gap: 1px;
+    }
+    .t20-logo-mark span {
+      background: #172D28;
+      display: block;
+    }
+    .t20-diagram-wrap {
+      padding: 16px 16px 12px;
+      background: #F6F7F2;
+    }
+    .t20-diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid #C2C8C5;
+      background: #FFFFFF;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .t20-col-head {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #424846;
+      border-right: 1px solid #C2C8C5;
+      border-bottom: 1px solid #C2C8C5;
+      background: #FFFFFF;
+    }
+    .t20-col-head:last-child {
+      border-right: none;
+    }
+    .t20-col-head.active {
+      background: #172D28;
+      color: #FFFFFF;
+    }
+    .t20-bar-col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #D9DAD6;
+    }
+    .t20-bar-col:last-child {
+      border-right: none;
+    }
+    .t20-cell {
+      height: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .t20-copy {
+      padding: 18px 18px 14px;
+    }
+    .t20-headline {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      line-height: 1.18;
+      font-weight: 600;
+      color: #172D28;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+    .t20-body {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #424846;
+    }
+    .t20-actions {
+      padding: 4px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .t20-btn-primary {
+      height: 36px;
+      border-radius: 5px;
+      background: #172D28;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .t20-btn-secondary {
+      height: 36px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      color: #172D28;
+      border: 1px solid #C2C8C5;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .t20-link {
+      font-size: 10.5px;
+      color: #172D28;
+      text-decoration: underline;
+      text-align: center;
+      padding: 4px 0;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* Canvas Bottom-Left Floating Pill */
+    .canvas-info-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: var(--vscode-sideBar-background);
+      border: 1px solid var(--vscode-border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--vscode-descriptionForeground);
+      box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       BOTTOM PANEL: CODE INSPECTOR & AI PROMPT PACK
+       ===================================================================== */
+    .bottom-panel {
+      height: 270px;
+      min-height: 120px;
+      max-height: 620px;
+      background: var(--vscode-panel-background);
+      border-top: 1px solid var(--vscode-panel-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .bottom-panel.hidden {
+      display: none;
+    }
+    .bottom-panel.maximized {
+      height: 68vh !important;
+      max-height: 80vh !important;
+    }
+
+    .panel-header {
+      height: 34px;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--vscode-panel-border);
+    }
+    .panel-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 100%;
+    }
+    .panel-tab {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--vscode-panelTitle-inactiveForeground);
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+    .panel-tab:hover {
+      color: var(--vscode-panelTitle-activeForeground);
+    }
+    .panel-tab.active {
+      color: var(--vscode-panelTitle-activeForeground);
+      border-bottom-color: var(--vscode-panelTitle-activeBorder);
+    }
+    .panel-content {
+      flex: 1;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+    }
+    .panel-content.active {
+      display: flex;
+    }
+
+    /* Code Inspector Toolbar & Accordions */
+    .ci-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--vscode-border);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ci-accordion {
+      border-bottom: 1px solid var(--vscode-border);
+    }
+    .ci-acc-head {
+      height: 28px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      background: rgba(128, 128, 128, 0.05);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .ci-acc-head:hover {
+      background: var(--vscode-list-hoverBackground);
+    }
+    .ci-acc-body {
+      background: var(--vscode-editor-background);
+      overflow-x: auto;
+      user-select: text;
+    }
+    .ci-accordion.collapsed .ci-acc-body {
+      display: none;
+    }
+    .ci-accordion.collapsed .acc-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .code-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+    }
+    .code-table td.ln {
+      width: 40px;
+      text-align: right;
+      padding: 0 10px 0 8px;
+      color: var(--vscode-descriptionForeground);
+      opacity: 0.65;
+      user-select: none;
+      vertical-align: top;
+      border-right: 1px solid rgba(128, 128, 128, 0.14);
+    }
+    .code-table td.code-line {
+      padding: 0 12px;
+      white-space: pre;
+    }
+    .wrap-enabled .code-table td.code-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-com { color: var(--syn-comment); }
+    .tok-kw { color: var(--syn-keyword); }
+    .tok-sel { color: var(--syn-selector); }
+    .tok-prop { color: var(--syn-prop); }
+    .tok-str { color: var(--syn-string); }
+    .tok-num { color: var(--syn-number); }
+    .tok-tag { color: var(--syn-tag); }
+
+    /* AI Prompt Pack UI */
+    .prompt-grid {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 10px;
+    }
+    .prompt-card {
+      border: 1px solid var(--vscode-border);
+      border-radius: 5px;
+      background: var(--vscode-editor-background);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prompt-card-head {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--vscode-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(128, 128, 128, 0.05);
+    }
+    .prompt-card-body {
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--vscode-editor-foreground);
+      white-space: pre-wrap;
+      user-select: text;
+    }
+    .ctx-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid var(--vscode-border);
+      background: transparent;
+      color: var(--vscode-descriptionForeground);
+      cursor: pointer;
+    }
+    .ctx-pill.active {
+      border-color: var(--vscode-focusBorder);
+      background: rgba(0, 120, 212, 0.16);
+      color: var(--vscode-tab-activeForeground);
+    }
+
+    /* =====================================================================
+       SECONDARY SIDEBAR (RIGHT) — UNIFIED FIGCRAFT INSPECTOR
+       ===================================================================== */
+    .right-sidebar {
+      width: 288px;
+      min-width: 220px;
+      max-width: 440px;
+      background: var(--vscode-sideBar-background);
+      color: var(--vscode-sideBar-foreground);
+      border-left: 1px solid var(--vscode-sideBar-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .right-sidebar.hidden {
+      display: none;
+    }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px 10px;
+      gap: 4px;
+      border-bottom: 1px solid var(--vscode-border);
+    }
+    .seg-tab {
+      height: 24px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--vscode-descriptionForeground);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .seg-tab.active {
+      background: var(--vscode-editor-background);
+      border-color: var(--vscode-border);
+      color: var(--vscode-tab-activeForeground);
+    }
+
+    .insp-pane {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insp-pane.active {
+      display: flex;
+    }
+
+    .insp-card {
+      border-bottom: 1px solid var(--vscode-border);
+      padding-bottom: 12px;
+    }
+    .insp-card:last-child {
+      border-bottom: none;
+    }
+    .insp-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--vscode-descriptionForeground);
+      margin-bottom: 8px;
+    }
+    .dim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .dim-field {
+      display: flex;
+      align-items: center;
+      background: var(--vscode-input-background);
+      border: 1px solid var(--vscode-input-border);
+      border-radius: 3px;
+      height: 24px;
+      padding: 0 7px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .dim-field span.k {
+      color: var(--vscode-descriptionForeground);
+      margin-right: 6px;
+      font-size: 10px;
+    }
+    .dim-field span.v {
+      color: var(--vscode-input-foreground);
+      flex: 1;
+      text-align: right;
+    }
+
+    .token-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border: 1px solid var(--vscode-border);
+      border-radius: 4px;
+      background: var(--vscode-editor-background);
+      font-size: 11px;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    .token-chip:hover {
+      border-color: var(--vscode-focusBorder);
+    }
+
+    .comment-item {
+      padding: 8px;
+      border: 1px solid var(--vscode-border);
+      border-radius: 5px;
+      background: var(--vscode-editor-background);
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .comment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--vscode-descriptionForeground);
+      margin-bottom: 4px;
+    }
+
+    /* =====================================================================
+       STATUS BAR
+       ===================================================================== */
+    .status-bar {
+      height: 24px;
+      min-height: 24px;
+      background: var(--vscode-statusBar-background);
+      color: var(--vscode-statusBar-foreground);
+      border-top: 1px solid var(--vscode-statusBar-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 11px;
+      z-index: 40;
+      position: relative;
+    }
+    .sb-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 100%;
+    }
+    .sb-item {
+      height: 100%;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .sb-item:hover {
+      background: var(--vscode-statusBarItem-hoverBackground);
+    }
+
+    /* Connection Popover */
+    .conn-popover {
+      display: none;
+      position: fixed;
+      left: 60px;
+      bottom: 30px;
+      width: 280px;
+      background: var(--vscode-sideBar-background);
+      border: 1px solid var(--vscode-border);
+      border-radius: 6px;
+      box-shadow: 0 12px 32px var(--vscode-widget-shadow);
+      padding: 12px;
+      z-index: 100;
+    }
+    .conn-popover.open {
+      display: block;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 34px;
+      background: var(--vscode-sideBar-background);
+      color: var(--vscode-editor-foreground);
+      border: 1px solid var(--vscode-focusBorder);
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-size: 12px;
+      box-shadow: 0 8px 24px var(--vscode-widget-shadow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Focus Mode Badge */
+    .focus-banner {
+      display: none;
+      position: fixed;
+      top: 44px;
+      right: 16px;
+      background: var(--vscode-sideBar-background);
+      border: 1px solid var(--vscode-focusBorder);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      align-items: center;
+      gap: 8px;
+      z-index: 90;
+      box-shadow: 0 6px 20px var(--vscode-widget-shadow);
+    }
+    body.focus-mode .focus-banner {
+      display: inline-flex;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar, .right-sidebar {
+        width: 220px;
+        min-width: 180px;
+      }
+      .titlebar-center .command-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="workbench">
+    <!-- ==================== TITLEBAR ==================== -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <div class="window-dots" aria-hidden="true">
+          <span class="window-dot dot-close"></span>
+          <span class="window-dot dot-min"></span>
+          <span class="window-dot dot-max"></span>
+        </div>
+        <span style="font-weight: 500; opacity: 0.9;">nextjs-tailwind-demo</span>
+      </div>
+
+      <div class="titlebar-center">
+        <div class="command-pill">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="7" cy="7" r="4.5"></circle>
+            <path d="M10.5 10.5L14 14"></path>
+          </svg>
+          <span>nextjs-tailwind-demo — Visual Studio Code</span>
+        </div>
+      </div>
+
+      <div class="titlebar-right">
+        <button class="tb-icon-btn active" id="btnToggleLeft" title="Toggle Primary Sidebar (Ctrl+B)" aria-label="Toggle Primary Sidebar">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11zM6 2v12h6.5a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H6z"/>
+          </svg>
+        </button>
+        <button class="tb-icon-btn active" id="btnToggleBottom" title="Toggle Bottom Panel (Ctrl+J)" aria-label="Toggle Bottom Panel">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11zM3 10v3.5a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5V10H3z"/>
+          </svg>
+        </button>
+        <button class="tb-icon-btn active" id="btnToggleRight" title="Toggle Secondary Sidebar / Inspector" aria-label="Toggle Secondary Sidebar">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M2 2.5A1.5 1.5 0 0 1 3.5 1h9A1.5 1.5 0 0 1 14 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-11zM10 2H3.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5H10V2z"/>
+          </svg>
+        </button>
+        <button class="tb-icon-btn" id="btnFocusTitle" title="Focus Mode (Shift+F)" aria-label="Toggle Focus Mode">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M2 5.5V2.5h3M11 2.5h3v3M14 10.5v3h-3M5 13.5H2v-3"/>
+          </svg>
+        </button>
+        <select class="theme-select" id="themeSwitcher" title="Switch VS Code Color Theme" aria-label="Theme Switcher">
+          <option value="dark">Dark Modern</option>
+          <option value="light">Light Modern</option>
+          <option value="hc">High Contrast</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-area">
+      <!-- Activity Bar -->
+      <nav class="activity-bar" aria-label="Activity Bar">
+        <div class="activity-group">
+          <button class="activity-btn" title="Explorer (Ctrl+Shift+E)" aria-label="Explorer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4 4h6l2 2h8v14H4V4z"/>
+            </svg>
+          </button>
+          <button class="activity-btn" title="Search (Ctrl+Shift+F)" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/>
+            </svg>
+          </button>
+          <button class="activity-btn" title="Source Control (Ctrl+Shift+G)" aria-label="Source Control">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/>
+              <path d="M6 8.5v7M18 8.5c0 4-4 5-12 5"/>
+            </svg>
+          </button>
+          <button class="activity-btn" title="Extensions (Ctrl+Shift+X)" aria-label="Extensions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/>
+              <rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>
+            </svg>
+          </button>
+          <!-- Active Figcraft Icon -->
+          <button class="activity-btn active" title="Figcraft Workspace (Connected)" aria-label="Figcraft">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M9 3h6v6H9zM9 9h6v6H9zM9 15h3a3 3 0 1 1 0 6 3 3 0 0 1-3-3v-3z"/>
+              <circle cx="18" cy="12" r="2.8" fill="currentColor" opacity="0.25"/>
+              <path d="M6 3h3v6H6a3 3 0 0 1 0-6zM6 9h3v6H6a3 3 0 0 1 0-6z"/>
+            </svg>
+            <span class="activity-status-dot" title="MCP Connected"></span>
+          </button>
+        </div>
+
+        <div class="activity-group">
+          <button class="activity-btn" title="Settings" aria-label="Settings">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- PRIMARY SIDEBAR (LEFT): Navigation & Resources -->
+      <aside class="sidebar" id="leftSidebar">
+        <div class="sidebar-header">
+          <span>Figcraft</span>
+          <div style="display:flex; gap:2px;">
+            <button class="tb-icon-btn" id="btnRefreshSidebar" title="Refresh Design Tree">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7M13.5 2v3h-3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll">
+          <!-- Design Browser -->
+          <div class="acc-section" id="secBrowser">
+            <button class="acc-header" data-acc="secBrowser">
+              <span class="acc-chevron"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 6L8 9.5 11.5 6H4.5z"/></svg></span>
+              Design Browser
+            </button>
+            <div class="acc-body">
+              <div class="search-box-wrap">
+                <div class="search-wrap-rel">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+                  </svg>
+                  <input type="text" class="search-input" id="layerSearch" placeholder="Filter frames & layers..." />
+                </div>
+              </div>
+              <div id="layerTree"></div>
+            </div>
+          </div>
+
+          <!-- Design System Tokens -->
+          <div class="acc-section" id="secTokens">
+            <button class="acc-header" data-acc="secTokens">
+              <span class="acc-chevron"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 6L8 9.5 11.5 6H4.5z"/></svg></span>
+              Design System Tokens
+            </button>
+            <div class="acc-body" id="tokensList"></div>
+          </div>
+
+          <!-- MCP & Plugin Connection -->
+          <div class="acc-section" id="secConn">
+            <button class="acc-header" data-acc="secConn">
+              <span class="acc-chevron"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 6L8 9.5 11.5 6H4.5z"/></svg></span>
+              MCP &amp; Plugin Connection
+            </button>
+            <div class="acc-body">
+              <div class="conn-card">
+                <div class="conn-row">
+                  <span style="color: var(--vscode-descriptionForeground);">Status</span>
+                  <span class="status-badge"><span class="status-badge-dot"></span>Connected</span>
+                </div>
+                <div class="conn-row">
+                  <span style="color: var(--vscode-descriptionForeground);">FigCraft MCP</span>
+                  <span class="mono" style="font-size:10.5px;">27 tools (ready)</span>
+                </div>
+                <div class="conn-row">
+                  <span style="color: var(--vscode-descriptionForeground);">Figma Plugin</span>
+                  <span style="color:var(--status-connected); font-weight:500;">Synced</span>
+                </div>
+                <div style="display:flex; gap:6px; margin-top:4px;">
+                  <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" style="flex:1;" id="btnReconnect">Reconnect</button>
+                  <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" style="flex:1;" id="btnManageTools">Manage Tools</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="resizer-v" id="resizerLeft" title="Resize Primary Sidebar"></div>
+
+      <!-- CENTER COLUMN: EDITOR CANVAS + BOTTOM PANEL -->
+      <div class="center-col">
+        <main class="editor-area">
+          <!-- Editor Tabs -->
+          <div class="editor-tabs" role="tablist">
+            <div class="editor-tab active" role="tab" aria-selected="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="color: var(--selection-blue);">
+                <rect x="2" y="2" width="12" height="12" rx="2"/><path d="M5 6h6M5 10h4"/>
+              </svg>
+              <span>Figcraft: 01.2 Welcome</span>
+            </div>
+            <div class="editor-tab" id="tabOpenCode" role="tab" title="Focus Code Inspector in Bottom Panel">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/>
+              </svg>
+              <span>+ Open Code in Editor</span>
+            </div>
+          </div>
+
+          <!-- Breadcrumb Bar -->
+          <div class="breadcrumb-bar" id="breadcrumbBar" aria-label="Selection Breadcrumbs"></div>
+
+          <!-- Slim Canvas Action Toolbar -->
+          <div class="canvas-toolbar">
+            <div class="toolbar-group">
+              <button class="tool-btn active" id="toolSelect" title="Select Tool (V)">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2l10 6-4.5 1L6.5 14 3 2z"/></svg>
+                Select
+              </button>
+              <button class="tool-btn" id="toolHand" title="Hand / Pan Tool (H) — Drag canvas">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8V3.5a1 1 0 0 1 2 0V7m0-4a1 1 0 0 1 2 0v4m0-3.5a1 1 0 0 1 2 0V9a4 4 0 0 1-4 4H6.5A3.5 3.5 0 0 1 3 9.5V7a1 1 0 0 1 2 0"/></svg>
+                Pan
+              </button>
+              <div class="toolbar-divider"></div>
+              <button class="tool-btn" id="btnZoomOut" title="Zoom Out (-)">−</button>
+              <span class="zoom-readout" id="zoomReadout">100%</span>
+              <button class="tool-btn" id="btnZoomIn" title="Zoom In (+)">+</button>
+              <button class="tool-btn" id="btnZoomFit" title="Zoom to Fit Frame (0)">Fit</button>
+              <button class="tool-btn" id="btnZoomSel" title="Zoom to Selection (Shift+2)">Selection</button>
+              <div class="toolbar-divider"></div>
+              <button class="tool-btn" id="btnMeasure" title="Toggle Measure Distance Overlays (Alt)">Measure: OFF</button>
+              <button class="tool-btn" id="btnProto" title="Toggle Prototype Interaction Links (3)">Prototype: OFF (3)</button>
+            </div>
+
+            <div class="toolbar-group">
+              <button class="tool-btn" id="btnFocusCanvas" title="Focus Mode — Hide all panels">Focus</button>
+              <button class="tool-btn" id="btnCompare" title="Compare rendered screenshot vs Figma node">Compare</button>
+              <button class="tool-btn" id="btnRefreshCanvas" title="Refresh Canvas">↻</button>
+              <button class="vscode-btn vscode-btn-primary vscode-btn-sm" id="btnOpenPromptPack" title="Open structured AI Agent Prompt Pack">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.8 4.2L14 7l-4.2 1.8L8 13l-1.8-4.2L2 7l4.2-1.8L8 1z"/></svg>
+                AI Prompt Pack
+              </button>
+            </div>
+          </div>
+
+          <!-- Large Interactive Canvas Viewport -->
+          <div class="canvas-viewport" id="canvasViewport">
+            <div class="canvas-stage" id="canvasStage">
+              <div class="frame-top-label">
+                <strong>01.2 Welcome</strong>
+                <span class="mono" style="opacity:0.7;">FRAME · 5350 · 350×520</span>
+                <span class="ready-pill">Ready for dev</span>
+              </div>
+
+              <!-- Tech.20 Mobile Frame (350px wide) -->
+              <div class="tech20-frame canvas-layer" id="frame-5350" data-node-id="5350">
+                <span class="layer-handle lh-tl"></span><span class="layer-handle lh-tr"></span>
+                <span class="layer-handle lh-bl"></span><span class="layer-handle lh-br"></span>
+                <span class="layer-dim-pill">350 × 520 px</span>
+
+                <!-- Top Bar (5351) -->
+                <div class="t20-topbar canvas-layer" data-node-id="5351">
+                  <span class="layer-handle lh-tl"></span><span class="layer-handle lh-tr"></span>
+                  <span class="layer-handle lh-bl"></span><span class="layer-handle lh-br"></span>
+                  <span class="layer-dim-pill">350 × 44 px</span>
+                  <div class="t20-logo">
+                    <span class="t20-logo-mark"><span></span><span></span><span></span><span></span></span>
+                    Tech.20
+                  </div>
+                </div>
+
+                <!-- T-shape diagram (5354) - Selected by default -->
+                <div class="t20-diagram-wrap canvas-layer selected" data-node-id="5354">
+                  <span class="layer-handle lh-tl"></span><span class="layer-handle lh-tr"></span>
+                  <span class="layer-handle lh-bl"></span><span class="layer-handle lh-br"></span>
+                  <span class="layer-dim-pill">350 × 216 px</span>
+                  <div class="measure-line" style="top:-16px; left:50%; transform:translateX(-50%); padding:1px 4px; border-radius:2px;">16px</div>
+
+                  <div class="t20-diagram-grid">
+                    <div class="t20-col-head">Frontend</div>
+                    <div class="t20-col-head">DevOps</div>
+                    <div class="t20-col-head active">Backend</div>
+                    <div class="t20-col-head">AI</div>
+                    <div class="t20-col-head">Data</div>
+
+                    <div class="t20-bar-col">
+                      <div class="t20-cell" style="background:#b7dfb2;"></div>
+                      <div class="t20-cell" style="background:#d9f0d5;"></div>
+                      <div class="t20-cell" style="background:#eef7ec;"></div>
+                      <div class="t20-cell" style="background:#f6f7f2;"></div>
+                    </div>
+                    <div class="t20-bar-col">
+                      <div class="t20-cell" style="background:#8cc884;"></div>
+                      <div class="t20-cell" style="background:#b7dfb2;"></div>
+                      <div class="t20-cell" style="background:#d9f0d5;"></div>
+                      <div class="t20-cell" style="background:#eef7ec;"></div>
+                    </div>
+                    <div class="t20-bar-col">
+                      <div class="t20-cell" style="background:#172D28;"></div>
+                      <div class="t20-cell" style="background:#346049;"></div>
+                      <div class="t20-cell" style="background:#5c9461;"></div>
+                      <div class="t20-cell" style="background:#8cc884;"></div>
+                    </div>
+                    <div class="t20-bar-col">
+                      <div class="t20-cell" style="background:#a2d49a;"></div>
+                      <div class="t20-cell" style="background:#c8e7c3;"></div>
+                      <div class="t20-cell" style="background:#e4f3e1;"></div>
+                      <div class="t20-cell" style="background:#f6f7f2;"></div>
+                    </div>
+                    <div class="t20-bar-col">
+                      <div class="t20-cell" style="background:#b7dfb2;"></div>
+                      <div class="t20-cell" style="background:#d9f0d5;"></div>
+                      <div class="t20-cell" style="background:#f6f7f2;"></div>
+                      <div class="t20-cell" style="background:#f6f7f2;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Copy (5374) -->
+                <div class="t20-copy canvas-layer" data-node-id="5374">
+                  <span class="layer-handle lh-tl"></span><span class="layer-handle lh-tr"></span>
+                  <span class="layer-handle lh-bl"></span><span class="layer-handle lh-br"></span>
+                  <span class="layer-dim-pill">350 × 126 px</span>
+                  <h2 class="t20-headline">Grow your technical shape,<br/>20 minutes at a time.</h2>
+                  <p class="t20-body">
+                    One technical session a day: understand an idea, connect it to what you know, apply it, then note what stuck. No scores, just a record of where you go wide and where you go deep.
+                  </p>
+                </div>
+
+                <!-- Actions (5377) -->
+                <div class="t20-actions canvas-layer" data-node-id="5377">
+                  <span class="layer-handle lh-tl"></span><span class="layer-handle lh-tr"></span>
+                  <span class="layer-handle lh-bl"></span><span class="layer-handle lh-br"></span>
+                  <span class="layer-dim-pill">350 × 134 px</span>
+                  <div class="t20-btn-primary">Create free account<span class="proto-badge">1</span></div>
+                  <div class="t20-btn-secondary">Sign in<span class="proto-badge">2</span></div>
+                  <div class="t20-link">Try today's session without an account<span class="proto-badge">3</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="canvas-info-pill" id="canvasInfoPill">Depth 3 (FRAME) · T-shape diagram · 350×216</div>
+          </div>
+        </main>
+
+        <div class="resizer-h" id="resizerBottom" title="Resize Bottom Panel"></div>
+
+        <!-- ==================== BOTTOM PANEL ==================== -->
+        <section class="bottom-panel" id="bottomPanel">
+          <div class="panel-header">
+            <div class="panel-tabs" role="tablist">
+              <button class="panel-tab active" data-ptab="code">Code Inspector</button>
+              <button class="panel-tab" data-ptab="prompt">AI Prompt Pack</button>
+              <button class="panel-tab" data-ptab="output">Output (MCP)</button>
+              <button class="panel-tab" data-ptab="terminal">Terminal</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button class="tb-icon-btn" id="btnMaxPanel" title="Maximize / Restore Panel">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 10l4-4 4 4"/></svg>
+              </button>
+              <button class="tb-icon-btn" id="btnClosePanel" title="Close Panel">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Code Inspector Tab -->
+          <div class="panel-content active" id="ptab-code">
+            <div class="ci-toolbar">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <select class="theme-select" id="codeModeSelect" style="margin:0;">
+                  <option value="tailwind">Tailwind CSS</option>
+                  <option value="css" selected>CSS</option>
+                  <option value="tsx">React TSX</option>
+                </select>
+                <span class="mono" style="font-size:11px; color:var(--vscode-descriptionForeground);" id="codeMeta">CSS • 42 lines • Selected: T-shape diagram</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" id="btnWrapToggle">Word Wrap: OFF</button>
+                <button class="vscode-btn vscode-btn-primary vscode-btn-sm" id="btnCopyAllCode">Copy All</button>
+              </div>
+            </div>
+            <div id="codeAccordions"></div>
+          </div>
+
+          <!-- AI Prompt Pack Tab -->
+          <div class="panel-content" id="ptab-prompt">
+            <div class="ci-toolbar">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <span style="font-size:11px; color:var(--vscode-descriptionForeground);">Context:</span>
+                <button class="ctx-pill active" data-ctx="dimensions">Dimensions</button>
+                <button class="ctx-pill active" data-ctx="tokens">Design Tokens</button>
+                <button class="ctx-pill active" data-ctx="hierarchy">Layer Hierarchy</button>
+                <button class="ctx-pill active" data-ctx="a11y">A11y Notes</button>
+                <span class="ready-pill" style="margin-left:4px;">Template: Next.js + Tailwind v4</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button class="vscode-btn vscode-btn-primary vscode-btn-sm" id="btnCopyAllPrompt">Copy All Prompt Pack</button>
+              </div>
+            </div>
+            <div class="prompt-grid" id="promptGrid"></div>
+          </div>
+
+          <!-- Output Tab -->
+          <div class="panel-content" id="ptab-output" style="padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.6;">
+            <div style="color:var(--status-connected);">[19:50:12] FigCraft MCP Server connected (27 tools registered, standalone ready)</div>
+            <div style="color:var(--vscode-descriptionForeground);">[19:50:13] Figma Plugin bridge synced — File: Tech.20 Onboarding (Page: Screens)</div>
+            <div id="mcpLogSelection" style="color:var(--vscode-editor-foreground);">[19:51:04] Selection synced → FRAME "T-shape diagram" (ID: 5354, 350×216px)</div>
+          </div>
+
+          <!-- Terminal Tab -->
+          <div class="panel-content" id="ptab-terminal" style="padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:11.5px; line-height:1.6;">
+            <div><span style="color:var(--status-connected);">dev@figcraft</span>:<span style="color:var(--syn-prop);">~/nextjs-tailwind-demo</span>$ npm run dev</div>
+            <div style="color:var(--vscode-descriptionForeground);">  ▲ Next.js 15.1 — Local: http://localhost:3000</div>
+            <div style="color:var(--vscode-descriptionForeground);">  ✓ Ready in 1.4s</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="resizer-v" id="resizerRight" title="Resize Inspector Sidebar"></div>
+
+      <!-- SECONDARY SIDEBAR (RIGHT): UNIFIED FIGCRAFT INSPECTOR -->
+      <aside class="right-sidebar" id="rightSidebar">
+        <div class="sidebar-header">
+          <span>Inspector</span>
+          <span class="mono" style="font-size:10px; color:var(--vscode-descriptionForeground);" id="inspHeaderId">#5354</span>
+        </div>
+
+        <div class="seg-tabs" role="tablist">
+          <button class="seg-tab active" data-itab="inspect">Inspect</button>
+          <button class="seg-tab" data-itab="assets">Assets</button>
+          <button class="seg-tab" data-itab="comments">Comments</button>
+        </div>
+
+        <!-- Inspect Pane -->
+        <div class="insp-pane active" id="itab-inspect">
+          <div class="insp-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+              <strong style="font-size:13px;" id="inspNodeName">T-shape diagram</strong>
+              <span class="tree-tag" id="inspNodeType">FRAME</span>
+            </div>
+            <div style="font-size:11px; color:var(--vscode-descriptionForeground);" id="inspParent">Parent: 01.2 Welcome (5350)</div>
+          </div>
+
+          <div class="insp-card">
+            <div class="insp-label">Dimensions &amp; Position</div>
+            <div class="dim-grid">
+              <div class="dim-field"><span class="k">X</span><span class="v" id="dimX">0px</span></div>
+              <div class="dim-field"><span class="k">Y</span><span class="v" id="dimY">44px</span></div>
+              <div class="dim-field"><span class="k">W</span><span class="v" id="dimW">350px</span></div>
+              <div class="dim-field"><span class="k">H</span><span class="v" id="dimH">216px</span></div>
+            </div>
+          </div>
+
+          <div class="insp-card">
+            <div class="insp-label">Layout &amp; Auto-Layout</div>
+            <div class="dim-grid">
+              <div class="dim-field"><span class="k">Dir</span><span class="v" id="layDir">Grid 5×4</span></div>
+              <div class="dim-field"><span class="k">Gap</span><span class="v" id="layGap">0px</span></div>
+              <div class="dim-field" style="grid-column:span 2;"><span class="k">Pad</span><span class="v" id="layPad">16px 16px 12px 16px</span></div>
+            </div>
+          </div>
+
+          <div class="insp-card">
+            <div class="insp-label">Fill, Stroke &amp; Typography</div>
+            <div id="inspTokens"></div>
+            <div class="dim-grid" style="margin-top:6px;">
+              <div class="dim-field" style="grid-column:span 2;"><span class="k">Font</span><span class="v" id="inspFont">Inter · 400</span></div>
+              <div class="dim-field"><span class="k">Size</span><span class="v" id="inspSize">12px</span></div>
+              <div class="dim-field"><span class="k">Line</span><span class="v" id="inspLine">16px</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Assets Pane -->
+        <div class="insp-pane" id="itab-assets">
+          <div class="insp-card">
+            <div class="insp-label">Export Selected Layer</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; gap:6px;">
+                <select class="theme-select" id="exportFormat" style="flex:1; margin:0; height:26px;">
+                  <option>PNG</option>
+                  <option>SVG</option>
+                  <option>WEBP</option>
+                </select>
+                <select class="theme-select" id="exportScale" style="width:68px; margin:0; height:26px;">
+                  <option>1x</option>
+                  <option selected>2x</option>
+                  <option>3x</option>
+                </select>
+              </div>
+              <button class="vscode-btn vscode-btn-primary" id="btnExportAsset" style="width:100%;">Export Selected Asset</button>
+              <div style="font-size:11px; color:var(--vscode-descriptionForeground); text-align:center; padding-top:4px;">
+                Output: <span class="mono">public/assets/t-shape-diagram@2x.png</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comments Pane -->
+        <div class="insp-pane" id="itab-comments">
+          <div class="comment-item">
+            <div class="comment-meta"><strong>Design Note</strong><span>01.2</span></div>
+            Share sheet: 'Include my notes' defaults to OFF. Exported card is 4:5 (390×488).
+          </div>
+          <div class="comment-item">
+            <div class="comment-meta"><strong>Design Note</strong><span>Progress</span></div>
+            Progress tabs: Record, Streak, Pyramid, Path (same segmented pattern as My Tech).
+          </div>
+          <div class="comment-item">
+            <div class="comment-meta"><strong>Design Note</strong><span>Guest Mode</span></div>
+            'Start day 2' goes to Sign up (01.5). The 'tomorrow' card is a fixed example.
+          </div>
+          <div class="comment-item">
+            <div class="comment-meta"><strong>Design Note</strong><span>A11y</span></div>
+            True/False swipe needs a button fallback: expose accessibilityActions for True and False.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== STATUS BAR ==================== -->
+    <footer class="status-bar">
+      <div class="sb-group">
+        <button class="sb-item" title="Git Branch">
+          <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="4" r="1.5"/><circle cx="12" cy="4" r="1.5"/><circle cx="4" cy="12" r="1.5"/><path d="M4 5.5v5M12 5.5c0 2.5-2.5 3.5-8 3.5"/></svg>
+          main
+        </button>
+        <button class="sb-item" id="sbMcpBtn" title="Click for Figcraft MCP & Plugin status">
+          <span style="width:7px; height:7px; border-radius:50%; background:var(--status-connected); display:inline-block;"></span>
+          <span>Figcraft MCP: Connected (27 tools)</span>
+        </button>
+        <span class="sb-item" style="opacity:0.85;">Figma Plugin: Connected</span>
+        <span class="sb-item mono" id="sbSelection">T-shape diagram · 350×216</span>
+      </div>
+      <div class="sb-group">
+        <button class="sb-item" id="sbThemePill" title="Click to cycle theme">Dark Modern</button>
+        <button class="sb-item" id="sbHelp" title="Keyboard shortcuts">?</button>
+        <span class="sb-item mono">Ln 1, Col 1</span>
+        <span class="sb-item" id="sbCodeMode">CSS</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MCP Connection Popover -->
+  <div class="conn-popover" id="connPopover">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+      <strong style="font-size:12px;">Figcraft MCP Bridge</strong>
+      <span class="status-badge"><span class="status-badge-dot"></span>Connected</span>
+    </div>
+    <div style="font-size:11px; color:var(--vscode-descriptionForeground); line-height:1.5; margin-bottom:10px;">
+      Standalone server running on <span class="mono">stdio</span> with 27 design-to-code tools active. Figma Desktop plugin is live-synced.
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="vscode-btn vscode-btn-primary vscode-btn-sm" style="flex:1;" id="popReconnect">Reconnect</button>
+      <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" style="flex:1;" id="popClose">Close</button>
+    </div>
+  </div>
+
+  <!-- Focus Mode Floating Exit Pill -->
+  <div class="focus-banner">
+    <span>Focus Mode</span>
+    <button class="vscode-btn vscode-btn-primary vscode-btn-sm" id="btnExitFocus">Exit</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--status-connected)" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODEL: Exact Design Nodes & Tokens from Figcraft Screenshot
+    // =========================================================================
+    const NODES = {
+      '5350': {
+        id: '5350', name: '01.2 Welcome', type: 'FRAME', depth: 2, parent: '01 - Entry & account (7463)',
+        ready: true, x: 0, y: 0, w: 350, h: 520, dir: 'Column', gap: '0px', pad: '0px',
+        font: 'Inter · 400', size: '12px', line: '16px',
+        tokens: [
+          { name: 'Tech20/color/paper', hex: '#F6F7F2' },
+          { name: 'Tech20/color/forest', hex: '#172D28' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.2 Welcome (5350)'],
+        children: ['5351', '5354', '5374', '5377']
+      },
+      '5351': {
+        id: '5351', name: 'Top bar', type: 'FRAME', depth: 3, parent: '01.2 Welcome (5350)',
+        x: 0, y: 0, w: 350, h: 44, dir: 'Row', gap: '6px', pad: '14px 16px 10px 16px',
+        font: 'Inter · 700', size: '13px', line: '16px',
+        tokens: [
+          { name: 'Tech20/color/forest', hex: '#172D28' },
+          { name: 'Tech20/color/rule', hex: '#D9DAD6' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.2 Welcome', 'Top bar (5351)']
+      },
+      '5354': {
+        id: '5354', name: 'T-shape diagram', type: 'FRAME', depth: 3, parent: '01.2 Welcome (5350)',
+        x: 0, y: 44, w: 350, h: 216, dir: 'Grid 5×4', gap: '0px', pad: '16px 16px 12px 16px',
+        font: 'Inter · 400', size: '12px', line: '16px',
+        tokens: [
+          { name: 'Tech20/color/forest', hex: '#172D28' },
+          { name: 'Tech20/color/rule-strong', hex: '#C2C8C5' },
+          { name: 'Tech20/color/paper', hex: '#F6F7F2' },
+          { name: 'Tech20/text/muted', hex: '#424846' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.2 Welcome', 'T-shape diagram (5354)']
+      },
+      '5374': {
+        id: '5374', name: 'Copy', type: 'FRAME', depth: 3, parent: '01.2 Welcome (5350)',
+        x: 0, y: 260, w: 350, h: 126, dir: 'Column', gap: '10px', pad: '18px 18px 14px 18px',
+        font: 'Newsreader · 600', size: '22px', line: '26px',
+        tokens: [
+          { name: 'Tech20/color/forest', hex: '#172D28' },
+          { name: 'Tech20/text/muted', hex: '#424846' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.2 Welcome', 'Copy (5374)']
+      },
+      '5377': {
+        id: '5377', name: 'Actions', type: 'FRAME', depth: 3, parent: '01.2 Welcome (5350)',
+        x: 0, y: 386, w: 350, h: 134, dir: 'Column', gap: '8px', pad: '4px 18px 20px 18px',
+        font: 'Inter · 600', size: '11.5px', line: '16px',
+        tokens: [
+          { name: 'Tech20/color/forest', hex: '#172D28' },
+          { name: 'Tech20/color/rule-strong', hex: '#C2C8C5' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.2 Welcome', 'Actions (5377)']
+      },
+      '5774': {
+        id: '5774', name: '01.4 Sign in', type: 'FRAME', depth: 2, parent: '01 - Entry & account (7463)',
+        ready: true, x: 390, y: 0, w: 350, h: 520, dir: 'Column', gap: '12px', pad: '24px 18px',
+        font: 'Inter · 500', size: '13px', line: '18px',
+        tokens: [
+          { name: 'Tech20/color/forest', hex: '#172D28' },
+          { name: 'Tech20/color/paper', hex: '#F6F7F2' }
+        ],
+        crumbs: ['Screens', '01 - Entry & account', '01.4 Sign in (5774)']
+      }
+    };
+
+    const DESIGN_TOKENS = [
+      { name: 'Tech20/color/forest', hex: '#172D28' },
+      { name: 'Tech20/color/rule', hex: '#D9DAD6' },
+      { name: 'Tech20/color/rule-strong', hex: '#C2C8C5' },
+      { name: 'Tech20/color/paper', hex: '#F6F7F2' },
+      { name: 'Tech20/text/muted', hex: '#424846' }
+    ];
+
+    const state = {
+      selectedId: '5354',
+      codeMode: 'css',
+      wordWrap: false,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      tool: 'select',
+      measureOn: false,
+      protoOn: false,
+      focusMode: false,
+      promptCtx: { dimensions: true, tokens: true, hierarchy: true, a11y: true }
+    };
+
+    // =========================================================================
+    // HELPERS: Toast & Safe Clipboard Copy
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Copy failed — please select manually');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // RENDER: Design Browser Layer Tree & Tokens
+    // =========================================================================
+    function renderLayerTree(filter = '') {
+      const container = document.getElementById('layerTree');
+      const q = filter.trim().toLowerCase();
+      const rows = [];
+
+      const pushRow = (html) => rows.push(html);
+      pushRow(`<div class="tree-item" style="padding-left:10px; opacity:0.85;"><span>▾</span><span>Page: Screens</span></div>`);
+      pushRow(`<div class="tree-item" style="padding-left:20px; opacity:0.9;"><span>▾</span><span style="overflow:hidden;text-overflow:ellipsis;">01 - Entry &amp; account</span><span class="tree-tag">7463</span></div>`);
+
+      const frame = NODES['5350'];
+      if (!q || frame.name.toLowerCase().includes(q)) {
+        pushRow(`<div class="tree-item ${state.selectedId === '5350' ? 'selected' : ''}" data-select="5350" style="padding-left:30px;">
+          <span>▾</span><span>${frame.name}</span><span class="ready-pill">Ready</span><span class="tree-tag">${frame.id}</span>
+        </div>`);
+      }
+
+      frame.children.forEach(cid => {
+        const c = NODES[cid];
+        if (q && !c.name.toLowerCase().includes(q) && !c.id.includes(q)) return;
+        pushRow(`<div class="tree-item ${state.selectedId === cid ? 'selected' : ''}" data-select="${cid}" style="padding-left:46px;">
+          <span style="opacity:0.6;">▸</span><span>${c.name}</span><span class="tree-tag">${c.id}</span>
+        </div>`);
+      });
+
+      const signIn = NODES['5774'];
+      if (!q || signIn.name.toLowerCase().includes(q)) {
+        pushRow(`<div class="tree-item ${state.selectedId === '5774' ? 'selected' : ''}" data-select="5774" style="padding-left:30px;">
+          <span style="opacity:0.6;">▸</span><span>${signIn.name}</span><span class="ready-pill">Ready</span><span class="tree-tag">${signIn.id}</span>
+        </div>`);
+      }
+
+      container.innerHTML = rows.join('');
+      container.querySelectorAll('[data-select]').forEach(el => {
+        el.addEventListener('click', () => selectNode(el.getAttribute('data-select')));
+      });
+    }
+
+    function renderTokensSidebar() {
+      const el = document.getElementById('tokensList');
+      el.innerHTML = DESIGN_TOKENS.map(t => `
+        <div class="token-row" data-copy-token="${t.name}: ${t.hex}" title="Click to copy token">
+          <span class="token-swatch" style="background:${t.hex};"></span>
+          <span class="token-name">${t.name}</span>
+          <span class="token-hex">${t.hex}</span>
+        </div>
+      `).join('');
+      el.querySelectorAll('[data-copy-token]').forEach(row => {
+        row.addEventListener('click', () => copyText(row.dataset.copyToken, `Copied ${row.dataset.copyToken}`));
+      });
+    }
+
+    // =========================================================================
+    // SYNCHRONIZE SELECTION ACROSS ALL PANELS
+    // =========================================================================
+    function selectNode(id) {
+      const node = NODES[id];
+      if (!node) return;
+      state.selectedId = id;
+
+      // Sync Layer Tree
+      renderLayerTree(document.getElementById('layerSearch').value);
+
+      // Sync Canvas bounding boxes
+      document.querySelectorAll('.canvas-layer').forEach(el => {
+        el.classList.toggle('selected', el.getAttribute('data-node-id') === id);
+      });
+
+      // Sync Breadcrumbs
+      const bc = document.getElementById('breadcrumbBar');
+      bc.innerHTML = node.crumbs.map((c, i) => `
+        <span class="crumb ${i === node.crumbs.length - 1 ? 'current' : ''}" data-crumb="${i}">${c}</span>
+        ${i < node.crumbs.length - 1 ? '<span class="crumb-sep">›</span>' : ''}
+      `).join('');
+
+      // Sync Inspector (Right Sidebar)
+      document.getElementById('inspHeaderId').textContent = '#' + node.id;
+      document.getElementById('inspNodeName').textContent = node.name;
+      document.getElementById('inspNodeType').textContent = node.type;
+      document.getElementById('inspParent').textContent = 'Parent: ' + node.parent;
+      document.getElementById('dimX').textContent = node.x + 'px';
+      document.getElementById('dimY').textContent = node.y + 'px';
+      document.getElementById('dimW').textContent = node.w + 'px';
+      document.getElementById('dimH').textContent = node.h + 'px';
+      document.getElementById('layDir').textContent = node.dir;
+      document.getElementById('layGap').textContent = node.gap;
+      document.getElementById('layPad').textContent = node.pad;
+      document.getElementById('inspFont').textContent = node.font;
+      document.getElementById('inspSize').textContent = node.size;
+      document.getElementById('inspLine').textContent = node.line;
+
+      const inspTokens = document.getElementById('inspTokens');
+      inspTokens.innerHTML = node.tokens.map(t => `
+        <div class="token-chip" data-copy-token="${t.hex}" title="Click to copy hex">
+          <span class="token-swatch" style="background:${t.hex};"></span>
+          <span style="flex:1;">${t.name}</span>
+          <span class="mono" style="color:var(--vscode-descriptionForeground);">${t.hex}</span>
+        </div>
+      `).join('');
+      inspTokens.querySelectorAll('[data-copy-token]').forEach(el => {
+        el.addEventListener('click', () => copyText(el.dataset.copyToken, `Copied ${el.dataset.copyToken}`));
+      });
+
+      // Sync Canvas Pill, Status Bar, Output log
+      document.getElementById('canvasInfoPill').textContent = `Depth ${node.depth} (${node.type}) · ${node.name} · ${node.w}×${node.h}`;
+      document.getElementById('sbSelection').textContent = `${node.name} · ${node.w}×${node.h}`;
+      document.getElementById('mcpLogSelection').textContent = `[${new Date().toTimeString().slice(0,8)}] Selection synced → ${node.type} "${node.name}" (ID: ${node.id}, ${node.w}×${node.h}px)`;
+
+      // Re-render Code Inspector & AI Prompt Pack
+      renderCodeInspector();
+      renderPromptPack();
+    }
+
+    // =========================================================================
+    // CODE INSPECTOR (Collapsible Accordions + Theme-Aware Highlighting)
+    // =========================================================================
+    function formatCodeTable(lines, startLn = 1) {
+      return `<table class="code-table">${lines.map((l, i) => `
+        <tr><td class="ln">${startLn + i}</td><td class="code-line">${l}</td></tr>
+      `).join('')}</table>`;
+    }
+
+    function getCodeSections(node, mode) {
+      const cls = node.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      if (mode === 'tailwind') {
+        return [
+          {
+            id: 'layout', title: 'Layout & Dimensions', open: true, startLn: 1,
+            raw: `<div className="w-[${node.w}px] h-[${node.h}px] p-4 bg-[#F6F7F2] border border-[#C2C8C5] rounded-sm">\n  {/* Node: ${node.name} (${node.id}) */}\n</div>`,
+            html: [
+              `<span class="tok-tag">&lt;div</span> <span class="tok-prop">className</span>=<span class="tok-str">"w-[${node.w}px] h-[${node.h}px] p-4 bg-[#F6F7F2] border border-[#C2C8C5] rounded-sm"</span><span class="tok-tag">&gt;</span>`,
+              `  <span class="tok-com">{/* Node: ${node.name} (${node.id}) */}</span>`,
+              `<span class="tok-tag">&lt;/div&gt;</span>`
+            ]
+          },
+          {
+            id: 'children', title: 'Child Nodes & Typography', open: true, startLn: 4,
+            raw: `<div className="grid grid-cols-5 border border-[#C2C8C5] bg-white">\n  <span className="h-11 flex items-center justify-center text-xs text-[#424846]">Frontend</span>\n  <span className="h-11 flex items-center justify-center text-xs bg-[#172D28] text-white">Backend</span>\n</div>`,
+            html: [
+              `<span class="tok-tag">&lt;div</span> <span class="tok-prop">className</span>=<span class="tok-str">"grid grid-cols-5 border border-[#C2C8C5] bg-white"</span><span class="tok-tag">&gt;</span>`,
+              `  <span class="tok-tag">&lt;span</span> <span class="tok-prop">className</span>=<span class="tok-str">"h-11 flex items-center justify-center text-xs text-[#424846]"</span><span class="tok-tag">&gt;</span>Frontend<span class="tok-tag">&lt;/span&gt;</span>`,
+              `  <span class="tok-tag">&lt;span</span> <span class="tok-prop">className</span>=<span class="tok-str">"h-11 flex items-center justify-center text-xs bg-[#172D28] text-white"</span><span class="tok-tag">&gt;</span>Backend<span class="tok-tag">&lt;/span&gt;</span>`,
+              `<span class="tok-tag">&lt;/div&gt;</span>`
+            ]
+          },
+          {
+            id: 'tokens', title: 'Design Tokens Used', open: false, startLn: 8,
+            raw: node.tokens.map(t => `/* ${t.name} */\n--${t.name.replace(/\//g,'-').toLowerCase()}: ${t.hex};`).join('\n'),
+            html: node.tokens.map(t => `<span class="tok-prop">--${t.name.replace(/\//g,'-').toLowerCase()}</span>: <span class="tok-str">${t.hex}</span>; <span class="tok-com">/* ${t.name} */</span>`)
+          }
+        ];
+      }
+      if (mode === 'tsx') {
+        return [
+          {
+            id: 'layout', title: 'Layout & Dimensions', open: true, startLn: 1,
+            raw: `export function ${cls.replace(/(^|-)./g, s => s.slice(-1).toUpperCase())}() {\n  return (\n    <section data-node-id="${node.id}" className="w-[${node.w}px] min-h-[${node.h}px]">\n      {/* Auto-generated by Figcraft */}\n    </section>\n  );\n}`,
+            html: [
+              `<span class="tok-kw">export function</span> <span class="tok-tag">${cls.replace(/(^|-)./g, s => s.slice(-1).toUpperCase())}</span>() {`,
+              `  <span class="tok-kw">return</span> (`,
+              `    <span class="tok-tag">&lt;section</span> <span class="tok-prop">data-node-id</span>=<span class="tok-str">"${node.id}"</span> <span class="tok-prop">className</span>=<span class="tok-str">"w-[${node.w}px] min-h-[${node.h}px]"</span><span class="tok-tag">&gt;</span>`,
+              `      <span class="tok-com">{/* Auto-generated by Figcraft */}</span>`,
+              `    <span class="tok-tag">&lt;/section&gt;</span>`,
+              `  );`,
+              `}`
+            ]
+          },
+          {
+            id: 'children', title: 'Child Nodes & Typography', open: true, startLn: 8,
+            raw: `const tracks = ['Frontend', 'DevOps', 'Backend', 'AI', 'Data'];\n// Active track: Backend (#172D28)`,
+            html: [
+              `<span class="tok-kw">const</span> <span class="tok-prop">tracks</span> = [<span class="tok-str">'Frontend'</span>, <span class="tok-str">'DevOps'</span>, <span class="tok-str">'Backend'</span>, <span class="tok-str">'AI'</span>, <span class="tok-str">'Data'</span>];`,
+              `<span class="tok-com">// Active track: Backend (#172D28)</span>`
+            ]
+          },
+          {
+            id: 'tokens', title: 'Design Tokens Used', open: false, startLn: 10,
+            raw: `export const tokens = ${JSON.stringify(Object.fromEntries(node.tokens.map(t => [t.name, t.hex])), null, 2)};`,
+            html: node.tokens.map(t => `<span class="tok-str">"${t.name}"</span>: <span class="tok-str">"${t.hex}"</span>,`)
+          }
+        ];
+      }
+      // Default CSS
+      return [
+        {
+          id: 'layout', title: 'Layout & Dimensions', open: true, startLn: 1,
+          raw: `/* Node: ${node.name} (${node.id}) */\n.${cls} {\n  width: ${node.w}px;\n  height: ${node.h}px;\n  padding: ${node.pad};\n  background-color: #F6F7F2;\n}`,
+          html: [
+            `<span class="tok-com">/* Node: ${node.name} (${node.id}) */</span>`,
+            `<span class="tok-sel">.${cls}</span> {`,
+            `  <span class="tok-prop">width</span>: <span class="tok-num">${node.w}px</span>;`,
+            `  <span class="tok-prop">height</span>: <span class="tok-num">${node.h}px</span>;`,
+            `  <span class="tok-prop">padding</span>: <span class="tok-num">${node.pad}</span>;`,
+            `  <span class="tok-prop">background-color</span>: <span class="tok-str">#F6F7F2</span>;`,
+            `}`
+          ]
+        },
+        {
+          id: 'children', title: 'Child Nodes & Typography', open: true, startLn: 8,
+          raw: `/* Node: Label (5357) */\n.label {\n  width: 51px;\n  height: 16px;\n  color: #424846;\n  font-family: '${node.font.split(' · ')[0]}', sans-serif;\n  font-size: ${node.size};\n  line-height: ${node.line};\n}`,
+          html: [
+            `<span class="tok-com">/* Node: Label (5357) */</span>`,
+            `<span class="tok-sel">.label</span> {`,
+            `  <span class="tok-prop">width</span>: <span class="tok-num">51px</span>;`,
+            `  <span class="tok-prop">height</span>: <span class="tok-num">16px</span>;`,
+            `  <span class="tok-prop">color</span>: <span class="tok-str">#424846</span>;`,
+            `  <span class="tok-prop">font-family</span>: <span class="tok-str">'${node.font.split(' · ')[0]}'</span>, sans-serif;`,
+            `  <span class="tok-prop">font-size</span>: <span class="tok-num">${node.size}</span>;`,
+            `  <span class="tok-prop">line-height</span>: <span class="tok-num">${node.line}</span>;`,
+            `}`
+          ]
+        },
+        {
+          id: 'tokens', title: 'Design Tokens Used', open: false, startLn: 17,
+          raw: node.tokens.map(t => `--${t.name.replace(/\//g,'-').toLowerCase()}: ${t.hex};`).join('\n'),
+          html: node.tokens.map(t => `<span class="tok-prop">--${t.name.replace(/\//g,'-').toLowerCase()}</span>: <span class="tok-str">${t.hex}</span>;`)
+        }
+      ];
+    }
+
+    function renderCodeInspector() {
+      const node = NODES[state.selectedId];
+      const sections = getCodeSections(node, state.codeMode);
+      const wrap = document.getElementById('codeAccordions');
+      wrap.classList.toggle('wrap-enabled', state.wordWrap);
+
+      const modeLabel = state.codeMode === 'tailwind' ? 'Tailwind' : state.codeMode.toUpperCase();
+      document.getElementById('codeMeta').textContent = `${modeLabel} • Selected: ${node.name} (${node.id})`;
+      document.getElementById('sbCodeMode').textContent = modeLabel;
+
+      wrap.innerHTML = sections.map(s => `
+        <div class="ci-accordion ${s.open ? '' : 'collapsed'}" data-ci="${s.id}">
+          <div class="ci-acc-head">
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span class="acc-chevron"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 6L8 9.5 11.5 6H4.5z"/></svg></span>
+              <span>${s.title}</span>
+              <span class="tree-tag">${s.html.length} lines</span>
+            </div>
+            <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" data-copy-sec="${s.id}">Copy Section</button>
+          </div>
+          <div class="ci-acc-body">
+            ${formatCodeTable(s.html, s.startLn)}
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('.ci-acc-head').forEach(head => {
+        head.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          head.closest('.ci-accordion').classList.toggle('collapsed');
+        });
+      });
+
+      wrap.querySelectorAll('[data-copy-sec]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sec = sections.find(x => x.id === btn.dataset.copySec);
+          if (sec) copyText(sec.raw, `Copied "${sec.title}"`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // AI PROMPT PACK (Structured Markdown Sections)
+    // =========================================================================
+    function buildPromptSections() {
+      const n = NODES[state.selectedId];
+      const parts = [
+        {
+          id: 'p1', title: '1. Context & Target Frame',
+          text: `### Target Node\n- Name: ${n.name} (${n.type} #${n.id})\n- Parent: ${n.parent}\n- Stack: Next.js + Tailwind CSS v4${state.promptCtx.dimensions ? `\n- Size: ${n.w}px × ${n.h}px (Pad: ${n.pad})` : ''}`
+        },
+        {
+          id: 'p2', title: '2. Visual Hierarchy & Layout Spec',
+          text: state.promptCtx.hierarchy
+            ? `### Layout\n- Direction: ${n.dir}, Gap: ${n.gap}\n- Top bar (5351) → T-shape diagram (5354) → Copy (5374) → Actions (5377)\n- Highlight 'Backend' column in Tech20 forest (#172D28)`
+            : `### Layout\n(Layer hierarchy excluded — toggle pill above to include)`
+        },
+        {
+          id: 'p3', title: '3. Design Tokens & Styles',
+          text: state.promptCtx.tokens
+            ? `### Tokens\n${n.tokens.map(t => `- \`${t.name}\`: \`${t.hex}\``).join('\n')}\n- Typography: ${n.font}, ${n.size}/${n.line}`
+            : `### Tokens\n(Design tokens excluded)`
+        },
+        {
+          id: 'p4', title: '4. Implementation Checklist',
+          text: `### Requirements\n- Responsive mobile-first card (max-w-[350px])\n- Use semantic HTML (<section>, <h2>, <button>)${state.promptCtx.a11y ? `\n- Ensure WCAG AA contrast & keyboard focus rings` : ''}`
+        }
+      ];
+      return parts;
+    }
+
+    function renderPromptPack() {
+      const parts = buildPromptSections();
+      const grid = document.getElementById('promptGrid');
+      grid.innerHTML = parts.map(p => `
+        <div class="prompt-card">
+          <div class="prompt-card-head">
+            <span>${p.title}</span>
+            <button class="vscode-btn vscode-btn-secondary vscode-btn-sm" data-copy-prompt="${p.id}">Copy Section</button>
+          </div>
+          <div class="prompt-card-body">${p.text}</div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-copy-prompt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = parts.find(x => x.id === btn.dataset.copyPrompt);
+          if (p) copyText(p.text, `Copied "${p.title}"`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // CANVAS ZOOM & PAN
+    // =========================================================================
+    const viewport = document.getElementById('canvasViewport');
+    const stage = document.getElementById('canvasStage');
+    const zoomReadout = document.getElementById('zoomReadout');
+
+    function applyTransform(noAnim = false) {
+      stage.classList.toggle('no-transition', noAnim);
+      stage.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+      zoomReadout.textContent = Math.round(state.zoom * 100) + '%';
+    }
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      state.zoom = Math.min(2.4, state.zoom + 0.15);
+      applyTransform();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      state.zoom = Math.max(0.4, state.zoom - 0.15);
+      applyTransform();
+    });
+    document.getElementById('btnZoomFit').addEventListener('click', () => {
+      const vw = viewport.clientWidth - 60;
+      const vh = viewport.clientHeight - 70;
+      state.zoom = Math.max(0.5, Math.min(1.15, Math.min(vw / 350, vh / 520)));
+      state.panX = 0; state.panY = 0;
+      applyTransform();
+    });
+    document.getElementById('btnZoomSel').addEventListener('click', () => {
+      state.zoom = 1.25; state.panX = 0; state.panY = 0;
+      applyTransform();
+      showToast(`Zoomed to ${NODES[state.selectedId].name}`);
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.08 : -0.08;
+      state.zoom = Math.max(0.4, Math.min(2.4, state.zoom + delta));
+      applyTransform(true);
+    }, { passive: false });
+
+    let isPanning = false, startX = 0, startY = 0;
+    viewport.addEventListener('mousedown', (e) => {
+      if (state.tool === 'hand' || e.target === viewport) {
+        isPanning = true;
+        startX = e.clientX - state.panX;
+        startY = e.clientY - state.panY;
+        viewport.classList.add('is-panning');
+      }
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      state.panX = e.clientX - startX;
+      state.panY = e.clientY - startY;
+      applyTransform(true);
+    });
+    window.addEventListener('mouseup', () => {
+      isPanning = false;
+      viewport.classList.remove('is-panning');
+    });
+
+    // Click layers on canvas
+    document.querySelectorAll('.canvas-layer').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (state.tool === 'hand') return;
+        e.stopPropagation();
+        selectNode(el.getAttribute('data-node-id'));
+      });
+    });
+
+    // =========================================================================
+    // UI WIRING: Sidebars, Tabs, Theme, Tools, Focus Mode
+    // =========================================================================
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeSwitcher').value = theme;
+      const names = { dark: 'Dark Modern', light: 'Light Modern', hc: 'High Contrast' };
+      document.getElementById('sbThemePill').textContent = names[theme];
+    }
+    document.getElementById('themeSwitcher').addEventListener('change', (e) => setTheme(e.target.value));
+    document.getElementById('sbThemePill').addEventListener('click', () => {
+      const order = ['dark', 'light', 'hc'];
+      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      setTheme(order[(order.indexOf(cur) + 1) % order.length]);
+    });
+
+    // Accordions in left sidebar
+    document.querySelectorAll('.acc-header[data-acc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.acc).classList.toggle('collapsed');
+      });
+    });
+
+    // Layer search
+    document.getElementById('layerSearch').addEventListener('input', (e) => renderLayerTree(e.target.value));
+
+    // Layout toggles
+    const leftSB = document.getElementById('leftSidebar');
+    const rightSB = document.getElementById('rightSidebar');
+    const botPanel = document.getElementById('bottomPanel');
+
+    document.getElementById('btnToggleLeft').addEventListener('click', (e) => {
+      leftSB.classList.toggle('hidden');
+      e.currentTarget.classList.toggle('active', !leftSB.classList.contains('hidden'));
+    });
+    document.getElementById('btnToggleRight').addEventListener('click', (e) => {
+      rightSB.classList.toggle('hidden');
+      e.currentTarget.classList.toggle('active', !rightSB.classList.contains('hidden'));
+    });
+    document.getElementById('btnToggleBottom').addEventListener('click', (e) => {
+      botPanel.classList.toggle('hidden');
+      e.currentTarget.classList.toggle('active', !botPanel.classList.contains('hidden'));
+    });
+    document.getElementById('btnClosePanel').addEventListener('click', () => {
+      botPanel.classList.add('hidden');
+      document.getElementById('btnToggleBottom').classList.remove('active');
+    });
+    document.getElementById('btnMaxPanel').addEventListener('click', () => {
+      botPanel.classList.toggle('maximized');
+    });
+
+    function toggleFocusMode(force) {
+      state.focusMode = typeof force === 'boolean' ? force : !state.focusMode;
+      document.body.classList.toggle('focus-mode', state.focusMode);
+      leftSB.classList.toggle('hidden', state.focusMode);
+      rightSB.classList.toggle('hidden', state.focusMode);
+      botPanel.classList.toggle('hidden', state.focusMode);
+      document.getElementById('btnToggleLeft').classList.toggle('active', !state.focusMode);
+      document.getElementById('btnToggleRight').classList.toggle('active', !state.focusMode);
+      document.getElementById('btnToggleBottom').classList.toggle('active', !state.focusMode);
+    }
+    document.getElementById('btnFocusTitle').addEventListener('click', () => toggleFocusMode());
+    document.getElementById('btnFocusCanvas').addEventListener('click', () => toggleFocusMode());
+    document.getElementById('btnExitFocus').addEventListener('click', () => toggleFocusMode(false));
+
+    // Bottom panel tabs
+    function switchPanelTab(tab) {
+      botPanel.classList.remove('hidden');
+      document.getElementById('btnToggleBottom').classList.add('active');
+      document.querySelectorAll('.panel-tab').forEach(t => t.classList.toggle('active', t.dataset.ptab === tab));
+      document.querySelectorAll('.panel-content').forEach(c => c.classList.toggle('active', c.id === 'ptab-' + tab));
+    }
+    document.querySelectorAll('.panel-tab').forEach(t => t.addEventListener('click', () => switchPanelTab(t.dataset.ptab)));
+    document.getElementById('btnOpenPromptPack').addEventListener('click', () => switchPanelTab('prompt'));
+    document.getElementById('tabOpenCode').addEventListener('click', () => switchPanelTab('code'));
+
+    // Right inspector segmented tabs
+    document.querySelectorAll('.seg-tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.seg-tab').forEach(x => x.classList.toggle('active', x === t));
+        document.querySelectorAll('.insp-pane').forEach(p => p.classList.toggle('active', p.id === 'itab-' + t.dataset.itab));
+      });
+    });
+
+    // Tools
+    document.getElementById('toolSelect').addEventListener('click', () => {
+      state.tool = 'select';
+      viewport.classList.remove('panning-mode');
+      document.getElementById('toolSelect').classList.add('active');
+      document.getElementById('toolHand').classList.remove('active');
+    });
+    document.getElementById('toolHand').addEventListener('click', () => {
+      state.tool = 'hand';
+      viewport.classList.add('panning-mode');
+      document.getElementById('toolHand').classList.add('active');
+      document.getElementById('toolSelect').classList.remove('active');
+    });
+    document.getElementById('btnMeasure').addEventListener('click', (e) => {
+      state.measureOn = !state.measureOn;
+      viewport.classList.toggle('show-measure', state.measureOn);
+      e.currentTarget.classList.toggle('active', state.measureOn);
+      e.currentTarget.textContent = `Measure: ${state.measureOn ? 'ON' : 'OFF'}`;
+    });
+    document.getElementById('btnProto').addEventListener('click', (e) => {
+      state.protoOn = !state.protoOn;
+      viewport.classList.toggle('show-proto', state.protoOn);
+      e.currentTarget.classList.toggle('active', state.protoOn);
+      e.currentTarget.textContent = `Prototype: ${state.protoOn ? 'ON (3)' : 'OFF (3)'}`;
+    });
+
+    // Code mode & wrap
+    document.getElementById('codeModeSelect').addEventListener('change', (e) => {
+      state.codeMode = e.target.value;
+      renderCodeInspector();
+    });
+    document.getElementById('btnWrapToggle').addEventListener('click', (e) => {
+      state.wordWrap = !state.wordWrap;
+      e.currentTarget.textContent = `Word Wrap: ${state.wordWrap ? 'ON' : 'OFF'}`;
+      document.getElementById('codeAccordions').classList.toggle('wrap-enabled', state.wordWrap);
+    });
+    document.getElementById('btnCopyAllCode').addEventListener('click', () => {
+      const secs = getCodeSections(NODES[state.selectedId], state.codeMode);
+      copyText(secs.map(s => s.raw).join('\n\n'), 'Copied all code sections');
+    });
+
+    // AI Prompt Pack pills & Copy All
+    document.querySelectorAll('.ctx-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const k = pill.dataset.ctx;
+        state.promptCtx[k] = !state.promptCtx[k];
+        pill.classList.toggle('active', state.promptCtx[k]);
+        renderPromptPack();
+      });
+    });
+    document.getElementById('btnCopyAllPrompt').addEventListener('click', () => {
+      const all = buildPromptSections().map(p => p.text).join('\n\n');
+      copyText(all, 'Copied complete AI Prompt Pack');
+    });
+
+    // Misc buttons
+    document.getElementById('btnCompare').addEventListener('click', () => showToast('Screenshot diff: 99.4% visual match'));
+    document.getElementById('btnRefreshCanvas').addEventListener('click', () => showToast('Canvas refreshed from Figma plugin'));
+    document.getElementById('btnRefreshSidebar').addEventListener('click', () => showToast('Design Browser synced'));
+    document.getElementById('btnReconnect').addEventListener('click', () => showToast('Reconnected to FigCraft MCP (27 tools)'));
+    document.getElementById('btnManageTools').addEventListener('click', () => showToast('27 MCP tools active'));
+    document.getElementById('btnExportAsset').addEventListener('click', () => {
+      const fmt = document.getElementById('exportFormat').value;
+      const sc = document.getElementById('exportScale').value;
+      showToast(`Exported ${NODES[state.selectedId].name} (${fmt} @ ${sc})`);
+    });
+    document.getElementById('sbHelp').addEventListener('click', () => showToast('Shortcuts: Scroll=Zoom · Drag=Pan · Click layer=Sync'));
+
+    // MCP Popover
+    const popover = document.getElementById('connPopover');
+    document.getElementById('sbMcpBtn').addEventListener('click', () => popover.classList.toggle('open'));
+    document.getElementById('popClose').addEventListener('click', () => popover.classList.remove('open'));
+    document.getElementById('popReconnect').addEventListener('click', () => {
+      popover.classList.remove('open');
+      showToast('MCP Bridge reconnected');
+    });
+
+    // Resizable Split Panes
+    function makeResizer(handleId, direction, onResize) {
+      const handle = document.getElementById(handleId);
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        handle.classList.add('dragging');
+        const onMove = (ev) => onResize(ev);
+        const onUp = () => {
+          handle.classList.remove('dragging');
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    }
+    makeResizer('resizerLeft', 'v', (e) => {
+      const w = Math.max(190, Math.min(440, e.clientX - 48));
+      leftSB.style.width = w + 'px';
+    });
+    makeResizer('resizerRight', 'v', (e) => {
+      const w = Math.max(210, Math.min(440, window.innerWidth - e.clientX));
+      rightSB.style.width = w + 'px';
+    });
+    makeResizer('resizerBottom', 'h', (e) => {
+      botPanel.classList.remove('maximized');
+      const h = Math.max(120, Math.min(window.innerHeight - 240, window.innerHeight - e.clientY - 24));
+      botPanel.style.height = h + 'px';
+    });
+
+    // Initialize
+    renderTokensSidebar();
+    selectNode('5354');
+    applyTransform(true);
+  </script>
+</body>
+</html>

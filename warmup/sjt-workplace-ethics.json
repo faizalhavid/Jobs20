@@ -1,0 +1,311 @@
+{
+  "type": "psychological",
+  "title": "Situational Judgment Test (SJT) — Integritas & Profesionalisme",
+  "description": "Tes penilaian situasional untuk mengukur integritas, pengambilan keputusan, komunikasi profesional, kolaborasi, dan manajemen konflik di tempat kerja.",
+  "instructions": "Bacalah setiap skenario kerja dengan saksama, lalu pilih satu tindakan yang paling efektif dan profesional.",
+  "durationMinutes": 20,
+  "scoring": "keyed",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Anda menemukan kesalahan angka pada laporan yang sudah Anda kirim ke atasan satu jam lalu, dan atasan belum membacanya. Apa yang sebaiknya Anda lakukan?",
+      "options": [
+        "Membiarkannya berharap atasan tidak menyadari kesalahan kecil tersebut",
+        "Segera memperbaiki laporan, mengirim versi revisi, dan menjelaskan letak perbaikannya secara transparan",
+        "Menunggu sampai atasan bertanya baru kemudian mengirimkan perbaikannya",
+        "Menyalahkan sumber data awal dalam email susulan tanpa mengirim revisi"
+      ],
+      "answer": "Segera memperbaiki laporan, mengirim versi revisi, dan menjelaskan letak perbaikannya secara transparan",
+      "explanation": "Integritas dan akuntabilitas menuntut inisiatif proaktif untuk segera mengoreksi kesalahan sebelum berdampak pada keputusan.",
+      "category": "integrity",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 2,
+      "prompt": "Dua tugas mendesak diberikan bersamaan oleh dua manajer berbeda dengan tenggat sore ini, padahal waktu Anda hanya cukup untuk menyelesaikan satu tugas dengan baik. Langkah terbaik adalah...",
+      "options": [
+        "Mengerjakan keduanya terburu-buru meski hasilnya kurang maksimal",
+        "Mengerjakan tugas dari manajer yang lebih senior tanpa memberi tahu manajer lainnya",
+        "Mengomunikasikan kapasitas waktu secara jujur kepada kedua pihak dan menyepakati prioritas atau penyesuaian tenggat",
+        "Menolak kedua tugas karena merasa beban kerja tidak adil"
+      ],
+      "answer": "Mengomunikasikan kapasitas waktu secara jujur kepada kedua pihak dan menyepakati prioritas atau penyesuaian tenggat",
+      "explanation": "Komunikasi proaktif dan pengelolaan ekspektasi membantu memastikan prioritas bisnis terpenuhi tanpa mengorbankan kualitas.",
+      "category": "priority-management",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 3,
+      "prompt": "Seorang rekan tim berulang kali terlambat menyerahkan bagiannya sehingga menghambat pekerjaan Anda. Apa tindakan paling konstruktif?",
+      "options": [
+        "Langsung melaporkan rekan tersebut ke HRD tanpa berbicara dengannya terlebih dahulu",
+        "Mengambil alih seluruh pekerjaannya diam-diam setiap kali ia terlambat",
+        "Berbicara empat mata dengan sopan untuk memahami kendalanya dan menyepakati jadwal serah terima yang jelas",
+        "Menyindirnya di grup chat tim agar ia merasa malu dan berubah"
+      ],
+      "answer": "Berbicara empat mata dengan sopan untuk memahami kendalanya dan menyepakati jadwal serah terima yang jelas",
+      "explanation": "Penyelesaian masalah secara langsung, privat, dan kolaboratif menjaga hubungan kerja sekaligus menyelesaikan akar hambatan.",
+      "category": "conflict-resolution",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 4,
+      "prompt": "Dalam rapat lintas divisi, ide yang Anda usulkan dikritik cukup tajam oleh rekan dari divisi lain. Respons terbaik Anda adalah...",
+      "options": [
+        "Mempertahankan ide dengan nada tinggi agar tidak terlihat lemah",
+        "Mendengarkan poin kritiknya dengan tenang, menanyakan detail kekhawatirannya, dan mengevaluasi perbaikan secara objektif",
+        "Langsung diam dan tidak lagi memberikan kontribusi selama sisa rapat",
+        "Membalas dengan mengkritik kinerja divisi rekan tersebut"
+      ],
+      "answer": "Mendengarkan poin kritiknya dengan tenang, menanyakan detail kekhawatirannya, dan mengevaluasi perbaikan secara objektif",
+      "explanation": "Kematangan emosi dan keterbukaan terhadap umpan balik memungkinkan tim mencapai solusi terbaik berbasis argumen, bukan ego.",
+      "category": "emotional-intelligence",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 5,
+      "prompt": "Seorang teman dekat di luar kantor menanyakan data pelanggan perusahaan untuk keperluan riset pribadinya. Apa sikap Anda?",
+      "options": [
+        "Memberikan sebagian data saja asalkan ia berjanji tidak menyebarkannya",
+        "Menolak dengan sopan karena data pelanggan bersifat rahasia dan terikat kebijakan privasi perusahaan",
+        "Mengirimkan data tanpa nama pelanggan agar terasa aman",
+        "Meminta teman tersebut menghubungi rekan Anda yang lain"
+      ],
+      "answer": "Menolak dengan sopan karena data pelanggan bersifat rahasia dan terikat kebijakan privasi perusahaan",
+      "explanation": "Kepatuhan terhadap kerahasiaan data (confidentiality) adalah standar integritas yang tidak boleh dikompromikan.",
+      "category": "integrity",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 6,
+      "prompt": "Anda diminta menangani tugas menggunakan perangkat lunak yang belum pernah Anda pakai sebelumnya, dengan tenggat 3 hari. Apa langkah pertama yang paling tepat?",
+      "options": [
+        "Menolak tugas karena tidak tercantum dalam deskripsi pekerjaan awal",
+        "Mempelajari dokumentasi/tutorial dasar secara cepat, membuat rencana kerja, dan bertanya pada rekan berpengalaman bila menemui hambatan",
+        "Menunggu perusahaan mengadakan pelatihan resmi terlebih dahulu",
+        "Meminta rekan lain mengerjakan seluruh tugas atas nama Anda"
+      ],
+      "answer": "Mempelajari dokumentasi/tutorial dasar secara cepat, membuat rencana kerja, dan bertanya pada rekan berpengalaman bila menemui hambatan",
+      "explanation": "Menunjukkan inisiatif belajar (learning agility) sekaligus memanfaatkan dukungan tim secara proporsional.",
+      "category": "adaptability",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 7,
+      "prompt": "Klien menyampaikan keluhan dengan nada kesal karena layanan mengalami keterlambatan, padahal penyebabnya adalah kendala di tim internal lain. Apa yang harus Anda lakukan?",
+      "options": [
+        "Menjelaskan kepada klien bahwa kesalahan ada di divisi lain, bukan di tim Anda",
+        "Meminta maaf atas ketidaknyamanan, mendengarkan keluhannya, segera berkoordinasi dengan tim terkait, dan memberi pembaruan waktu penyelesaian yang jelas",
+        "Menghindari panggilan klien sampai tim internal selesai memperbaiki masalah",
+        "Membalas dengan nada tegas agar klien mengerti tim Anda sudah bekerja keras"
+      ],
+      "answer": "Meminta maaf atas ketidaknyamanan, mendengarkan keluhannya, segera berkoordinasi dengan tim terkait, dan memberi pembaruan waktu penyelesaian yang jelas",
+      "explanation": "Sikap kepemilikan (ownership) mewakili perusahaan secara utuh dan fokus pada pemulihan kepercayaan klien.",
+      "category": "customer-focus",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 8,
+      "prompt": "Anda menyadari ada anggota tim baru yang tampak kebingungan mengikuti alur kerja, namun ia sungkan bertanya. Tindakan terbaik adalah...",
+      "options": [
+        "Membiarkannya belajar sendiri karena Anda dulu juga mengalaminya",
+        "Menyapanya dengan ramah, menanyakan apakah ada yang bisa dibantu, dan membagikan panduan atau contoh kerja singkat",
+        "Melaporkan kepada atasan bahwa karyawan baru tersebut lambat beradaptasi",
+        "Mengambil alih semua tugasnya agar pekerjaan tim tetap cepat"
+      ],
+      "answer": "Menyapanya dengan ramah, menanyakan apakah ada yang bisa dibantu, dan membagikan panduan atau contoh kerja singkat",
+      "explanation": "Kolaborasi proaktif mempercepat adaptasi anggota baru dan memperkuat kinerja tim jangka panjang.",
+      "category": "teamwork",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 9,
+      "prompt": "Atasan meminta Anda mempresentasikan progres proyek di rapat penting 30 menit lagi karena ia mendadak sakit, padahal Anda hanya mengerjakan sebagian modul. Apa yang Anda lakukan?",
+      "options": [
+        "Menolak karena bukan tanggung jawab Anda",
+        "Menyampaikan presentasi secara percaya diri pada bagian yang Anda kuasai, merangkum poin utama dari dokumen tim, dan mencatat pertanyaan detail untuk ditindaklanjuti",
+        "Mengarang jawaban untuk bagian yang tidak Anda ketahui agar terlihat menguasai semuanya",
+        "Meminta rapat dibatalkan sepihak tanpa berkoordinasi dengan peserta"
+      ],
+      "answer": "Menyampaikan presentasi secara percaya diri pada bagian yang Anda kuasai, merangkum poin utama dari dokumen tim, dan mencatat pertanyaan detail untuk ditindaklanjuti",
+      "explanation": "Menunjukkan keandalan dalam situasi mendadak sambil tetap jujur terhadap batas informasi yang dimiliki.",
+      "category": "accountability",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 10,
+      "prompt": "Anda melihat rekan kerja mengaku hasil kerja tim sebagai kontribusinya sendiri di hadapan manajer. Langkah paling profesional adalah...",
+      "options": [
+        "Memotong pembicaraannya di depan manajer dengan nada emosi",
+        "Mendiamkannya namun menyebarkan cerita tersebut ke rekan-rekan lain",
+        "Mengapresiasi presentasinya lalu menambahkan detail kontribusi tim secara objektif, serta mendiskusikan pembagian kredit secara pribadi dengannya",
+        "Menolak bekerja sama dengannya di proyek-proyek selanjutnya"
+      ],
+      "answer": "Mengapresiasi presentasinya lalu menambahkan detail kontribusi tim secara objektif, serta mendiskusikan pembagian kredit secara pribadi dengannya",
+      "explanation": "Tetap menjaga profesionalisme di forum resmi sambil memastikan transparansi kontribusi dan komunikasi yang sehat.",
+      "category": "communication",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 11,
+      "prompt": "Perusahaan baru saja menerapkan kebijakan sistem pelaporan baru yang terasa lebih rumit di awal. Bagaimana sikap terbaik Anda?",
+      "options": [
+        "Tetap menggunakan cara lama sampai ditegur atasan",
+        "Mengikuti sistem baru sesuai arahan sambil mencatat kendala nyata untuk disampaikan sebagai masukan konstruktif saat evaluasi",
+        "Mengeluh di grup kerja agar rekan lain ikut menolak kebijakan tersebut",
+        "Mengisi laporan baru seadanya agar cepat selesai"
+      ],
+      "answer": "Mengikuti sistem baru sesuai arahan sambil mencatat kendala nyata untuk disampaikan sebagai masukan konstruktif saat evaluasi",
+      "explanation": "Kepatuhan terhadap perubahan disertai umpan balik berbasis fakta membantu organisasi menyempurnakan proses.",
+      "category": "adaptability",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 12,
+      "prompt": "Di tengah pengerjaan proyek, Anda melihat risiko keterlambatan sebesar 2 hari karena ketergantungan pada vendor eksternal. Kapan dan bagaimana Anda mengabari atasan?",
+      "options": [
+        "Menunggu hingga hari tenggat agar tidak membuat atasan khawatir lebih awal",
+        "Segera menginformasikan potensi keterlambatan, penyebabnya, serta opsi mitigasi yang sudah Anda siapkan",
+        "Mengabari atasan tanpa menawarkan solusi dan menyerahkan sepenuhnya kepadanya",
+        "Meminta vendor langsung berbicara ke atasan agar Anda tidak disalahkan"
+      ],
+      "answer": "Segera menginformasikan potensi keterlambatan, penyebabnya, serta opsi mitigasi yang sudah Anda siapkan",
+      "explanation": "Eskalasi dini yang disertai opsi solusi memberi ruang bagi tim untuk melakukan mitigasi sebelum masalah membesar.",
+      "category": "problem-solving",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 13,
+      "prompt": "Seorang vendor menawarkan hadiah pribadi bernilai cukup mahal kepada Anda menjelang proses evaluasi perpanjangan kontrak. Apa tindakan Anda?",
+      "options": [
+        "Menerimanya karena merasa keputusan evaluasi Anda tetap objektif",
+        "Menolak dengan sopan sesuai kebijakan anti-gratifikasi dan melaporkannya bila diatur dalam kode etik perusahaan",
+        "Menerimanya lalu membagikannya ke rekan satu tim",
+        "Meminta vendor mengirimkan hadiah tersebut setelah kontrak ditandatangani"
+      ],
+      "answer": "Menolak dengan sopan sesuai kebijakan anti-gratifikasi dan melaporkannya bila diatur dalam kode etik perusahaan",
+      "explanation": "Menghindari konflik kepentingan (conflict of interest) menjaga integritas pribadi dan kredibilitas perusahaan.",
+      "category": "integrity",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 14,
+      "prompt": "Dalam proyek kelompok, dua rekan Anda terus berdebat panjang mengenai detail minor sehingga progres terhambat. Apa yang sebaiknya Anda lakukan?",
+      "options": [
+        "Memihak salah satu teman yang lebih dekat dengan Anda",
+        "Mengarahkan kembali diskusi ke tujuan utama proyek, merangkum inti kedua pendapat, dan mengusulkan kriteria objektif untuk memilih opsi terbaik",
+        "Keluar dari rapat agar tidak ikut pusing",
+        "Membiarkan mereka berdebat sampai waktu rapat habis"
+      ],
+      "answer": "Mengarahkan kembali diskusi ke tujuan utama proyek, merangkum inti kedua pendapat, dan mengusulkan kriteria objektif untuk memilih opsi terbaik",
+      "explanation": "Kemampuan memfasilitasi diskusi secara objektif menjaga fokus tim pada hasil akhir.",
+      "category": "leadership",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 15,
+      "prompt": "Anda mendapat tugas tambahan yang berada di luar jam kerja reguler untuk membantu peluncuran produk penting minggu ini. Respons paling profesional adalah...",
+      "options": [
+        "Menyetujui tanpa mengecek jadwal lalu akhirnya gagal menyelesaikannya",
+        "Mengecek kapasitas diri, menyepakati cakupan tugas serta kompensasi/penyesuaian waktu kerja dengan atasan, lalu menjalankannya dengan penuh komitmen",
+        "Langsung menolak tanpa mendiskusikan urgensi atau alternatif pembagian tugas",
+        "Mengerjakannya dengan setengah hati sambil mengeluh kepada rekan lain"
+      ],
+      "answer": "Mengecek kapasitas diri, menyepakati cakupan tugas serta kompensasi/penyesuaian waktu kerja dengan atasan, lalu menjalankannya dengan penuh komitmen",
+      "explanation": "Komunikasi yang sehat mengenai batasan dan komitmen menghasilkan kontribusi yang berkelanjutan.",
+      "category": "accountability",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 16,
+      "prompt": "Anda menerima instruksi proyek dari atasan yang menurut Anda masih ambigu pada beberapa bagian penting. Apa yang sebaiknya Anda lakukan?",
+      "options": [
+        "Langsung menebak maksudnya agar tidak dianggap banyak bertanya",
+        "Merangkum pemahaman Anda secara tertulis beserta pertanyaan klarifikasi yang spesifik, lalu mengonfirmasinya sebelum mengeksekusi",
+        "Menunda pekerjaan sampai atasan menjelaskan ulang dengan sendirinya",
+        "Bertanya ke rekan yang tidak terlibat dalam proyek tersebut"
+      ],
+      "answer": "Merangkum pemahaman Anda secara tertulis beserta pertanyaan klarifikasi yang spesifik, lalu mengonfirmasinya sebelum mengeksekusi",
+      "explanation": "Klarifikasi terstruktur mencegah pengerjaan ulang (rework) dan menunjukkan ketelitian komunikasi.",
+      "category": "communication",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 17,
+      "prompt": "Setelah evaluasi kinerja, atasan menyampaikan bahwa kemampuan manajemen waktu Anda perlu ditingkatkan. Langkah tindak lanjut terbaik adalah...",
+      "options": [
+        "Mencari pembenaran bahwa beban kerja Anda memang lebih berat dari orang lain",
+        "Meminta contoh konkret area yang perlu diperbaiki, menyusun rencana perbaikan terukur, dan meminta evaluasi berkala",
+        "Mengiyakan saja saat rapat tanpa mengubah kebiasaan kerja sehari-hari",
+        "Merasa kecewa dan mulai mencari lowongan di tempat lain segera"
+      ],
+      "answer": "Meminta contoh konkret area yang perlu diperbaiki, menyusun rencana perbaikan terukur, dan meminta evaluasi berkala",
+      "explanation": "Growth mindset terlihat dari kesediaan menerjemahkan umpan balik menjadi rencana aksi yang dapat dipantau.",
+      "category": "self-development",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 18,
+      "prompt": "Anda menemukan cara otomatisasi sederhana yang dapat memangkas waktu pengerjaan laporan mingguan tim dari 4 jam menjadi 30 menit. Apa yang Anda lakukan?",
+      "options": [
+        "Menyimpannya untuk diri sendiri agar Anda terlihat bekerja jauh lebih cepat dari rekan lain",
+        "Menguji keakuratannya terlebih dahulu, lalu membagikan dan mendokumentasikannya agar seluruh tim ikut terbantu",
+        "Langsung mengganti proses tim tanpa menguji hasil dan tanpa memberi tahu atasan",
+        "Tidak menggunakannya karena khawatir dinilai melanggar cara lama"
+      ],
+      "answer": "Menguji keakuratannya terlebih dahulu, lalu membagikan dan mendokumentasikannya agar seluruh tim ikut terbantu",
+      "explanation": "Inovasi yang terverifikasi dan dibagikan meningkatkan produktivitas organisasi secara luas.",
+      "category": "initiative",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 19,
+      "prompt": "Saat bekerja jarak jauh (WFH/remote), koneksi internet Anda tiba-tiba bermasalah 15 menit sebelum rapat penting dengan klien. Apa langkah terbaik?",
+      "options": [
+        "Tidak hadir rapat dan baru menjelaskan keesokan harinya",
+        "Segera beralih ke jaringan cadangan (tethering ponsel), mengabari tim/atasan secepatnya, dan menyiapkan rekan sebagai cadangan bila koneksi tetap tidak stabil",
+        "Tetap memaksa masuk dengan koneksi putus-putus tanpa memberi tahu siapa pun",
+        "Membatalkan rapat klien secara mendadak lewat email"
+      ],
+      "answer": "Segera beralih ke jaringan cadangan (tethering ponsel), mengabari tim/atasan secepatnya, dan menyiapkan rekan sebagai cadangan bila koneksi tetap tidak stabil",
+      "explanation": "Kesiapan rencana cadangan dan komunikasi cepat menjaga profesionalisme di situasi tak terduga.",
+      "category": "problem-solving",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 20,
+      "prompt": "Anda diminta mengevaluasi kandidat magang yang ternyata adalah kerabat jauh Anda. Tindakan yang paling etis adalah...",
+      "options": [
+        "Tetap mewawancarainya secara diam-diam dan berusaha bersikap adil",
+        "Memberi tahu HRD/atasan mengenai hubungan kekerabatan tersebut dan meminta pengalihan pewawancara agar proses tetap objektif",
+        "Memberikan skor tinggi agar kerabat Anda terbantu",
+        "Memberikan skor rendah secara sengaja agar tidak dicurigai memihak"
+      ],
+      "answer": "Memberi tahu HRD/atasan mengenai hubungan kekerabatan tersebut dan meminta pengalihan pewawancara agar proses tetap objektif",
+      "explanation": "Mengungkapkan potensi konflik kepentingan (disclosure) menjaga keadilan dan kredibilitas proses seleksi.",
+      "category": "integrity",
+      "difficulty": "medium",
+      "points": 1
+    }
+  ]
+}

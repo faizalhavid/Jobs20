@@ -1,0 +1,467 @@
+{
+  "type": "psychological",
+  "title": "PAPI Kostick & EPPS Forced-Choice Work Preference",
+  "description": "Tes preferensi kerja berformat pilihan berpasangan (forced-choice) ala PAPI Kostick dan EPPS untuk memetakan motivasi, kepemimpinan, ketelitian, dan gaya kerja.",
+  "instructions": "Pada setiap nomor terdapat dua pernyataan (A dan B). Pilih salah satu yang paling menggambarkan diri Anda, meskipun keduanya terasa mirip atau sama-sama kurang sesuai. Jangan mengosongkan jawaban.",
+  "durationMinutes": 15,
+  "scoring": "profile",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya suka memimpin dan mengarahkan pekerjaan tim.",
+          "trait": "leadership",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya suka memastikan setiap detail tugas selesai sempurna.",
+          "trait": "detail_orientation",
+          "score": 2
+        }
+      ],
+      "category": "role-vs-detail"
+    },
+    {
+      "no": 2,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya merasa tertantang ketika diberi target kerja yang sangat tinggi.",
+          "trait": "achievement",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya merasa nyaman bekerja dalam tim yang hangat dan saling membantu.",
+          "trait": "teamwork",
+          "score": 2
+        }
+      ],
+      "category": "drive-vs-affiliation"
+    },
+    {
+      "no": 3,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya lebih suka mengikuti aturan dan prosedur perusahaan secara konsisten.",
+          "trait": "rule_compliance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya lebih suka mencari cara baru yang lebih cepat meski berbeda dari kebiasaan.",
+          "trait": "adaptability",
+          "score": 2
+        }
+      ],
+      "category": "rules-vs-change"
+    },
+    {
+      "no": 4,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya tetap tenang meskipun situasi kerja sedang penuh tekanan.",
+          "trait": "composure",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya cepat mengambil keputusan agar pekerjaan tidak tertunda.",
+          "trait": "decision_making",
+          "score": 2
+        }
+      ],
+      "category": "calm-vs-speed"
+    },
+    {
+      "no": 5,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya senang bekerja keras dalam jangka waktu lama demi hasil terbaik.",
+          "trait": "achievement",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya senang menjadi orang yang dipercaya mengatur pembagian tugas tim.",
+          "trait": "leadership",
+          "score": 2
+        }
+      ],
+      "category": "effort-vs-lead"
+    },
+    {
+      "no": 6,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya teliti memeriksa angka, dokumen, atau kode sebelum dikirim.",
+          "trait": "detail_orientation",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya mudah beradaptasi ketika prioritas kerja berubah mendadak.",
+          "trait": "adaptability",
+          "score": 2
+        }
+      ],
+      "category": "precision-vs-flex"
+    },
+    {
+      "no": 7,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya senang membangun hubungan baik dengan rekan lintas divisi.",
+          "trait": "teamwork",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya menjaga emosi tetap stabil saat menerima masukan keras.",
+          "trait": "composure",
+          "score": 2
+        }
+      ],
+      "category": "social-vs-calm"
+    },
+    {
+      "no": 8,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya berani memutuskan tindakan meski belum semua pihak sepakat.",
+          "trait": "decision_making",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya memastikan semua kebijakan dan SOP dipatuhi sebelum bertindak.",
+          "trait": "rule_compliance",
+          "score": 2
+        }
+      ],
+      "category": "decisive-vs-sop"
+    },
+    {
+      "no": 9,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya terdorong untuk terus meningkatkan standar hasil kerja saya.",
+          "trait": "achievement",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya fokus memeriksa hal-hal kecil yang sering terlewat orang lain.",
+          "trait": "detail_orientation",
+          "score": 2
+        }
+      ],
+      "category": "drive-vs-detail"
+    },
+    {
+      "no": 10,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya siap mengambil tanggung jawab sebagai koordinator saat tim buntu.",
+          "trait": "leadership",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya bersedia menyesuaikan gaya kerja saya dengan budaya tim baru.",
+          "trait": "adaptability",
+          "score": 2
+        }
+      ],
+      "category": "lead-vs-adapt"
+    },
+    {
+      "no": 11,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya lebih suka menyelesaikan masalah melalui diskusi terbuka bersama tim.",
+          "trait": "teamwork",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya lebih suka mengambil keputusan cepat agar hambatan segera selesai.",
+          "trait": "decision_making",
+          "score": 2
+        }
+      ],
+      "category": "team-vs-decisive"
+    },
+    {
+      "no": 12,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya menghormati hierarki dan panduan resmi yang ditetapkan organisasi.",
+          "trait": "rule_compliance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya tidak mudah panik saat menghadapi tenggat mendadak.",
+          "trait": "composure",
+          "score": 2
+        }
+      ],
+      "category": "sop-vs-calm"
+    },
+    {
+      "no": 13,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya suka mengejar prestasi yang terukur secara jelas.",
+          "trait": "achievement",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya suka membantu rekan kerja memahami tugasnya hingga selesai.",
+          "trait": "teamwork",
+          "score": 2
+        }
+      ],
+      "category": "achievement-vs-support"
+    },
+    {
+      "no": 14,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya nyaman memberi arahan tegas kepada anggota tim.",
+          "trait": "leadership",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya tetap objektif dan tidak terbawa emosi dalam perdebatan.",
+          "trait": "composure",
+          "score": 2
+        }
+      ],
+      "category": "lead-vs-composure"
+    },
+    {
+      "no": 15,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya memeriksa keakuratan informasi sebelum menyampaikannya ke atasan.",
+          "trait": "detail_orientation",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya mematuhi standar dokumentasi dan prosedur yang berlaku.",
+          "trait": "rule_compliance",
+          "score": 2
+        }
+      ],
+      "category": "detail-vs-compliance"
+    },
+    {
+      "no": 16,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya cepat menyesuaikan strategi ketika rencana awal tidak berjalan.",
+          "trait": "adaptability",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya berani memilih satu solusi terbaik di tengah ketidakpastian.",
+          "trait": "decision_making",
+          "score": 2
+        }
+      ],
+      "category": "adapt-vs-decide"
+    },
+    {
+      "no": 17,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya merasa puas jika mampu melampaui target yang ditetapkan.",
+          "trait": "achievement",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya merasa tenang ketika semua pekerjaan mengikuti aturan yang jelas.",
+          "trait": "rule_compliance",
+          "score": 2
+        }
+      ],
+      "category": "target-vs-rules"
+    },
+    {
+      "no": 18,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya menikmati peran sebagai penggerak utama dalam proyek kelompok.",
+          "trait": "leadership",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya menikmati kebersamaan dan kekompakan dengan rekan kerja.",
+          "trait": "teamwork",
+          "score": 2
+        }
+      ],
+      "category": "lead-vs-team"
+    },
+    {
+      "no": 19,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya tidak keberatan mengerjakan tugas analitis yang butuh ketelitian tinggi.",
+          "trait": "detail_orientation",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya mampu mengendalikan stres saat beban kerja sedang menumpuk.",
+          "trait": "composure",
+          "score": 2
+        }
+      ],
+      "category": "detail-vs-calm"
+    },
+    {
+      "no": 20,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya terbuka terhadap perubahan sistem kerja demi efisiensi.",
+          "trait": "adaptability",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya ingin selalu menjadi salah satu kontributor berkinerja tertinggi.",
+          "trait": "achievement",
+          "score": 2
+        }
+      ],
+      "category": "change-vs-drive"
+    },
+    {
+      "no": 21,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya tegas menentukan prioritas ketika banyak permintaan masuk bersamaan.",
+          "trait": "decision_making",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya teliti memastikan tidak ada syarat kecil yang terlewat.",
+          "trait": "detail_orientation",
+          "score": 2
+        }
+      ],
+      "category": "priority-vs-detail"
+    },
+    {
+      "no": 22,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya menjaga suasana kerja tetap kondusif dan saling mendukung.",
+          "trait": "teamwork",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya fleksibel menerima masukan dan mengubah rencana bila diperlukan.",
+          "trait": "adaptability",
+          "score": 2
+        }
+      ],
+      "category": "support-vs-flex"
+    },
+    {
+      "no": 23,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya mengikuti jadwal dan prosedur secara disiplin setiap hari.",
+          "trait": "rule_compliance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya berani mengambil peran pemimpin ketika belum ada yang maju.",
+          "trait": "leadership",
+          "score": 2
+        }
+      ],
+      "category": "discipline-vs-lead"
+    },
+    {
+      "no": 24,
+      "prompt": "Pilih pernyataan yang paling sesuai dengan diri Anda:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Saya mampu menjaga kepala dingin saat menghadapi klien yang sulit.",
+          "trait": "composure",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Saya mampu mengambil keputusan operasional tanpa ragu-ragu.",
+          "trait": "decision_making",
+          "score": 2
+        }
+      ],
+      "category": "calm-vs-action"
+    }
+  ]
+}

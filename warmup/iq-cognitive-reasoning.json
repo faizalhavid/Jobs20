@@ -1,0 +1,386 @@
+{
+  "type": "iq",
+  "title": "IQ & Penalaran Kognitif Komprehensif",
+  "description": "Latihan tes kecerdasan umum (deret angka, aritmatika numerik, logika silogisme, penalaran analitis, dan verbal) yang umum muncul pada psikotes HRD.",
+  "instructions": "Pilih satu jawaban yang paling tepat untuk setiap soal. Kerjakan dengan cermat dan perhatikan batas waktu.",
+  "durationMinutes": 25,
+  "scoring": "correct_answer",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "2, 4, 8, 16, 32, ... Angka berapa selanjutnya?",
+      "options": [
+        "48",
+        "56",
+        "64",
+        "72"
+      ],
+      "answer": "64",
+      "explanation": "Setiap suku dikalikan 2 dari suku sebelumnya (32 x 2 = 64).",
+      "category": "number-series",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 2,
+      "prompt": "3, 6, 11, 18, 27, ... Angka berapa selanjutnya?",
+      "options": [
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "answer": "38",
+      "explanation": "Selisih antar suku membentuk deret ganjil (+3, +5, +7, +9, +11). Maka 27 + 11 = 38.",
+      "category": "number-series",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 3,
+      "prompt": "5, 10, 8, 16, 14, 28, ... Angka berapa selanjutnya?",
+      "options": [
+        "24",
+        "26",
+        "30",
+        "56"
+      ],
+      "answer": "26",
+      "explanation": "Pola bergantian antara dikali 2 lalu dikurangi 2. Setelah 14 x 2 = 28, langkah berikutnya 28 - 2 = 26.",
+      "category": "number-series",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 4,
+      "prompt": "100, 95, 85, 70, 50, ... Angka berapa selanjutnya?",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "answer": "25",
+      "explanation": "Pengurangan meningkat kelipatan 5 (-5, -10, -15, -20, -25). Maka 50 - 25 = 25.",
+      "category": "number-series",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 5,
+      "prompt": "1, 1, 2, 3, 5, 8, 13, ... Angka berapa selanjutnya?",
+      "options": [
+        "18",
+        "20",
+        "21",
+        "23"
+      ],
+      "answer": "21",
+      "explanation": "Deret Fibonacci: setiap suku adalah jumlah dua suku sebelumnya (8 + 13 = 21).",
+      "category": "number-series",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 6,
+      "prompt": "2, 6, 12, 20, 30, ... Angka berapa selanjutnya?",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "46"
+      ],
+      "answer": "42",
+      "explanation": "Selisih bertambah 2 setiap langkah (+4, +6, +8, +10, +12). Maka 30 + 12 = 42.",
+      "category": "number-series",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 7,
+      "prompt": "81, 27, 9, 3, ... Angka berapa selanjutnya?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "1",
+      "explanation": "Setiap suku dibagi 3 dari suku sebelumnya (3 / 3 = 1).",
+      "category": "number-series",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 8,
+      "prompt": "Jika 4 pekerja dapat menyelesaikan suatu proyek dalam 12 hari, berapa hari yang dibutuhkan oleh 6 pekerja dengan kecepatan kerja yang sama?",
+      "options": [
+        "6 hari",
+        "8 hari",
+        "9 hari",
+        "18 hari"
+      ],
+      "answer": "8 hari",
+      "explanation": "Perbandingan berbalik nilai: total beban kerja = 4 x 12 = 48 hari-orang. Dibagi 6 pekerja = 8 hari.",
+      "category": "numerical",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 9,
+      "prompt": "Harga sebuah laptop Rp8.000.000 mendapat diskon 15%. Berapa harga yang harus dibayar?",
+      "options": [
+        "Rp6.400.000",
+        "Rp6.600.000",
+        "Rp6.800.000",
+        "Rp7.200.000"
+      ],
+      "answer": "Rp6.800.000",
+      "explanation": "Diskon 15% x Rp8.000.000 = Rp1.200.000. Harga akhir = Rp8.000.000 - Rp1.200.000 = Rp6.800.000.",
+      "category": "numerical",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 10,
+      "prompt": "Rina menempuh jarak 150 km dengan kecepatan rata-rata 60 km/jam. Jika ia berangkat pukul 08.15, pukul berapa ia tiba?",
+      "options": [
+        "10.15",
+        "10.30",
+        "10.45",
+        "11.00"
+      ],
+      "answer": "10.45",
+      "explanation": "Waktu tempuh = 150 / 60 = 2,5 jam (2 jam 30 menit). 08.15 + 2 jam 30 menit = 10.45.",
+      "category": "numerical",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 11,
+      "prompt": "Rata-rata nilai 4 kali ujian seorang peserta adalah 80. Berapa nilai yang harus diraih pada ujian ke-5 agar rata-ratanya menjadi 82?",
+      "options": [
+        "86",
+        "88",
+        "90",
+        "92"
+      ],
+      "answer": "90",
+      "explanation": "Total 5 ujian harus 5 x 82 = 410. Total 4 ujian = 4 x 80 = 320. Nilai ujian ke-5 = 410 - 320 = 90.",
+      "category": "numerical",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 12,
+      "prompt": "Perbandingan umur Andi dan Budi adalah 3 : 5. Jika selisih umur mereka 8 tahun, berapa umur Budi?",
+      "options": [
+        "12 tahun",
+        "16 tahun",
+        "20 tahun",
+        "24 tahun"
+      ],
+      "answer": "20 tahun",
+      "explanation": "Selisih rasio = 5 - 3 = 2 bagian bernilai 8 tahun, jadi 1 bagian = 4 tahun. Umur Budi = 5 x 4 = 20 tahun.",
+      "category": "numerical",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 13,
+      "prompt": "Sebuah mesin mencetak 120 lembar dokumen dalam 4 menit. Berapa lembar yang dapat dicetak dalam 15 menit dengan kecepatan yang sama?",
+      "options": [
+        "360 lembar",
+        "420 lembar",
+        "450 lembar",
+        "480 lembar"
+      ],
+      "answer": "450 lembar",
+      "explanation": "Kecepatan mesin = 120 / 4 = 30 lembar per menit. Dalam 15 menit: 30 x 15 = 450 lembar.",
+      "category": "numerical",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 14,
+      "prompt": "Gaji awal seseorang Rp6.000.000 naik 10% pada tahun pertama, lalu naik lagi 10% pada tahun kedua. Berapa gaji akhirnya?",
+      "options": [
+        "Rp7.200.000",
+        "Rp7.260.000",
+        "Rp7.320.000",
+        "Rp7.600.000"
+      ],
+      "answer": "Rp7.260.000",
+      "explanation": "Tahun ke-1: Rp6.000.000 x 1,1 = Rp6.600.000. Tahun ke-2: Rp6.600.000 x 1,1 = Rp7.260.000.",
+      "category": "numerical",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 15,
+      "prompt": "Semua manajer menghadiri rapat pagi. Budi adalah seorang manajer. Kesimpulan yang paling tepat adalah...",
+      "options": [
+        "Budi tidak menghadiri rapat pagi",
+        "Budi menghadiri rapat pagi",
+        "Sebagian manajer adalah Budi",
+        "Semua yang hadir rapat pagi adalah manajer"
+      ],
+      "answer": "Budi menghadiri rapat pagi",
+      "explanation": "Silogisme langsung: karena semua manajer hadir dan Budi adalah manajer, maka Budi pasti menghadiri rapat pagi.",
+      "category": "logical",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 16,
+      "prompt": "Jika hari hujan, maka jalanan macet. Hari ini jalanan tidak macet. Kesimpulan yang pasti benar adalah...",
+      "options": [
+        "Hari ini hujan",
+        "Hari ini tidak hujan",
+        "Jalanan akan segera macet",
+        "Tidak dapat disimpulkan"
+      ],
+      "answer": "Hari ini tidak hujan",
+      "explanation": "Kaidah modus tollens: jika P -> Q dan Q tidak terjadi, maka P pasti tidak terjadi.",
+      "category": "logical",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 17,
+      "prompt": "Andi lebih tinggi daripada Citra. Citra lebih tinggi daripada Doni. Bagas lebih tinggi daripada Andi. Siapa yang paling tinggi?",
+      "options": [
+        "Andi",
+        "Bagas",
+        "Citra",
+        "Doni"
+      ],
+      "answer": "Bagas",
+      "explanation": "Urutan dari tertinggi ke terpendek adalah Bagas > Andi > Citra > Doni.",
+      "category": "logical",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 18,
+      "prompt": "Tidak ada pelamar yang datang terlambat diizinkan masuk ruang tes. Raka diizinkan masuk ruang tes. Kesimpulan yang tepat adalah...",
+      "options": [
+        "Raka datang terlambat",
+        "Raka tidak terlambat",
+        "Raka bukan pelamar",
+        "Sebagian pelamar datang terlambat"
+      ],
+      "answer": "Raka tidak terlambat",
+      "explanation": "Karena tidak satu pun pelamar terlambat boleh masuk, maka masuknya Raka memastikan ia tidak terlambat.",
+      "category": "logical",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 19,
+      "prompt": "Lima orang (A, B, C, D, E) duduk berderet dari kiri ke kanan. A di ujung kiri, C tepat di sebelah kanan A, E di ujung kanan, dan D di antara C dan B. Bagaimana urutan duduk mereka dari kiri ke kanan?",
+      "options": [
+        "A - C - B - D - E",
+        "A - C - D - B - E",
+        "A - D - C - B - E",
+        "A - B - D - C - E"
+      ],
+      "answer": "A - C - D - B - E",
+      "explanation": "Posisi 1 = A, posisi 2 = C, posisi 5 = E. Karena D di antara C (2) dan B, maka posisi 3 = D dan posisi 4 = B.",
+      "category": "logical",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 20,
+      "prompt": "Kandidat masuk tahap wawancara jika lulus seleksi administrasi dan psikotes. Sinta tidak masuk tahap wawancara, padahal ia lulus seleksi administrasi. Kesimpulan yang pasti benar adalah...",
+      "options": [
+        "Sinta lulus psikotes",
+        "Sinta tidak lulus psikotes",
+        "Sinta mengundurkan diri",
+        "Seleksi administrasi Sinta dibatalkan"
+      ],
+      "answer": "Sinta tidak lulus psikotes",
+      "explanation": "Syarat wawancara adalah (Administrasi DAN Psikotes). Karena tidak masuk wawancara padahal lulus administrasi, maka ia tidak lulus psikotes.",
+      "category": "logical",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 21,
+      "prompt": "DOKTER : RUMAH SAKIT = GURU : ...",
+      "options": [
+        "Murid",
+        "Buku",
+        "Sekolah",
+        "Kurikulum"
+      ],
+      "answer": "Sekolah",
+      "explanation": "Hubungan profesi dengan tempat kerjanya: dokter bekerja di rumah sakit, guru bekerja di sekolah.",
+      "category": "verbal",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 22,
+      "prompt": "KOMPAS : ARAH = TERMOMETER : ...",
+      "options": [
+        "Air raksa",
+        "Suhu",
+        "Demam",
+        "Cuaca"
+      ],
+      "answer": "Suhu",
+      "explanation": "Hubungan alat ukur dengan besaran yang diukur: kompas menunjukkan arah, termometer mengukur suhu.",
+      "category": "verbal",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 23,
+      "prompt": "Sinonim yang paling tepat untuk kata 'KREDIBEL' adalah...",
+      "options": [
+        "Meragukan",
+        "Dapat dipercaya",
+        "Berlebihan",
+        "Sederhana"
+      ],
+      "answer": "Dapat dipercaya",
+      "explanation": "Menurut KBBI, kredibel berarti dapat dipercaya atau memiliki kredibilitas.",
+      "category": "verbal",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 24,
+      "prompt": "Antonim yang paling tepat untuk kata 'SKEPTIS' adalah...",
+      "options": [
+        "Ragu",
+        "Kritis",
+        "Yakin",
+        "Curiga"
+      ],
+      "answer": "Yakin",
+      "explanation": "Skeptis berarti kurang percaya atau ragu-ragu; lawan katanya adalah yakin.",
+      "category": "verbal",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 25,
+      "prompt": "Manakah kata yang tidak termasuk dalam kelompoknya?",
+      "options": [
+        "Kuartal",
+        "Semester",
+        "Dekade",
+        "Kilometer"
+      ],
+      "answer": "Kilometer",
+      "explanation": "Kuartal, semester, dan dekade adalah satuan waktu, sedangkan kilometer adalah satuan jarak.",
+      "category": "verbal",
+      "difficulty": "easy",
+      "points": 1
+    }
+  ]
+}

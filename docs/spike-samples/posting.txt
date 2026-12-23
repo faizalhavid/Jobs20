@@ -1,0 +1,6 @@
+Backend Engineer — Acme Technologies (Jakarta, Hybrid)
+We are hiring a Backend Engineer to build payment APIs. Requirements: 3+ years
+with Node.js and TypeScript, PostgreSQL, Redis, REST API design. Nice to have:
+Stripe, event-driven systems.
+To apply: email careers@acme.example with subject "Application — Backend Engineer
+— REF-421". Attach your CV and a cover letter as PDF. No agency applications.

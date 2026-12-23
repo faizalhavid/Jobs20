@@ -1,0 +1,69 @@
+{
+  "packs": [
+    {
+      "file": "disc-personality-test.json",
+      "type": "psychological",
+      "title": "DISC Workplace Behavior Test",
+      "scoring": "profile",
+      "durationMinutes": 15,
+      "language": "id",
+      "questionCount": 24
+    },
+    {
+      "file": "big-five-ocean-test.json",
+      "type": "psychological",
+      "title": "Big Five Personality (OCEAN) Workplace Warmup",
+      "scoring": "profile",
+      "durationMinutes": 15,
+      "language": "id",
+      "questionCount": 25
+    },
+    {
+      "file": "papi-epps-work-preference.json",
+      "type": "psychological",
+      "title": "PAPI Kostick & EPPS Forced-Choice Work Preference",
+      "scoring": "profile",
+      "durationMinutes": 15,
+      "language": "id",
+      "questionCount": 24
+    },
+    {
+      "file": "sjt-workplace-ethics.json",
+      "type": "psychological",
+      "title": "Situational Judgment Test (SJT) — Integritas & Profesionalisme",
+      "scoring": "keyed",
+      "durationMinutes": 20,
+      "language": "id",
+      "questionCount": 20
+    },
+    {
+      "file": "iq-cognitive-reasoning.json",
+      "type": "iq",
+      "title": "IQ & Penalaran Kognitif Komprehensif",
+      "scoring": "correct_answer",
+      "durationMinutes": 25,
+      "language": "id",
+      "questionCount": 25
+    },
+    {
+      "file": "kraepelin-pauli-speed-test.json",
+      "type": "iq",
+      "title": "Kraepelin / Pauli Speed & Accuracy Warmup",
+      "scoring": "correct_answer",
+      "durationMinutes": 10,
+      "language": "id",
+      "questionCount": 50
+    },
+    {
+      "file": "verbal-reasoning-advanced.json",
+      "type": "iq",
+      "title": "Tes Verbal Lanjutan (Sinonim, Antonim, Analogi & Pemahaman Bacaan)",
+      "scoring": "correct_answer",
+      "durationMinutes": 20,
+      "language": "id",
+      "questionCount": 25
+    }
+  ],
+  "totalPacks": 7,
+  "totalQuestions": 193
+}

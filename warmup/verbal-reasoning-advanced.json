@@ -1,0 +1,386 @@
+{
+  "type": "iq",
+  "title": "Tes Verbal Lanjutan (Sinonim, Antonim, Analogi & Pemahaman Bacaan)",
+  "description": "Latihan penalaran verbal tingkat lanjut mencakup kosakata akademik/bisnis, analogi konseptual, inferensi bacaan, pengelompokan kata, dan ketepatan bahasa baku.",
+  "instructions": "Pilih satu jawaban yang paling tepat untuk setiap soal. Perhatikan hubungan makna dan logika pernyataan secara cermat.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Sinonim yang paling tepat untuk kata 'ANOMALI' adalah...",
+      "options": [
+        "Keteraturan",
+        "Penyimpangan",
+        "Keseimbangan",
+        "Persamaan"
+      ],
+      "answer": "Penyimpangan",
+      "explanation": "Anomali berarti penyimpangan atau kelainan dari keadaan normal.",
+      "category": "sinonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 2,
+      "prompt": "Sinonim yang paling tepat untuk kata 'DISPARITAS' adalah...",
+      "options": [
+        "Perbedaan",
+        "Kesepakatan",
+        "Kesamaan",
+        "Keterpaduan"
+      ],
+      "answer": "Perbedaan",
+      "explanation": "Disparitas berarti perbedaan atau jarak kesenjangan antar dua hal.",
+      "category": "sinonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 3,
+      "prompt": "Sinonim yang paling tepat untuk kata 'PRAGMATIS' adalah...",
+      "options": [
+        "Teoretis",
+        "Bersifat praktis",
+        "Berlebihan",
+        "Kaku"
+      ],
+      "answer": "Bersifat praktis",
+      "explanation": "Pragmatis berarti bersifat praktis dan berguna bagi umum atau berorientasi pada hasil nyata.",
+      "category": "sinonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 4,
+      "prompt": "Sinonim yang paling tepat untuk kata 'KONVERGEN' adalah...",
+      "options": [
+        "Menyebar",
+        "Memusat",
+        "Berlawanan",
+        "Terputus"
+      ],
+      "answer": "Memusat",
+      "explanation": "Konvergen berarti menuju satu titik pertemuan atau memusat.",
+      "category": "sinonim",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 5,
+      "prompt": "Sinonim yang paling tepat untuk kata 'INSINUASI' adalah...",
+      "options": [
+        "Pujian",
+        "Sindiran",
+        "Penjelasan",
+        "Keputusan"
+      ],
+      "answer": "Sindiran",
+      "explanation": "Insinuasi berarti tuduhan tersembunyi atau sindiran secara tidak langsung.",
+      "category": "sinonim",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 6,
+      "prompt": "Antonim yang paling tepat untuk kata 'HETEROGEN' adalah...",
+      "options": [
+        "Beragam",
+        "Majemuk",
+        "Homogen",
+        "Kompleks"
+      ],
+      "answer": "Homogen",
+      "explanation": "Heterogen berarti terdiri atas berbagai unsur berbeda; lawan katanya adalah homogen (seragam).",
+      "category": "antonim",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 7,
+      "prompt": "Antonim yang paling tepat untuk kata 'PROGRESIF' adalah...",
+      "options": [
+        "Maju",
+        "Dinamis",
+        "Regresif",
+        "Inovatif"
+      ],
+      "answer": "Regresif",
+      "explanation": "Progresif berarti bergerak maju atau meningkat; lawan katanya adalah regresif (mundur/menurun).",
+      "category": "antonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 8,
+      "prompt": "Antonim yang paling tepat untuk kata 'NOMADEN' adalah...",
+      "options": [
+        "Berpindah",
+        "Menetap",
+        "Berkelana",
+        "Sementara"
+      ],
+      "answer": "Menetap",
+      "explanation": "Nomaden berarti berpindah-pindah tempat tinggal; antonimnya adalah menetap.",
+      "category": "antonim",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 9,
+      "prompt": "Antonim yang paling tepat untuk kata 'ESKALASI' adalah...",
+      "options": [
+        "Peningkatan",
+        "Perluasan",
+        "Penurunan",
+        "Percepatan"
+      ],
+      "answer": "Penurunan",
+      "explanation": "Eskalasi berarti kenaikan atau peningkatan; lawan katanya adalah penurunan.",
+      "category": "antonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 10,
+      "prompt": "Antonim yang paling tepat untuk kata 'EPILOG' adalah...",
+      "options": [
+        "Dialog",
+        "Monolog",
+        "Prolog",
+        "Katalog"
+      ],
+      "answer": "Prolog",
+      "explanation": "Epilog adalah bagian penutup karya, sedangkan prolog adalah bagian pembuka.",
+      "category": "antonim",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 11,
+      "prompt": "ARSITEK : DENAH = KOMPOSER : ...",
+      "options": [
+        "Panggung",
+        "Partitur",
+        "Konser",
+        "Mikrofon"
+      ],
+      "answer": "Partitur",
+      "explanation": "Arsitek merancang denah bangunan, sedangkan komposer merancang partitur musik.",
+      "category": "analogi",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 12,
+      "prompt": "DEHIDRASI : AIR = ANEMIA : ...",
+      "options": [
+        "Oksigen",
+        "Darah",
+        "Vitamin",
+        "Energi"
+      ],
+      "answer": "Darah",
+      "explanation": "Dehidrasi adalah kondisi kekurangan cairan/air, sedangkan anemia adalah kondisi kekurangan darah (sel darah merah/hemoglobin).",
+      "category": "analogi",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 13,
+      "prompt": "KATALIS : MEMPERCEPAT = INHIBITOR : ...",
+      "options": [
+        "Menghambat",
+        "Menggabungkan",
+        "Memanaskan",
+        "Mengukur"
+      ],
+      "answer": "Menghambat",
+      "explanation": "Katalis berfungsi mempercepat reaksi, sedangkan inhibitor berfungsi menghambat reaksi.",
+      "category": "analogi",
+      "difficulty": "hard",
+      "points": 1
+    },
+    {
+      "no": 14,
+      "prompt": "KRONOLOGIS : WAKTU = GEOGRAFIS : ...",
+      "options": [
+        "Sejarah",
+        "Wilayah",
+        "Iklim",
+        "Penduduk"
+      ],
+      "answer": "Wilayah",
+      "explanation": "Kronologis berkaitan dengan urutan waktu, sedangkan geografis berkaitan dengan lokasi atau wilayah.",
+      "category": "analogi",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 15,
+      "prompt": "MIKROSKOP : BAKTERI = TELESKOP : ...",
+      "options": [
+        "Lensa",
+        "Planet",
+        "Laboratorium",
+        "Cahaya"
+      ],
+      "answer": "Planet",
+      "explanation": "Mikroskop digunakan untuk mengamati objek mikroskopis seperti bakteri, sedangkan teleskop untuk mengamati benda langit seperti planet.",
+      "category": "analogi",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 16,
+      "prompt": "Bacaan: 'Beberapa studi manajemen menunjukkan bahwa tim jarak jauh (remote) mencapai produktivitas lebih tinggi ketika perusahaan menetapkan target output yang jelas dibandingkan sekadar memantau durasi aktif daring.' Kesimpulan yang paling sesuai dengan bacaan adalah...",
+      "options": [
+        "Kerja jarak jauh selalu tidak produktif tanpa pengawasan ketat",
+        "Kejelasan target output lebih menentukan produktivitas kerja jarak jauh dibandingkan pemantauan jam daring",
+        "Semua perusahaan wajib menerapkan sistem kerja jarak jauh",
+        "Pemantauan jam daring meningkatkan kualitas hasil kerja secara langsung"
+      ],
+      "answer": "Kejelasan target output lebih menentukan produktivitas kerja jarak jauh dibandingkan pemantauan jam daring",
+      "explanation": "Kesimpulan ini merangkum inti perbandingan yang dinyatakan secara eksplisit dalam bacaan.",
+      "category": "pemahaman-bacaan",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 17,
+      "prompt": "Bacaan: 'Otomatisasi berbasis AI memangkas kebutuhan tenaga kerja untuk entri data repetitif, namun secara bersamaan meningkatkan permintaan terhadap peran analitis dan komunikasi lintas fungsi.' Kesimpulan yang tepat adalah...",
+      "options": [
+        "Otomatisasi menghapus seluruh jenis pekerjaan kantor",
+        "Pekerjaan entri data repetitif semakin banyak dibutuhkan",
+        "Keterampilan analitis dan komunikasi lintas fungsi menjadi semakin bernilai seiring otomatisasi tugas repetitif",
+        "AI hanya digunakan oleh divisi komunikasi perusahaan"
+      ],
+      "answer": "Keterampilan analitis dan komunikasi lintas fungsi menjadi semakin bernilai seiring otomatisasi tugas repetitif",
+      "explanation": "Bacaan menegaskan pergeseran permintaan dari tugas repetitif ke peran analitis dan komunikasi lintas fungsi.",
+      "category": "pemahaman-bacaan",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 18,
+      "prompt": "Bacaan: 'Setelah memangkas waktu onboarding klien dari 14 hari menjadi 3 hari, perusahaan SaaS tersebut mencatat penurunan tingkat berhenti berlangganan (churn) sebesar 20% pada kuartal berikutnya.' Inferensi yang paling tepat adalah...",
+      "options": [
+        "Mempercepat proses onboarding berkorelasi dengan meningkatnya retensi pelanggan pada perusahaan tersebut",
+        "Perusahaan tersebut menurunkan harga langganan sebesar 20%",
+        "Tidak ada lagi pelanggan yang berhenti berlangganan setelah perubahan tersebut",
+        "Waktu onboarding 14 hari lebih disukai oleh pelanggan baru"
+      ],
+      "answer": "Mempercepat proses onboarding berkorelasi dengan meningkatnya retensi pelanggan pada perusahaan tersebut",
+      "explanation": "Penurunan churn berarti retensi meningkat setelah waktu onboarding dipersingkat.",
+      "category": "pemahaman-bacaan",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 19,
+      "prompt": "Bacaan: 'Semua peserta pelatihan kepemimpinan wajib menyelesaikan studi kasus. Hanya peserta yang menyelesaikan studi kasus yang menerima sertifikat. Riko menerima sertifikat.' Kesimpulan yang pasti benar adalah...",
+      "options": [
+        "Riko tidak mengikuti pelatihan kepemimpinan",
+        "Riko telah menyelesaikan studi kasus",
+        "Semua penerima sertifikat adalah manajer",
+        "Riko belum menyelesaikan studi kasus"
+      ],
+      "answer": "Riko telah menyelesaikan studi kasus",
+      "explanation": "Karena syarat mutlak menerima sertifikat adalah menyelesaikan studi kasus, diterimanya sertifikat oleh Riko memastikan ia telah menyelesaikannya.",
+      "category": "pemahaman-bacaan",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 20,
+      "prompt": "Bacaan: 'Anggaran pemasaran kuartal II dialihkan 40% dari media cetak ke kanal digital karena biaya akuisisi pelanggan di kanal digital lebih rendah.' Kesimpulan yang paling tepat adalah...",
+      "options": [
+        "Media cetak dihentikan sepenuhnya pada kuartal II",
+        "Total anggaran pemasaran kuartal II naik sebesar 40%",
+        "Kanal digital dinilai lebih efisien dalam biaya akuisisi pelanggan dibanding media cetak",
+        "Pelanggan tidak lagi membaca informasi pemasaran"
+      ],
+      "answer": "Kanal digital dinilai lebih efisien dalam biaya akuisisi pelanggan dibanding media cetak",
+      "explanation": "Alasan pengalihan anggaran secara langsung adalah biaya akuisisi pelanggan yang lebih rendah di kanal digital.",
+      "category": "pemahaman-bacaan",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 21,
+      "prompt": "Manakah kata yang TIDAK termasuk dalam kelompoknya?",
+      "options": [
+        "Deduksi",
+        "Induksi",
+        "Silogisme",
+        "Hiperbola"
+      ],
+      "answer": "Hiperbola",
+      "explanation": "Deduksi, induksi, dan silogisme adalah metode penalaran logika, sedangkan hiperbola adalah gaya bahasa (majas).",
+      "category": "klasifikasi-kata",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 22,
+      "prompt": "Manakah kata yang TIDAK termasuk dalam kelompoknya?",
+      "options": [
+        "Inflasi",
+        "Deflasi",
+        "Resesi",
+        "Fotosintesis"
+      ],
+      "answer": "Fotosintesis",
+      "explanation": "Inflasi, deflasi, dan resesi merupakan istilah makroekonomi, sedangkan fotosintesis adalah proses biologi.",
+      "category": "klasifikasi-kata",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 23,
+      "prompt": "Manakah kata yang TIDAK termasuk dalam kelompoknya?",
+      "options": [
+        "Notulen",
+        "Agenda",
+        "Risalah",
+        "Brosur"
+      ],
+      "answer": "Brosur",
+      "explanation": "Notulen, agenda, dan risalah berkaitan dengan administrasi rapat, sedangkan brosur adalah media promosi.",
+      "category": "klasifikasi-kata",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 24,
+      "prompt": "Manakah kalimat berikut yang paling efektif dan baku?",
+      "options": [
+        "Para hadirin sekalian dimohon untuk segera memasuki ruangan.",
+        "Hadirin dimohon segera memasuki ruangan.",
+        "Bagi semua para hadirin harap masuk ke dalam ruangan.",
+        "Dimohon untuk para hadirin sekalian agar segera masuk."
+      ],
+      "answer": "Hadirin dimohon segera memasuki ruangan.",
+      "explanation": "Kata 'hadirin' sudah bermakna jamak sehingga tidak perlu ditambahkan 'para' atau 'sekalian'.",
+      "category": "ketepatan-bahasa",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 25,
+      "prompt": "Manakah penulisan rangkaian kata baku yang seluruhnya benar menurut KBBI?",
+      "options": [
+        "Analisa resiko dan aktifitas",
+        "Analisis risiko dan aktivitas",
+        "Analisa risiko dan aktivitas",
+        "Analisis resiko dan aktifitas"
+      ],
+      "answer": "Analisis risiko dan aktivitas",
+      "explanation": "Bentuk baku menurut KBBI adalah 'analisis', 'risiko', dan 'aktivitas'.",
+      "category": "ketepatan-bahasa",
+      "difficulty": "easy",
+      "points": 1
+    }
+  ]
+}

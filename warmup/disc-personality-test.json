@@ -1,0 +1,755 @@
+{
+  "type": "psychological",
+  "title": "DISC Workplace Behavior Test",
+  "description": "Tes gaya perilaku kerja berbasis model DISC (Dominance, Influence, Steadiness, Conscientiousness) yang sering digunakan HRD dalam rekrutmen.",
+  "instructions": "Pilih satu pernyataan yang paling menggambarkan diri Anda dalam situasi kerja sehari-hari. Tidak ada jawaban benar atau salah; jawablah secara jujur dan spontan.",
+  "durationMinutes": 15,
+  "scoring": "profile",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Saat menghadapi target kerja yang ketat dan menantang, saya biasanya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Langsung mengambil kendali dan mendorong eksekusi cepat",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menyemangati rekan tim agar suasana tetap optimis",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjaga ritme kerja tetap stabil dan mendukung tim",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memeriksa ulang rincian rencana agar minim kesalahan",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "pressure-response"
+    },
+    {
+      "no": 2,
+      "prompt": "Dalam rapat tim, peran yang paling alami saya ambil adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencairkan suasana dan mempresentasikan ide secara antusias",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengarahkan diskusi langsung ke keputusan dan hasil akhir",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mencatat detail teknis dan menguji logika setiap usulan",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mendengarkan semua pihak agar keputusan terasa adil",
+          "trait": "steadiness",
+          "score": 2
+        }
+      ],
+      "category": "meeting-style"
+    },
+    {
+      "no": 3,
+      "prompt": "Ketika bergabung di lingkungan kerja baru, hal pertama yang saya lakukan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mempelajari SOP, struktur kerja, dan standar kualitas yang berlaku",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Berkenalan hangat dengan banyak orang untuk membangun relasi",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mencari tahu target utama dan area yang bisa segera saya tingkatkan",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengamati ritme tim dan menyesuaikan diri secara bertahap",
+          "trait": "steadiness",
+          "score": 2
+        }
+      ],
+      "category": "onboarding"
+    },
+    {
+      "no": 4,
+      "prompt": "Jika terjadi konflik antara dua rekan kerja, kecenderungan saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menengahi dengan tenang agar hubungan tim tetap harmonis",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Meminta keduanya fokus pada solusi cepat tanpa bertele-tele",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menganalisis akar masalah secara objektif berdasarkan fakta",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengajak ngobrol santai agar ketegangan segera mencair",
+          "trait": "influence",
+          "score": 2
+        }
+      ],
+      "category": "conflict-resolution"
+    },
+    {
+      "no": 5,
+      "prompt": "Saya merasa paling berenergi saat mengerjakan pekerjaan yang...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menuntut pencapaian target tinggi dan kompetisi sehat",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Melibatkan presentasi, kolaborasi aktif, dan interaksi sosial",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Memiliki alur yang konsisten, jelas, dan tim yang suportif",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membutuhkan analisis mendalam, data akurat, dan ketelitian tinggi",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "motivation"
+    },
+    {
+      "no": 6,
+      "prompt": "Saat diminta mengambil keputusan penting dengan informasi terbatas, saya cenderung...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menunda sejenak untuk mengumpulkan data tambahan yang valid",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Memutuskan segera berdasarkan insting dan risiko yang terukur",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Berdiskusi dengan rekan terpercaya agar keputusan tidak gegabah",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengajak brainstorming cepat untuk melihat peluang kreatif",
+          "trait": "influence",
+          "score": 2
+        }
+      ],
+      "category": "decision-making"
+    },
+    {
+      "no": 7,
+      "prompt": "Gaya komunikasi saya dalam mengirim pesan atau email kerja biasanya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Singkat, langsung ke inti, dan berfokus pada tindakan",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Ramah, ekspresif, dan membangun kedekatan dengan penerima",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Sopan, teratur, dan mempertimbangkan perasaan penerima",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Lengkap, sistematis, dan didukung poin atau data spesifik",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "communication"
+    },
+    {
+      "no": 8,
+      "prompt": "Hal yang paling membuat saya kurang nyaman di tempat kerja adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Proses yang terlalu lambat dan kurangnya wewenang mengambil keputusan",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Suasana kerja yang kaku, dingin, dan minim interaksi",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Perubahan mendadak terus-menerus tanpa penjelasan yang jelas",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Standar kerja yang asal-asalan dan keputusan tanpa dasar data",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "stressors"
+    },
+    {
+      "no": 9,
+      "prompt": "Ketika atasan memberikan proyek baru, pertanyaan pertama yang muncul di benak saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apa target utamanya dan kapan harus selesai?",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Siapa saja yang terlibat dan bagaimana kita berkolaborasi?",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Bagaimana langkah pelaksanaannya agar semua berjalan mulus?",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Apa kriteria keberhasilan dan spesifikasi teknisnya?",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "task-orientation"
+    },
+    {
+      "no": 10,
+      "prompt": "Saat melihat prosedur kerja yang sudah tidak efisien, saya biasanya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengusulkan perubahan drastis agar hasil jauh lebih cepat",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengajak rekan tim mendiskusikan ide perbaikan dengan cara menyenangkan",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengusulkan penyesuaian bertahap agar tim tidak kaget",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memetakan alur kerja lama dan menyusun perbaikan berbasis data",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "change-management"
+    },
+    {
+      "no": 11,
+      "prompt": "Jika saya menerima kritik atas hasil kerja saya, reaksi alami saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Meminta rincian letak kesalahannya agar bisa diperbaiki tepat sasaran",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menerima dengan tenang dan berusaha memperbaikinya secara konsisten",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjelaskan sudut pandang saya dan mencari jalan keluar bersama",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Fokus pada perbaikan hasil tanpa berlama-lama membahas masa lalu",
+          "trait": "dominance",
+          "score": 2
+        }
+      ],
+      "category": "feedback"
+    },
+    {
+      "no": 12,
+      "prompt": "Dalam mengelola daftar pekerjaan harian, saya paling sering...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengelompokkan tugas berdasarkan dampak terbesar dan menyelesaikannya cepat",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Fleksibel mengikuti dinamika tim dan diskusi yang muncul",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengikuti rutinitas yang sudah terbukti rapi dan stabil",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membuat checklist terperinci lengkap dengan tenggat dan status",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "time-management"
+    },
+    {
+      "no": 13,
+      "prompt": "Ketika memimpin atau mengoordinasikan kelompok kecil, kekuatan utama saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Membangun antusiasme dan meyakinkan orang pada visi bersama",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menetapkan arah yang tegas dan memastikan target tercapai",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjaga kekompakan dan memastikan tiap anggota merasa didukung",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Memastikan standar kualitas, akurasi, dan kepatuhan proses terjaga",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "leadership"
+    },
+    {
+      "no": 14,
+      "prompt": "Saat diminta meyakinkan klien atau stakeholder, pendekatan yang paling saya andalkan adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyajikan bukti data, perbandingan objektif, dan detail teknis",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Membangun rapport yang hangat dan bercerita tentang manfaat nyata",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menunjukkan hasil konkret, efisiensi, dan nilai bottom-line",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menunjukkan komitmen jangka panjang dan keandalan layanan",
+          "trait": "steadiness",
+          "score": 2
+        }
+      ],
+      "category": "persuasion"
+    },
+    {
+      "no": 15,
+      "prompt": "Ketika rekan kerja tampak kewalahan dengan pekerjaannya, saya biasanya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menawarkan bantuan langsung dan menemani menyelesaikan bagian yang berat",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Memberi semangat dan membantu mencari ide cara kerja yang lebih ringan",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Membantu memangkas hal tidak penting agar ia bisa fokus ke prioritas",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membantu menyusun ulang alur kerja dan mengecek bagian yang rawan salah",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "teamwork"
+    },
+    {
+      "no": 16,
+      "prompt": "Dalam menilai keberhasilan diri sendiri di pekerjaan, indikator terpenting bagi saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Target terlampaui dan tantangan sulit berhasil ditaklukkan",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Apresiasi dari rekan, klien, dan relasi kerja yang kuat",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Kontribusi yang konsisten dan tim yang berjalan harmonis",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Pekerjaan selesai presisi tanpa cacat atau revisi berulang",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "values"
+    },
+    {
+      "no": 17,
+      "prompt": "Saat proyek mengalami kendala teknis mendadak menjelang tenggat, saya akan...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengambil keputusan cepat untuk opsi darurat agar tetap rilis tepat waktu",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengajak tim tetap tenang dan menjaga koordinasi agar tidak panik",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menelusuri sumber error secara sistematis sebelum melakukan perbaikan",
+          "trait": "conscientiousness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menjaga moral tim dan mengomunikasikan pembaruan ke pihak terkait",
+          "trait": "influence",
+          "score": 2
+        }
+      ],
+      "category": "crisis-handling"
+    },
+    {
+      "no": 18,
+      "prompt": "Tipe atasan yang paling cocok dengan cara kerja saya adalah atasan yang...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Memberi kebebasan dan menilai berdasarkan hasil akhir",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Terbuka pada ide baru, komunikatif, dan apresiatif",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Sabar, konsisten, dan memberikan arahan yang jelas serta suportif",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Objektif, terstruktur, dan menghargai akurasi serta standar tinggi",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "work-environment"
+    },
+    {
+      "no": 19,
+      "prompt": "Saat harus mempelajari keterampilan atau perangkat lunak baru, saya lebih suka...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Langsung mencoba praktik pada kasus nyata agar cepat bisa",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Belajar bersama rekan atau lewat sesi interaktif dan diskusi",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Mengikuti panduan langkah demi langkah dengan tempo yang nyaman",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Membaca dokumentasi resmi hingga paham konsep dan aturannya",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "learning-style"
+    },
+    {
+      "no": 20,
+      "prompt": "Jika diberi pilihan tugas pada akhir pekan proyek besar, saya lebih memilih...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menjadi pengambil keputusan utama di ruang koordinasi",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Menjadi juru bicara yang menyampaikan presentasi kepada klien",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Menjadi penopang operasional yang memastikan kebutuhan tim terpenuhi",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menjadi pemeriksa kualitas akhir sebelum hasil diserahkan",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "role-preference"
+    },
+    {
+      "no": 21,
+      "prompt": "Ketika aturan perusahaan terasa menghambat kecepatan kerja, saya biasanya...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mencari celah atau persetujuan pengecualian agar target tetap tercapai",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Berdiskusi informal dengan pihak terkait untuk mencari kelonggaran",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Tetap mengikuti prosedur sambil memberi masukan secara sopan",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mematuhi aturan secara ketat karena dibuat untuk mencegah risiko",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "compliance"
+    },
+    {
+      "no": 22,
+      "prompt": "Dalam bernegosiasi, gaya yang paling menggambarkan diri saya adalah...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tegas mempertahankan posisi demi hasil terbaik",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Persuasif dan menekankan keuntungan bersama secara antusias",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Kooperatif dan mencari titik temu agar semua pihak nyaman",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Mengandalkan angka, kontrak, dan argumen logis yang terukur",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "negotiation"
+    },
+    {
+      "no": 23,
+      "prompt": "Saat diminta memberi umpan balik kepada rekan yang performanya menurun, saya akan...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menyampaikan langsung kekurangannya beserta ekspektasi perbaikan",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Mengawali dengan apresiasi agar ia tetap termotivasi memperbaiki diri",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Berbicara empat mata dengan empati dan menanyakan kendalanya",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Menunjukkan contoh data konkret area yang perlu ditingkatkan",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "coaching"
+    },
+    {
+      "no": 24,
+      "prompt": "Secara keseluruhan, rekan kerja paling sering memuji saya karena...",
+      "options": [
+        {
+          "key": "A",
+          "text": "Berani mengambil keputusan dan berorientasi pada hasil",
+          "trait": "dominance",
+          "score": 2
+        },
+        {
+          "key": "B",
+          "text": "Ramah, mudah bergaul, dan mampu menghidupkan suasana tim",
+          "trait": "influence",
+          "score": 2
+        },
+        {
+          "key": "C",
+          "text": "Dapat diandalkan, sabar, dan konsisten membantu tim",
+          "trait": "steadiness",
+          "score": 2
+        },
+        {
+          "key": "D",
+          "text": "Teliti, analitis, dan hasil kerjanya rapi serta akurat",
+          "trait": "conscientiousness",
+          "score": 2
+        }
+      ],
+      "category": "self-perception"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+// Job Application Assistant — domain model (PRD §12). SQLite local MVP.
+// userId everywhere = SaaS seam (D-8/architecture §8); MVP is singleton-user.
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String?
+  createdAt DateTime @default(now())
+  profile   CandidateProfile?
+  cvs       CvDocument[]
+  jobs      Job[]
+  gmail     GmailAccount?
+  settings  AppSettings?
+}
+
+model CandidateProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Personal facts (source of truth for generation; never fabricate beyond these + child rows)
+  fullName  String?
+  headline  String? // e.g. "Backend Engineer — 4 yrs, Node/TypeScript"
+  email     String?
+  phone     String?
+  location  String?
+  links     String? // JSON: {website, linkedin, github}
+  summary   String?
+  education Education[]
+  experience Experience[]
+  skills    Skill[]
+  projects  Project[]
+  certifications Certification[]
+  organizations Organization[]
+  updatedAt DateTime @updatedAt
+}
+
+model Education {
+  id        String @id @default(cuid())
+  profileId String
+  profile   CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  school    String
+  degree    String?
+  field     String?
+  startYear Int?
+  endYear   Int?
+  notes     String?
+}
+
+model Experience {
+  id          String @id @default(cuid())
+  profileId   String
+  profile     CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  company     String
+  title       String
+  startDate   String? // free-form "2022-01" (postings/CVs vary in precision)
+  endDate     String? // null = current
+  description String?
+  skills      String? // comma-separated tags
+}
+
+model Skill {
+  id        String @id @default(cuid())
+  profileId String
+  profile   CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  category  String? // e.g. "Backend", "Tools"
+  level     String? // free-form years/level as user states it — never inferred by AI into claims
+}
+
+model Project {
+  id          String @id @default(cuid())
+  profileId   String
+  profile     CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  tech        String?
+  url         String?
+}
+
+model Certification {
+  id        String @id @default(cuid())
+  profileId String
+  profile   CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  issuer    String?
+  year      Int?
+}
+
+model Organization {
+  id        String @id @default(cuid())
+  profileId String
+  profile   CandidateProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name      String
+  role      String?
+  period    String?
+}
+
+model CvDocument {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fileName  String
+  filePath  String // under data/files/, served via local route only
+  category  String? // e.g. "Backend", "Fullstack"
+  tags      String? // comma-separated
+  isDefault Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceType  String // text | url | image | pdf
+  rawSource   String // verbatim capture (never overwritten — duplicate rule)
+  rawFilePath String?
+  // Extracted (AI Job Intelligence; nullable until extraction succeeds)
+  company     String?
+  title       String?
+  location    String?
+  employmentType String?
+  language    String?
+  deadline    String? // design gap found in S3 — posters carry deadlines
+  recruiterEmail String?
+  applicationInstructions String?
+  requirements String? // JSON array
+  description String?
+  extractedAt DateTime?
+  status      String   @default("captured") // captured|extracting|needs_attention|duplicate_review|draft_ready|sent|archived
+  createdAt   DateTime @default(now())
+  fit         FitAnalysis?
+  drafts      ApplicationDraft[]
+  applications Application[]
+  duplicateA  DuplicateLink[] @relation("dupA")
+  duplicateB  DuplicateLink[] @relation("dupB")
+  @@index([userId, status, createdAt])
+}
+
+model DuplicateLink {
+  id        String   @id @default(cuid())
+  jobAId    String
+  jobBId    String
+  jobA      Job      @relation("dupA", fields: [jobAId], references: [id], onDelete: Cascade)
+  jobB      Job      @relation("dupB", fields: [jobBId], references: [id], onDelete: Cascade)
+  score     Float
+  resolution String  @default("pending") // pending | merged | separate (user-confirmed only)
+  createdAt DateTime @default(now())
+  @@unique([jobAId, jobBId])
+  @@index([resolution])
+}
+
+model FitAnalysis {
+  id        String   @id @default(cuid())
+  jobId     String   @unique
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  score     Int? // 0-100, always displayed with rationale
+  matched   String? // JSON array of {requirement, evidence}
+  gaps      String? // JSON array
+  priority  String? // high|medium|low
+  rationale String?
+  provider  String? // AiUsageLog linkage (provider/model/effort used)
+  model     String?
+  createdAt DateTime @default(now())
+}
+
+model ApplicationDraft {
+  id            String @id @default(cuid())
+  jobId         String
+  job           Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  version       Int    @default(1)
+  subject       String?
+  body          String?
+  coverLetter   String?
+  recipient     String?
+  language      String?
+  tone          String?
+  recommendedCvId String?
+  validation    String? // JSON {ok, unsupported:[{claim,reason}]} from claim validator (Slice 5)
+  createdAt     DateTime @default(now())
+  attachments   DraftAttachment[]
+  applications  Application[]
+  @@index([jobId, version])
+}
+
+model DraftAttachment {
+  id        String @id @default(cuid())
+  draftId   String
+  draft     ApplicationDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  fileName  String
+  filePath  String
+  kind      String // cv | cover_letter | supporting
+}
+
+model Application {
+  id        String @id @default(cuid())
+  jobId     String
+  job       Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  draftId   String?
+  draft     ApplicationDraft? @relation(fields: [draftId], references: [id])
+  channel   String // gmail_draft | gmail_send | copy_pack
+  status    String @default("draft_created") // draft_created|sent|replied|interview|rejected|archived
+  sentAt    DateTime?
+  snapshot  String? // exact subject/body/attachments sent (audit; independent of Gmail retention)
+  createdAt DateTime @default(now())
+  messages  GmailMessage[]
+  followUps FollowUp[]
+  notes     Note[]
+  @@index([jobId, createdAt])
+  @@index([draftId, channel])
+}
+
+model GmailAccount {
+  id                  String   @id @default(cuid())
+  userId              String   @unique
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email               String?
+  refreshTokenEnc     String // AES-256-GCM packed (lib/spike/gmail.ts format); never plaintext
+  scopes              String?
+  connectedAt         DateTime @default(now())
+}
+
+model GmailMessage {
+  id            String @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  gmailId       String? // draft id or message id returned by Gmail API
+  action        String // draft_created | sent
+  createdAt     DateTime @default(now())
+}
+
+model FollowUp {
+  id            String @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  dueDate       DateTime
+  done          Boolean @default(false)
+  note          String?
+  @@index([done, dueDate])
+}
+
+model Note {
+  id            String @id @default(cuid())
+  applicationId String
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  body          String
+  createdAt     DateTime @default(now())
+}
+
+// Dynamic AI configuration (D-7): per-capability provider/model override,
+// effort is NOT stored here — always derived by lib/ai/effort.ts (cap: medium, D-8).
+model AppSettings {
+  id                String @id @default(cuid())
+  userId            String @unique
+  user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  aiRouting         String? // JSON: {capability: {provider, model}}
+  monthlyBudgetUsd  Float?
+  updatedAt         DateTime @updatedAt
+}
+
+model WarmupTest {
+  id              String   @id @default(cuid())
+  slug            String   @unique // filename without .json
+  type            String // iq | psychological | technical
+  title           String
+  description     String?
+  instructions    String?
+  durationMinutes Int?
+  scoring         String // correct_answer | keyed | profile
+  language        String?
+  questions       String // JSON array (verbatim from warmup/*.json)
+  questionCount   Int
+  createdAt       DateTime @default(now())
+  attempts        WarmupAttempt[]
+}
+
+model WarmupAttempt {
+  id         String    @id @default(cuid())
+  testId     String
+  test       WarmupTest @relation(fields: [testId], references: [id], onDelete: Cascade)
+  userId     String?
+  answers    String // JSON: {questionNo: selectedTextOrKey}
+  result     String // JSON: score breakdown
+  timeUsedSec Int?
+  createdAt  DateTime  @default(now())
+}
+
+model AiUsageLog {
+  id         String   @id @default(cuid())
+  jobId      String?
+  capability String // extract|vision|fit|generate|validate
+  goal       String? // EFFORT_PIPELINES key
+  provider   String
+  model      String
+  effort     String // none|minimal|low|medium (never above medium)
+  tokensIn   Int?
+  tokensOut  Int?
+  costUsd    Float?
+  createdAt  DateTime @default(now())
+}

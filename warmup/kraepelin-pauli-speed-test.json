@@ -1,0 +1,761 @@
+{
+  "type": "iq",
+  "title": "Kraepelin / Pauli Speed & Accuracy Warmup",
+  "description": "Simulasi latihan kecepatan, ketelitian, dan konsistensi hitung cepat ala tes koran (Kraepelin/Pauli) terdiri dari 50 soal dalam 5 kolom.",
+  "instructions": "Jumlahkan dua angka yang diberikan, lalu pilih HANYA angka satuan (digit terakhir) dari hasil penjumlahan tersebut. Jaga ritme kerja tetap stabil dan cepat.",
+  "durationMinutes": 10,
+  "scoring": "correct_answer",
+  "language": "id",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 9 = ...",
+      "options": [
+        "7",
+        "0",
+        "9",
+        "8"
+      ],
+      "answer": "8",
+      "explanation": "9 + 9 = 18, sehingga angka satuannya adalah 8.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 2,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 2 = ...",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "3"
+      ],
+      "answer": "4",
+      "explanation": "2 + 2 = 4, sehingga angka satuannya adalah 4.",
+      "category": "kolom-1",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 3,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 1 = ...",
+      "options": [
+        "2",
+        "9",
+        "0",
+        "1"
+      ],
+      "answer": "0",
+      "explanation": "9 + 1 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 4,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 1 = ...",
+      "options": [
+        "1",
+        "2",
+        "9",
+        "0"
+      ],
+      "answer": "0",
+      "explanation": "9 + 1 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 5,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 6 = ...",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": "1",
+      "explanation": "5 + 6 = 11, sehingga angka satuannya adalah 1.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 6,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 7 = ...",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": "2",
+      "explanation": "5 + 7 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 7,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 8 = ...",
+      "options": [
+        "2",
+        "9",
+        "1",
+        "0"
+      ],
+      "answer": "0",
+      "explanation": "2 + 8 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 8,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 1 = ...",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": "2",
+      "explanation": "1 + 1 = 2, sehingga angka satuannya adalah 2.",
+      "category": "kolom-1",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 9,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 7 + 5 = ...",
+      "options": [
+        "1",
+        "4",
+        "2",
+        "3"
+      ],
+      "answer": "2",
+      "explanation": "7 + 5 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-1",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 10,
+      "prompt": "[Kolom 1] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 5 = ...",
+      "options": [
+        "5",
+        "8",
+        "7",
+        "6"
+      ],
+      "answer": "6",
+      "explanation": "1 + 5 = 6, sehingga angka satuannya adalah 6.",
+      "category": "kolom-1",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 11,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 8 = ...",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "answer": "1",
+      "explanation": "3 + 8 = 11, sehingga angka satuannya adalah 1.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 12,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 7 + 7 = ...",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": "4",
+      "explanation": "7 + 7 = 14, sehingga angka satuannya adalah 4.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 13,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 8 = ...",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "answer": "3",
+      "explanation": "5 + 8 = 13, sehingga angka satuannya adalah 3.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 14,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 1 = ...",
+      "options": [
+        "2",
+        "0",
+        "9",
+        "1"
+      ],
+      "answer": "0",
+      "explanation": "9 + 1 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 15,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 8 = ...",
+      "options": [
+        "1",
+        "9",
+        "0",
+        "8"
+      ],
+      "answer": "9",
+      "explanation": "1 + 8 = 9, sehingga angka satuannya adalah 9.",
+      "category": "kolom-2",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 16,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 3 = ...",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "4",
+      "explanation": "1 + 3 = 4, sehingga angka satuannya adalah 4.",
+      "category": "kolom-2",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 17,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 9 = ...",
+      "options": [
+        "2",
+        "4",
+        "1",
+        "3"
+      ],
+      "answer": "2",
+      "explanation": "3 + 9 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 18,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 8 = ...",
+      "options": [
+        "0",
+        "9",
+        "8",
+        "1"
+      ],
+      "answer": "9",
+      "explanation": "1 + 8 = 9, sehingga angka satuannya adalah 9.",
+      "category": "kolom-2",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 19,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 8 = ...",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "9"
+      ],
+      "answer": "0",
+      "explanation": "2 + 8 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 20,
+      "prompt": "[Kolom 2] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 4 = ...",
+      "options": [
+        "5",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": "3",
+      "explanation": "9 + 4 = 13, sehingga angka satuannya adalah 3.",
+      "category": "kolom-2",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 21,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 2 = ...",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "answer": "1",
+      "explanation": "9 + 2 = 11, sehingga angka satuannya adalah 1.",
+      "category": "kolom-3",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 22,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 9 = ...",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "answer": "2",
+      "explanation": "3 + 9 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-3",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 23,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 1 = ...",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "answer": "2",
+      "explanation": "1 + 1 = 2, sehingga angka satuannya adalah 2.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 24,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 5 = ...",
+      "options": [
+        "9",
+        "0",
+        "7",
+        "8"
+      ],
+      "answer": "8",
+      "explanation": "3 + 5 = 8, sehingga angka satuannya adalah 8.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 25,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 1 = ...",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "answer": "6",
+      "explanation": "5 + 1 = 6, sehingga angka satuannya adalah 6.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 26,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 8 = ...",
+      "options": [
+        "0",
+        "9",
+        "8",
+        "1"
+      ],
+      "answer": "9",
+      "explanation": "1 + 8 = 9, sehingga angka satuannya adalah 9.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 27,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 7 + 1 = ...",
+      "options": [
+        "0",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "8",
+      "explanation": "7 + 1 = 8, sehingga angka satuannya adalah 8.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 28,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 3 = ...",
+      "options": [
+        "0",
+        "8",
+        "9",
+        "7"
+      ],
+      "answer": "8",
+      "explanation": "5 + 3 = 8, sehingga angka satuannya adalah 8.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 29,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 3 = ...",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "5"
+      ],
+      "answer": "6",
+      "explanation": "3 + 3 = 6, sehingga angka satuannya adalah 6.",
+      "category": "kolom-3",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 30,
+      "prompt": "[Kolom 3] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 8 + 7 = ...",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "4"
+      ],
+      "answer": "5",
+      "explanation": "8 + 7 = 15, sehingga angka satuannya adalah 5.",
+      "category": "kolom-3",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 31,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 6 + 9 = ...",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "4"
+      ],
+      "answer": "5",
+      "explanation": "6 + 9 = 15, sehingga angka satuannya adalah 5.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 32,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 5 = ...",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "9"
+      ],
+      "answer": "7",
+      "explanation": "2 + 5 = 7, sehingga angka satuannya adalah 7.",
+      "category": "kolom-4",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 33,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 8 + 4 = ...",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ],
+      "answer": "2",
+      "explanation": "8 + 4 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 34,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 2 = ...",
+      "options": [
+        "3",
+        "6",
+        "4",
+        "5"
+      ],
+      "answer": "4",
+      "explanation": "2 + 2 = 4, sehingga angka satuannya adalah 4.",
+      "category": "kolom-4",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 35,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 9 + 7 = ...",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": "6",
+      "explanation": "9 + 7 = 16, sehingga angka satuannya adalah 6.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 36,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 4 = ...",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": "6",
+      "explanation": "2 + 4 = 6, sehingga angka satuannya adalah 6.",
+      "category": "kolom-4",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 37,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 5 = ...",
+      "options": [
+        "1",
+        "9",
+        "2",
+        "0"
+      ],
+      "answer": "0",
+      "explanation": "5 + 5 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 38,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 1 + 1 = ...",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "answer": "2",
+      "explanation": "1 + 1 = 2, sehingga angka satuannya adalah 2.",
+      "category": "kolom-4",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 39,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 7 + 4 = ...",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "1",
+      "explanation": "7 + 4 = 11, sehingga angka satuannya adalah 1.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 40,
+      "prompt": "[Kolom 4] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 4 + 7 = ...",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "answer": "1",
+      "explanation": "4 + 7 = 11, sehingga angka satuannya adalah 1.",
+      "category": "kolom-4",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 41,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 6 + 2 = ...",
+      "options": [
+        "7",
+        "0",
+        "9",
+        "8"
+      ],
+      "answer": "8",
+      "explanation": "6 + 2 = 8, sehingga angka satuannya adalah 8.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 42,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 2 = ...",
+      "options": [
+        "6",
+        "7",
+        "9",
+        "8"
+      ],
+      "answer": "7",
+      "explanation": "5 + 2 = 7, sehingga angka satuannya adalah 7.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 43,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 3 + 2 = ...",
+      "options": [
+        "7",
+        "4",
+        "6",
+        "5"
+      ],
+      "answer": "5",
+      "explanation": "3 + 2 = 5, sehingga angka satuannya adalah 5.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 44,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 4 + 3 = ...",
+      "options": [
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "answer": "7",
+      "explanation": "4 + 3 = 7, sehingga angka satuannya adalah 7.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 45,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 2 = ...",
+      "options": [
+        "9",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": "7",
+      "explanation": "5 + 2 = 7, sehingga angka satuannya adalah 7.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 46,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 5 + 9 = ...",
+      "options": [
+        "3",
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": "4",
+      "explanation": "5 + 9 = 14, sehingga angka satuannya adalah 4.",
+      "category": "kolom-5",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 47,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 8 + 4 = ...",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": "2",
+      "explanation": "8 + 4 = 12, sehingga angka satuannya adalah 2.",
+      "category": "kolom-5",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 48,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 8 + 2 = ...",
+      "options": [
+        "2",
+        "9",
+        "0",
+        "1"
+      ],
+      "answer": "0",
+      "explanation": "8 + 2 = 10, sehingga angka satuannya adalah 0.",
+      "category": "kolom-5",
+      "difficulty": "medium",
+      "points": 1
+    },
+    {
+      "no": 49,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 2 + 3 = ...",
+      "options": [
+        "7",
+        "6",
+        "5",
+        "4"
+      ],
+      "answer": "5",
+      "explanation": "2 + 3 = 5, sehingga angka satuannya adalah 5.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    },
+    {
+      "no": 50,
+      "prompt": "[Kolom 5] Hitung angka satuan (digit terakhir) dari penjumlahan berikut: 4 + 4 = ...",
+      "options": [
+        "7",
+        "0",
+        "8",
+        "9"
+      ],
+      "answer": "8",
+      "explanation": "4 + 4 = 8, sehingga angka satuannya adalah 8.",
+      "category": "kolom-5",
+      "difficulty": "easy",
+      "points": 1
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AiProgressView, Button, Dialog, EmptyState, Field, Notice, SegmentedControl, Skeleton, TextInput } from "../components/ui";
 
@@ -213,7 +214,8 @@ function ProfileInner() {
           <h1 className="page-title">Profile &amp; CVs</h1>
           <p className="page-subtitle">Your verified career facts and CV documents. AI never claims anything outside this profile.</p>
         </div>
-        <div className="page-header-actions">
+        <div className="page-header-actions" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <Link href="/welcome" className="btn btn-secondary btn-sm">Quickstart</Link>
           <SegmentedControl
             label="Profile section"
             value={tab}

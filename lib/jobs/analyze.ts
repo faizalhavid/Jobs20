@@ -1,19 +1,7 @@
-import { z } from "zod";
 import { db } from "@/lib/db";
-import { completeJsonForGoal, loadUserAiSettings, type ResolvedAi } from "@/lib/ai/registry";
 import { setAiProgress, clearAiProgress, aiLockConflict } from "@/lib/ai/progress";
 
-const FitOut = z.object({
-  score: z.number().optional().default(0).transform((n) => Math.round(n <= 1 && n > 0 ? n * 100 : n)).pipe(z.number().min(0).max(100)),
-  matched: z.array(z.object({ requirement: z.string().default(""), evidence: z.string().default("") }).passthrough()).optional().default([]),
-  gaps: z.array(z.string()).optional().default([]),
-  priority: z.string().optional().default("medium").transform((s) => s.toLowerCase()).pipe(z.enum(["high", "medium", "low"]).catch("medium")),
-  rationale: z.string().optional().default(""),
-}).passthrough();
-const CvRecOut = z.object({ cvId: z.string().nullable(), rationale: z.string() });
-
-/** Normalize provider variance: handles both {score, matched, gaps, rationale} and
- *  {job_fit_analysis: {overall_score, summary, requirements_coverage[] | requirements_assessment[]}}. */
+/** Normalize provider variance (kept exported for tests / compatibility). */
 export function normalizeFitRaw(raw: unknown): unknown {
   if (!raw || typeof raw !== "object") return raw;
   const r = raw as Record<string, unknown>;
@@ -48,38 +36,53 @@ export function normalizeFitRaw(raw: unknown): unknown {
   };
 }
 
-export function profileContext(p: {
-  fullName: string | null; headline: string | null; summary: string | null;
-  skills: { name: string; category: string | null }[];
-  experience: { title: string; company: string; description: string | null; skills: string | null }[];
-  education: { school: string; degree: string | null; field: string | null }[];
-}): string {
-  return JSON.stringify({
-    name: p.fullName, headline: p.headline, summary: p.summary,
-    skills: p.skills.map((s) => s.name),
-    experience: p.experience.map((e) => ({ title: e.title, company: e.company, description: e.description, skills: e.skills })),
-    education: p.education.map((e) => ({ school: e.school, degree: e.degree, field: e.field })),
-  });
+const STOP_WORDS = new Set([
+  "with", "from", "that", "this", "have", "your", "will", "able", "work", "team",
+  "good", "plus", "must", "year", "years", "strong", "skills", "skill", "experience",
+  "working", "knowledge", "understanding", "minimum", "using", "preferred", "required",
+  "yang", "dengan", "untuk", "dalam", "minimal", "tahun", "pengalaman", "mampu", "baik",
+  "menguasai", "memiliki", "diutamakan", "nilai", "lebih", "serta", "atau", "dan",
+]);
+
+function tokenize(s: string): string[] {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9#+./ -]/g, " ")
+    .split(/[\s,/]+/)
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
 }
 
-const FIT_SYSTEM = `You analyze job fit. Use ONLY the candidate facts provided — never invent employers, skills, dates, or metrics.
-For each requirement, cite the candidate evidence verbatim or mark it a gap. Gaps are honest absences, not failures.
-Score 0-100 by requirement coverage weighted by importance in the posting. priority: high>=70 matched-weighted, medium>=45, else low.
-Return JSON: {score, matched: [{requirement, evidence}], gaps: [string], priority, rationale}.`;
+function recommendCvLocal(
+  cvs: { id: string; fileName: string; category: string | null; tags: string | null; isDefault: boolean }[],
+  jobTokens: Set<string>,
+): { cvId: string | null; rationale: string } {
+  if (!cvs.length) return { cvId: null, rationale: "no CVs uploaded yet" };
+  let best = cvs.find((c) => c.isDefault) ?? cvs[0];
+  let bestHits = -1;
+  for (const cv of cvs) {
+    const cvTokens = tokenize(`${cv.fileName} ${cv.category ?? ""} ${cv.tags ?? ""}`);
+    const hits = cvTokens.filter((t) => jobTokens.has(t)).length;
+    if (hits > bestHits || (hits === bestHits && cv.isDefault)) {
+      bestHits = hits;
+      best = cv;
+    }
+  }
+  const rationale = bestHits > 0
+    ? `Recommended ${best.fileName} (${bestHits} keyword match${bestHits === 1 ? "" : "es"} with job tags).`
+    : `Defaulted to ${best.fileName} (no category/tag keyword overlap).`;
+  return { cvId: best.id, rationale };
+}
 
-const CV_SYSTEM = `You recommend which CV document to attach for a job. Choose by category/tags fit to the job's requirements.
-Return cvId as the exact id string from the list, or null if none fit. rationale: one sentence.`;
-
+/** Deterministic, zero-AI fit analysis: matches job requirements against candidate profile facts. */
 export async function analyzeJob(jobId: string): Promise<void> {
   const job = await db.job.findUnique({ where: { id: jobId } });
   if (!job) return;
   if (aiLockConflict(jobId, "fit") || ["extracting", "generating"].includes(job.status)) {
-    console.warn(`[jobs] analyze ${jobId} skipped: another AI step is running`);
+    console.warn(`[jobs] analyze ${jobId} skipped: another step is running`);
     return;
   }
   try {
-    const aiSettings = await loadUserAiSettings(job.userId);
-    let resolvedFit: ResolvedAi | null = null;
     await db.job.update({ where: { id: jobId }, data: { status: "analyzing" } });
     setAiProgress(jobId, "fit", 0);
 
@@ -94,80 +97,98 @@ export async function analyzeJob(jobId: string): Promise<void> {
       }),
     ]);
     if (!profile) throw new Error("candidate profile not found");
-    const requirements: string[] = (() => { try { return job.requirements ? JSON.parse(job.requirements) : []; } catch { return []; } })();
+
+    const requirements: string[] = (() => {
+      try {
+        const parsed = job.requirements ? JSON.parse(job.requirements) : [];
+        return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+      } catch {
+        return [];
+      }
+    })();
 
     setAiProgress(jobId, "fit", 1);
-    const fitRaw = await completeJsonForGoal("fit.analyze", {
-      system: FIT_SYSTEM,
-      user: JSON.stringify({
-        job: { company: job.company, title: job.title, location: job.location, requirements, description: job.description },
-        candidate: JSON.parse(profileContext(profile)),
-      }),
-    }, "fit", aiSettings, { items: requirements.length }, (r) => { resolvedFit = r; });
+    const skillNames = profile.skills.map((s) => s.name);
+    const corpusParts = [
+      profile.headline ?? "",
+      profile.summary ?? "",
+      ...skillNames,
+      ...profile.experience.map((e) => `${e.title} ${e.company} ${e.description ?? ""} ${e.skills ?? ""}`),
+      ...profile.education.map((e) => `${e.school} ${e.degree ?? ""} ${e.field ?? ""}`),
+    ];
+    const profileTokens = new Set(tokenize(corpusParts.join(" ")));
+    const profileLower = corpusParts.join(" \n ").toLowerCase();
 
-    const fit = FitOut.parse(normalizeFitRaw(fitRaw));
+    const matched: { requirement: string; evidence: string }[] = [];
+    const gaps: string[] = [];
 
-    let recommendedCvId: string | null = null;
-    let cvRationale = "no CVs uploaded yet";
-    if (cvs.length) {
-      setAiProgress(jobId, "fit", 2);
-      const recRaw = await completeJsonForGoal("fit.cv-recommend", {
-        system: CV_SYSTEM,
-        user: JSON.stringify({
-          job: { company: job.company, title: job.title, requirements },
-          fit: { matched: fit.matched, gaps: fit.gaps },
-          cvs,
-        }),
-      }, "validate", aiSettings, { items: cvs.length });
-      const rec = CvRecOut.parse(recRaw);
-      if (rec.cvId && cvs.some((c) => c.id === rec.cvId)) {
-        recommendedCvId = rec.cvId;
-        cvRationale = rec.rationale;
-      } else {
-        cvRationale = rec.rationale;
+    if (requirements.length > 0) {
+      for (const req of requirements) {
+        const skillHit = skillNames.find((sk) => sk.length >= 2 && req.toLowerCase().includes(sk.toLowerCase()));
+        if (skillHit) {
+          matched.push({ requirement: req, evidence: `Matched skill: ${skillHit}` });
+          continue;
+        }
+        const reqTokens = [...new Set(tokenize(req))];
+        const hits = reqTokens.filter((t) => profileTokens.has(t) || (t.length >= 4 && profileLower.includes(t)));
+        const ratio = reqTokens.length ? hits.length / reqTokens.length : 0;
+        if (hits.length >= 2 || ratio >= 0.35) {
+          matched.push({ requirement: req, evidence: `Matched keywords: ${hits.slice(0, 5).join(", ")}` });
+        } else {
+          gaps.push(req);
+        }
+      }
+    } else {
+      // No parsed requirements list: compare job title/description against candidate skills
+      const jobText = `${job.title ?? ""} ${job.description ?? job.rawSource}`.toLowerCase();
+      for (const sk of skillNames) {
+        if (sk.length >= 2 && jobText.includes(sk.toLowerCase())) {
+          matched.push({ requirement: sk, evidence: "Found in profile skills and job posting" });
+        }
       }
     }
 
+    const total = matched.length + gaps.length;
+    const score = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+    const priority = score >= 70 ? "high" : score >= 45 ? "medium" : "low";
+
+    setAiProgress(jobId, "fit", 2);
+    const jobTokens = new Set(tokenize(`${job.title ?? ""} ${requirements.join(" ")} ${job.description ?? ""}`));
+    const cvRec = recommendCvLocal(cvs, jobTokens);
+
+    const summary = requirements.length > 0
+      ? `Matched ${matched.length} of ${requirements.length} requirement(s) locally against your profile (no AI used).`
+      : `Found ${matched.length} matching profile skill(s) in the posting (no requirements list parsed; no AI used).`;
+
     setAiProgress(jobId, "fit", 3);
-    const used = resolvedFit as ResolvedAi | null;
     await db.fitAnalysis.upsert({
       where: { jobId },
       update: {
-        score: Math.round(fit.score),
-        matched: JSON.stringify(fit.matched),
-        gaps: JSON.stringify(fit.gaps),
-        priority: fit.priority,
-        rationale: `${fit.rationale}${cvRationale ? ` | CV: ${cvRationale}` : ""}`,
-        provider: used?.providerId ?? null,
-        model: used?.model ?? null,
+        score,
+        matched: JSON.stringify(matched),
+        gaps: JSON.stringify(gaps),
+        priority,
+        rationale: `${summary} | CV: ${cvRec.rationale}`,
+        provider: "local",
+        model: "keyword-match",
       },
       create: {
         jobId,
-        score: Math.round(fit.score),
-        matched: JSON.stringify(fit.matched),
-        gaps: JSON.stringify(fit.gaps),
-        priority: fit.priority,
-        rationale: `${fit.rationale}${cvRationale ? ` | CV: ${cvRationale}` : ""}`,
-        provider: used?.providerId ?? null,
-        model: used?.model ?? null,
+        score,
+        matched: JSON.stringify(matched),
+        gaps: JSON.stringify(gaps),
+        priority,
+        rationale: `${summary} | CV: ${cvRec.rationale}`,
+        provider: "local",
+        model: "keyword-match",
       },
     });
-    if (recommendedCvId) {
+    if (cvRec.cvId) {
       const latestDraft = await db.applicationDraft.findFirst({ where: { jobId }, orderBy: { version: "desc" }, select: { id: true } });
       if (latestDraft) {
-        await db.applicationDraft.update({ where: { id: latestDraft.id }, data: { recommendedCvId } });
+        await db.applicationDraft.update({ where: { id: latestDraft.id }, data: { recommendedCvId: cvRec.cvId } });
       }
     }
-    await db.aiUsageLog.create({
-      data: {
-        jobId,
-        capability: "fit",
-        goal: "fit.analyze",
-        provider: used?.providerId ?? "unknown",
-        model: used?.model ?? "unknown",
-        effort: "medium",
-      },
-    });
     await db.job.update({ where: { id: jobId }, data: { status: "analyzed" } });
   } catch (e) {
     console.error(`[jobs] analyze ${jobId} failed:`, e);

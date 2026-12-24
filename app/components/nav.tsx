@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { href: "/jobs", label: "Jobs", match: (p: string) => p === "/" || p.startsWith("/jobs") },
+  { href: "/", label: "Overview", match: (p: string) => p === "/" },
+  { href: "/jobs", label: "Jobs", match: (p: string) => p.startsWith("/jobs") },
   {
     href: "/pipeline",
     label: "Pipeline",
@@ -22,7 +23,7 @@ export function Nav() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link href="/jobs" className="brand" aria-label="Job20 home">
+        <Link href="/" className="brand" aria-label="Job20 home">
           <span className="brand-mark" aria-hidden="true">20</span>
           <span className="brand-name">Job20</span>
         </Link>

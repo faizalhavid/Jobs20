@@ -4,6 +4,10 @@ import { buildRawMessage } from "../lib/gmail";
 import { capEffort, mapEffortForGoal } from "../lib/ai/effort";
 import { similarity, isLikelyDuplicate } from "../lib/spike/dedupe";
 import { isExtractionTooLong } from "../lib/jobs/process";
+import { hasValidFileSignature, isSpecialUser } from "../lib/jobs/limits";
+import { parseJobText } from "../lib/jobs/parse-text";
+import { computeWordEditRatio, diffExtractionFields } from "../lib/training/feedback";
+import { renderTemplate } from "../lib/jobs/templates";
 
 describe("normalizeFitRaw", () => {
   test("handles standard shape untouched", () => {
@@ -81,5 +85,88 @@ describe("dedupe & extraction bounds", () => {
     expect(isExtractionTooLong({ description: "x".repeat(8001), requirements: [] })).toBe(true);
     expect(isExtractionTooLong({ description: "ok", requirements: Array(21).fill("req") })).toBe(true);
     expect(isExtractionTooLong({ description: "ok", requirements: ["TS"] })).toBe(false);
+  });
+
+  test("hasValidFileSignature validates PDF/JPEG/PNG/WebP magic bytes", () => {
+    const pdf = Buffer.from("%PDF-1.4\n0000000");
+    const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
+    const bad = Buffer.from("not a real image file");
+    expect(hasValidFileSignature(pdf, "pdf")).toBe(true);
+    expect(hasValidFileSignature(jpeg, "image")).toBe(true);
+    expect(hasValidFileSignature(png, "image")).toBe(true);
+    expect(hasValidFileSignature(bad, "image")).toBe(false);
+    expect(hasValidFileSignature(bad, "pdf")).toBe(false);
+  });
+
+  test("isSpecialUser checks isUnlimited flag and UNLIMITED_USER_EMAILS", () => {
+    expect(isSpecialUser({ email: "a@b.com", isUnlimited: true })).toBe(true);
+    const prev = process.env.UNLIMITED_USER_EMAILS;
+    process.env.UNLIMITED_USER_EMAILS = "vip@example.com, admin@example.com";
+    expect(isSpecialUser({ email: "VIP@example.com", isUnlimited: false })).toBe(true);
+    expect(isSpecialUser({ email: "regular@example.com", isUnlimited: false })).toBe(false);
+    process.env.UNLIMITED_USER_EMAILS = prev;
+  });
+
+  test("parseJobText extracts structured job fields without AI", () => {
+    const sample = `
+PT Nusantara Digital
+Position: Senior Backend Engineer
+Location: Jakarta (Hybrid)
+Full-time
+Deadline: 31 December 2026
+
+Requirements:
+- 3+ years experience with TypeScript and Node.js
+- Familiar with PostgreSQL and REST APIs
+
+How to apply:
+Send your CV to hr@nusantara.example with subject Senior Backend Engineer
+    `;
+    const out = parseJobText(sample);
+    expect(out.company).toBe("PT Nusantara Digital");
+    expect(out.title).toBe("Senior Backend Engineer");
+    expect(out.location).toBe("Jakarta (Hybrid)");
+    expect(out.employmentType?.toLowerCase()).toBe("full-time");
+    expect(out.deadline).toBe("31 December 2026");
+    expect(out.recruiterEmail).toBe("hr@nusantara.example");
+    expect(out.requirements.length).toBe(2);
+    expect(out.language).toBe("en");
+  });
+
+  test("computeWordEditRatio and diffExtractionFields produce compact training diffs", () => {
+    expect(computeWordEditRatio("Hello hiring team", "Hello hiring team")).toBe(0);
+    expect(computeWordEditRatio("Hello hiring team", "Hi engineering team")).toBeGreaterThan(0);
+
+    const diff = diffExtractionFields(
+      { company: null, title: "Backend Engineer", recruiterEmail: "hr@acme.c0m" },
+      { company: "Acme", title: "Backend Engineer", recruiterEmail: "hr@acme.com" },
+    );
+    expect(diff.changed).toEqual(["company", "recruiterEmail"]);
+    expect(diff.fields).toEqual({
+      company: { before: null, after: "Acme" },
+      recruiterEmail: { before: "hr@acme.c0m", after: "hr@acme.com" },
+    });
+  });
+
+  test("renderTemplate produces humanized email honoring subject instructions and language", () => {
+    const out = renderTemplate("smart", {
+      company: "PT Meratus",
+      title: "Backend Engineer",
+      language: "id",
+      applicationInstructions: 'Subject: "LAMARAN - [ROLE] - [NAME]"',
+      requirements: ["Node.js", "PostgreSQL"],
+      candidate: {
+        fullName: "Faizal N",
+        headline: "Backend Engineer",
+        summary: "Fokus membangun sistem backend yang stabil dan mudah dirawat.",
+        skills: ["Node.js", "PostgreSQL", "Docker"],
+        experience: [{ title: "Software Engineer", company: "Acme", description: "Membangun API Node.js" }],
+      },
+    });
+    expect(out?.subject).toBe("LAMARAN - Backend Engineer - Faizal N");
+    expect(out?.body).toContain("Halo Tim Rekrutmen PT Meratus,");
+    expect(out?.body).toContain("Node.js, PostgreSQL");
+    expect(out?.body).toContain("10–15 menit");
   });
 });

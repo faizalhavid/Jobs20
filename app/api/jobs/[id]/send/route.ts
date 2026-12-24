@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { db, getSingletonUser } from "@/lib/db";
 import { readStoredFile } from "@/lib/storage";
 import { createGmailDraft, sendGmail, resolveEncryptedRefreshToken, type MailAttachment } from "@/lib/gmail";
+import { recordDraftFeedback } from "@/lib/training/feedback";
 import { z } from "zod";
 import { getAiProgress } from "@/lib/ai/progress";
 
@@ -67,6 +69,27 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       },
     });
     await db.job.update({ where: { id }, data: { status: action === "draft" ? "draft_created" : "sent" } });
+    if (action === "send") {
+      after(async () => {
+        const firstDraft = await db.applicationDraft.findFirst({
+          where: { jobId: id },
+          orderBy: { version: "asc" },
+          select: { subject: true, body: true },
+        });
+        await recordDraftFeedback({
+          userId: user.id,
+          jobId: id,
+          channel: "gmail_send",
+          tone: draft.tone,
+          language: draft.language,
+          draftVersion: draft.version,
+          initialSubject: firstDraft?.subject ?? draft.subject ?? "",
+          initialBody: firstDraft?.body ?? draft.body ?? "",
+          finalSubject: draft.subject ?? "",
+          finalBody: draft.body ?? "",
+        });
+      });
+    }
     return Response.json({ ok: true, action, gmailId, applicationId: application.id });
   } catch (e) {
     console.error(`[gmail] ${action} failed for job ${id}:`, e);

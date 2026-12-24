@@ -43,7 +43,9 @@ export default function JobDetailPage() {
   const [statusSaving, setStatusSaving] = useState(false);
   const [draftSave, setDraftSave] = useState<{ tone: "idle" | "saving" | "saved" | "error"; message: string }>({ tone: "idle", message: "" });
   const [confirmSendOpen, setConfirmSendOpen] = useState(false);
+  const [sourcePreviewOpen, setSourcePreviewOpen] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const [draftSlow, setDraftSlow] = useState(false);
   const [manualSaving, setManualSaving] = useState(false);
   const [cvs, setCvs] = useState<CvOption[]>([]);
   const [selectedCvId, setSelectedCvId] = useState("");
@@ -67,6 +69,36 @@ export default function JobDetailPage() {
   }, [id]);
 
   const isInFlight = !!job && (!!job.aiProgress || ["extracting", "analyzing", "generating"].includes(job.status));
+  const isGenerating = busy === "generate" || busy === "regenerate" || job?.status === "generating";
+
+  useEffect(() => {
+    if (!isGenerating) {
+      setDraftSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setDraftSlow(true), 10_000);
+    return () => clearTimeout(timer);
+  }, [isGenerating]);
+
+  async function useTemplateNow(force = false) {
+    setBusy("template-draft");
+    try {
+      const r = await fetch(`/api/jobs/${id}/template-draft`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ force }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error ?? `HTTP ${r.status}`);
+      setJob(d);
+      setDraftSlow(false);
+      setActionStatus({ tone: "success", message: "Template draft created." });
+    } catch (e: any) {
+      setActionStatus({ tone: "error", message: e?.message || "Failed to create template draft." });
+    } finally {
+      setBusy(null);
+    }
+  }
   useEffect(() => {
     if (!isInFlight) return;
     const t = setInterval(() => { reloadJob().catch(() => {}); }, 4000);
@@ -226,6 +258,163 @@ export default function JobDetailPage() {
     { label: "Extracted", value: job.extractedAt ? formatDate(job.extractedAt) : null },
   ];
 
+  const hasSource = job.sourceType === "image" || job.sourceType === "pdf";
+
+  const fitAnalysisPanel = (
+    <div className="panel">
+      <div className="panel-header">
+        <div>
+          <h2 className="section-title">Fit analysis</h2>
+          <p className="meta" style={{ marginTop: 4 }}>How this role matches your profile.</p>
+        </div>
+        {job.fit && (
+          <Button variant="secondary" size="sm" disabled={aiBusy} loading={busy === "reanalyze"} onClick={() => runAction("reanalyze", "Re-analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}>
+            Re-analyze
+          </Button>
+        )}
+      </div>
+      <div className="panel-body">
+        {!job.fit ? (
+          <div className="fit-empty">
+            <div>
+              <p className="empty-title" style={{ textAlign: "left" }}>No fit analysis yet</p>
+              <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 6, maxWidth: 560 }}>
+                Run analysis after extraction to see your match score, evidence, and gaps.
+              </p>
+            </div>
+            <div className="fit-empty-action">
+              <Button
+                disabled={!job.extractedAt || aiBusy}
+                loading={busy === "analyze" || job.status === "analyzing"}
+                onClick={() => runAction("analyze", "Analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}
+              >
+                {job.status === "analyzing" ? "Analyzing…" : "Analyze fit"}
+              </Button>
+              {!job.extractedAt && <p className="field-hint mt-8">Available after extraction completes.</p>}
+            </div>
+          </div>
+        ) : (
+          <div className="fit-result">
+            <div className="fit-summary">
+              <div className="fit-score-block">
+                <div className="fit-score-top">
+                  <div>
+                    <span className="score-big">{job.fit.score ?? "—"}</span>
+                    <span className="score-label">/ 100</span>
+                  </div>
+                  {job.fit.priority && (
+                    <span className={`pill ${job.fit.priority === "high" ? "pill-success" : job.fit.priority === "medium" ? "pill-warn" : "pill-neutral"}`}>
+                      <span className="pill-dot" aria-hidden="true" />
+                      {job.fit.priority.charAt(0).toUpperCase() + job.fit.priority.slice(1)} priority
+                    </span>
+                  )}
+                </div>
+                <div className="score-meter" aria-hidden="true">
+                  <span className="score-meter-fill" style={{ width: `${Math.max(0, Math.min(100, Number.isFinite(Number(job.fit.score)) ? Number(job.fit.score) : 0))}%` }} />
+                </div>
+                <p className="meta" style={{ marginTop: 8 }}>Match score based on your profile evidence.</p>
+              </div>
+              <div className="fit-stats">
+                <div className="fit-stat">
+                  <div className="fit-stat-value">{matched.length}</div>
+                  <div className="fit-stat-label">Matched</div>
+                </div>
+                <div className="fit-stat">
+                  <div className="fit-stat-value">{gaps.length}</div>
+                  <div className="fit-stat-label">Gaps</div>
+                </div>
+              </div>
+            </div>
+
+            {job.fit.rationale && (
+              <div className="fit-rationale">
+                <div className="subsection-title">Why this score</div>
+                <p className="prose" style={{ maxWidth: "none" }}>{job.fit.rationale}</p>
+              </div>
+            )}
+
+            <div className="fit-columns">
+              <div className="fit-col">
+                <div className="fit-col-header">
+                  <h3 className="subsection-title" style={{ marginBottom: 0 }}>Matched requirements</h3>
+                  <span className="meta">{matched.length}</span>
+                </div>
+                {matched.length > 0 ? (
+                  <ul className="fit-list">
+                    {matched.map((x, i) => (
+                      <li key={i} className="fit-list-item is-match">
+                        <span className="fit-list-mark" aria-hidden="true">✓</span>
+                        <div>
+                          <div className="fit-list-title">{x.requirement}</div>
+                          <div className="fit-list-evidence">{x.evidence}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="meta">No matched requirements yet.</p>
+                )}
+              </div>
+
+              <div className="fit-col">
+                <div className="fit-col-header">
+                  <h3 className="subsection-title" style={{ marginBottom: 0 }}>Gaps</h3>
+                  <span className="meta">{gaps.length}</span>
+                </div>
+                {gaps.length > 0 ? (
+                  <ul className="fit-list">
+                    {gaps.map((x, i) => (
+                      <li key={i} className="fit-list-item is-gap">
+                        <span className="fit-list-mark" aria-hidden="true">–</span>
+                        <div>
+                          <div className="fit-list-title">{x}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="meta">No gaps identified.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const referenceSection = (
+    <div className="reference-stack">
+      <p className="reference-label">Reference</p>
+      {reqs.length > 0 && (
+        <details className="details-toggle">
+          <summary><span>Requirements</span><span className="meta" style={{ marginLeft: "auto", marginRight: 8 }}>{reqs.length}</span></summary>
+          <div className="details-body">
+            <div className="panel-body" style={{ paddingTop: 16, paddingBottom: 16 }}>
+              <ul className="chips">{reqs.map((r, i) => <li key={i} className="chip">{r}</li>)}</ul>
+            </div>
+          </div>
+        </details>
+      )}
+      {job.description && (
+        <details className="details-toggle">
+          <summary>Description</summary>
+          <div className="details-body">
+            <div className="panel-body" style={{ paddingTop: 16, paddingBottom: 16 }}>
+              <p className="prose">{job.description}</p>
+            </div>
+          </div>
+        </details>
+      )}
+      <details className="details-toggle">
+        <summary>Raw capture</summary>
+        <div className="details-body">
+          <pre className="raw-block">{job.rawSource}</pre>
+        </div>
+      </details>
+    </div>
+  );
+
   return (
     <main className="page-enter">
       <Link href="/jobs" className="back-link">
@@ -257,18 +446,19 @@ export default function JobDetailPage() {
       {job.status === "needs_attention" && (
         <Notice tone="warn" title="Extraction needs attention" className="mb-16">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-            <span>The raw source was saved, but extraction didn’t finish cleanly.</span>
-            <Button variant="secondary" size="sm" loading={busy === "retry"} onClick={() => runAction("retry", "Retrying extraction…", async () => { await fetch(`/api/jobs/${id}`, { method: "POST" }); })}>
-              Retry extraction
-            </Button>
+            <span>No AI was used automatically. Fill in Job details manually below, retry free parsing, or opt into Vision AI.</span>
+            <div className="btn-row">
+              <Button variant="secondary" size="sm" loading={busy === "retry"} onClick={() => runAction("retry", "Retrying free extraction…", async () => { await fetch(`/api/jobs/${id}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ useVisionAi: false }) }); })}>
+                Retry free parse
+              </Button>
+              {hasSource && (
+                <Button variant="ghost" size="sm" loading={busy === "retry-vision"} onClick={() => runAction("retry-vision", "Extracting with Vision AI…", async () => { await fetch(`/api/jobs/${id}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ useVisionAi: true }) }); })}>
+                  Extract with Vision AI
+                </Button>
+              )}
+            </div>
           </div>
         </Notice>
-      )}
-
-      {(job.status === "captured" || job.status === "needs_attention") && (
-        <div className="mb-16">
-          <Button variant="secondary" size="sm" onClick={openManualEntry}>Manual entry</Button>
-        </div>
       )}
 
       {job.duplicates && job.duplicates.length > 0 && (
@@ -305,52 +495,56 @@ export default function JobDetailPage() {
         </div>
       )}
 
-      <div className="panel next-action-panel">
-        <div className="next-action-main">
-          <p className="next-action-label">Next step</p>
-          <h2 className="next-action-title">{nextAction.label}</h2>
-          <p className="next-action-hint">{nextAction.hint}</p>
-        </div>
-        <div className="next-action-cta">
-          {nextAction.action === "retry" && (
-            <Button loading={busy === "retry"} disabled={aiBusy} onClick={() => runAction("retry", "Retrying extraction…", async () => { await fetch(`/api/jobs/${id}`, { method: "POST" }); })}>Retry extraction</Button>
-          )}
-          {nextAction.action === "analyze" && (
-            <Button disabled={!job.extractedAt || aiBusy} loading={busy === "analyze" || job.status === "analyzing"} onClick={() => runAction("analyze", "Analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}>
-              {job.status === "analyzing" ? "Analyzing…" : "Analyze fit"}
+      {draftSlow && isGenerating && (
+        <Notice tone="warn" title="Drafting memakan waktu lebih lama dari biasanya" className="mb-16">
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginTop: 4 }}>
+            <span>Kamu bisa lanjut menunggu, atau langsung gunakan draft template lokal (gratis &amp; instan).</span>
+            <Button variant="secondary" size="sm" loading={busy === "template-draft"} onClick={() => useTemplateNow(true)}>
+              Gunakan template sekarang
             </Button>
-          )}
-          {nextAction.action === "generate" && (
-            <>
-              <Button disabled={!job.extractedAt || aiBusy} loading={busy === "generate" || job.status === "generating"} onClick={() => runAction("generate", "Generating draft…", async () => {
-                await fetch(`/api/jobs/${id}/generate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ language: genLang || undefined, tone: genTone, coverLetter: genCover }) });
-              })}>
-                {job.status === "generating" ? "Generating…" : "Generate draft"}
+          </div>
+        </Notice>
+      )}
+
+      <div className="panel next-action-panel">
+        <div className="next-action-top">
+          <div className="next-action-main">
+            <h2 className="next-action-title">{nextAction.label}</h2>
+            <p className="next-action-hint">{nextAction.hint}</p>
+          </div>
+          <div className="btn-row">
+            {nextAction.action === "retry" && (
+              <Button loading={busy === "retry"} disabled={aiBusy} onClick={() => runAction("retry", "Retrying extraction…", async () => { await fetch(`/api/jobs/${id}`, { method: "POST" }); })}>Retry extraction</Button>
+            )}
+            {nextAction.action === "analyze" && (
+              <Button disabled={!job.extractedAt || aiBusy} loading={busy === "analyze" || job.status === "analyzing"} onClick={() => runAction("analyze", "Analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}>
+                {job.status === "analyzing" ? "Analyzing…" : "Analyze fit"}
               </Button>
-              <Button variant="secondary" disabled={!job.extractedAt || aiBusy} loading={busy === "template-draft"} onClick={async () => {
-                try {
-                  const r = await fetch(`/api/jobs/${id}/template-draft`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({}) });
-                  if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.error ?? `HTTP ${r.status}`); }
-                  const d = await r.json();
-                  setJob(d);
-                  setActionStatus({ tone: "success", message: "Template draft created." });
-                } catch (e: any) {
-                  setActionStatus({ tone: "error", message: e?.message || "Failed to create template draft." });
-                }
-              }}>New draft from template</Button>
-            </>
-          )}
-          {nextAction.action === "scroll" && (
-            <a className="btn btn-secondary" href="#duplicates">Review duplicate</a>
-          )}
-          {nextAction.action === "none" && (job.status === "sent" || job.status === "archived") && (
-            <Button variant="secondary" onClick={() => updateJobStatus("draft_ready")} loading={statusSaving}>Reopen job</Button>
-          )}
+            )}
+            {nextAction.action === "generate" && (
+              <>
+                <Button disabled={!job.extractedAt || aiBusy} loading={busy === "generate" || job.status === "generating"} onClick={() => runAction("generate", "Generating draft…", async () => {
+                  await fetch(`/api/jobs/${id}/generate`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ language: genLang || undefined, tone: genTone, coverLetter: genCover }) });
+                })}>
+                  {job.status === "generating" ? "Generating…" : "Generate draft"}
+                </Button>
+                <Button variant="secondary" disabled={!job.extractedAt} loading={busy === "template-draft"} onClick={() => useTemplateNow(isGenerating)}>
+                  Use template
+                </Button>
+              </>
+            )}
+            {nextAction.action === "scroll" && (
+              <a className="btn btn-secondary" href="#duplicates">Review duplicate</a>
+            )}
+            {nextAction.action === "none" && (job.status === "sent" || job.status === "archived") && (
+              <Button variant="secondary" onClick={() => updateJobStatus("draft_ready")} loading={statusSaving}>Reopen job</Button>
+            )}
+          </div>
         </div>
         <div className="next-action-status">
-          <label className="next-status-label" htmlFor="pipeline-status">Pipeline</label>
-          <div className="next-status-controls">
-            <select id="pipeline-status" className="input next-status-select" value={job.status} onChange={(e) => updateJobStatus(e.target.value)} disabled={statusSaving || aiBusy} title={aiBusy ? "Locked while an AI step is running" : undefined}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <label className="next-status-label" htmlFor="pipeline-status">Status</label>
+            <select id="pipeline-status" className="input next-status-select" style={{ width: 170, minHeight: 34 }} value={job.status} onChange={(e) => updateJobStatus(e.target.value)} disabled={statusSaving || aiBusy} title={aiBusy ? "Locked while an AI step is running" : undefined}>
               <option value="captured">Captured</option>
               <option value="needs_attention">Needs attention</option>
               <option value="duplicate_review">Duplicate review</option>
@@ -360,6 +554,8 @@ export default function JobDetailPage() {
               <option value="sent">Applied / Sent</option>
               <option value="archived">Archived</option>
             </select>
+          </div>
+          <div className="btn-row">
             {job.status !== "sent" && <Button variant="ghost" size="sm" loading={statusSaving} onClick={() => updateJobStatus("sent")}>Mark applied</Button>}
             {job.status !== "archived" && <Button variant="ghost" size="sm" loading={statusSaving} onClick={() => updateJobStatus("archived")}>Archive</Button>}
           </div>
@@ -372,153 +568,72 @@ export default function JobDetailPage() {
             <div className="panel-header">
               <div>
                 <h2 className="section-title">Job details</h2>
-                <p className="meta" style={{ marginTop: 4 }}>Extracted from the captured source.</p>
+                <p className="meta" style={{ marginTop: 4 }}>
+                  {manualOpen ? "Fill in details directly while viewing the source." : "Extracted from the captured source."}
+                </p>
               </div>
-            </div>
-            <div className="panel-body">
-              <div className="fact-grid">
-                {facts.map((f) => (
-                  <div className="fact" key={f.label}>
-                    <div className="fact-label">{f.label}</div>
-                    <div className={`fact-value ${!f.value ? "fact-value-empty" : ""}`}>{f.value || "Not found"}</div>
-                  </div>
-                ))}
-                {job.applicationInstructions && (
-                  <div className="fact fact-full">
-                    <div className="fact-label">Application instructions</div>
-                    <div className="fact-value">{job.applicationInstructions}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-header">
-              <div>
-                <h2 className="section-title">Fit analysis</h2>
-                <p className="meta" style={{ marginTop: 4 }}>How this role matches your profile.</p>
-              </div>
-              {job.fit && (
-                <Button variant="secondary" size="sm" disabled={aiBusy} loading={busy === "reanalyze"} onClick={() => runAction("reanalyze", "Re-analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}>
-                  Re-analyze
-                </Button>
+              {!job.extractedAt && !manualOpen && (
+                <Button variant="secondary" size="sm" onClick={openManualEntry}>Manual entry</Button>
+              )}
+              {manualOpen && (
+                <Button variant="ghost" size="sm" onClick={() => setManualOpen(false)}>Cancel</Button>
               )}
             </div>
-            <div className="panel-body">
-              {!job.fit ? (
-                <div className="fit-empty">
-                  <div>
-                    <p className="empty-title" style={{ textAlign: "left" }}>No fit analysis yet</p>
-                    <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 6, maxWidth: 560 }}>
-                      Run analysis after extraction to see your match score, evidence, and gaps.
-                    </p>
+            {manualOpen ? (
+              <>
+                <div className="panel-body stack" style={{ gap: 14 }}>
+                  <div className="field-row">
+                    <ManualField id="manual-title" label="Title *" value={manualForm.title} onChange={(v) => setManualForm({ ...manualForm, title: v })} />
+                    <ManualField id="manual-company" label="Company" value={manualForm.company} onChange={(v) => setManualForm({ ...manualForm, company: v })} />
                   </div>
-                  <div className="fit-empty-action">
-                    <Button
-                      disabled={!job.extractedAt || aiBusy}
-                      loading={busy === "analyze" || job.status === "analyzing"}
-                      onClick={() => runAction("analyze", "Analyzing fit…", async () => { await fetch(`/api/jobs/${id}/analyze`, { method: "POST" }); })}
-                    >
-                      {job.status === "analyzing" ? "Analyzing…" : "Analyze fit"}
-                    </Button>
-                    {!job.extractedAt && <p className="field-hint mt-8">Available after extraction completes.</p>}
+                  <div className="field-row">
+                    <ManualField id="manual-location" label="Location" value={manualForm.location} onChange={(v) => setManualForm({ ...manualForm, location: v })} />
+                    <ManualField id="manual-employmentType" label="Employment type" value={manualForm.employmentType} onChange={(v) => setManualForm({ ...manualForm, employmentType: v })} />
+                  </div>
+                  <div className="field-row">
+                    <ManualField id="manual-language" label="Language" value={manualForm.language} onChange={(v) => setManualForm({ ...manualForm, language: v })} />
+                    <ManualField id="manual-deadline" label="Deadline" value={manualForm.deadline} onChange={(v) => setManualForm({ ...manualForm, deadline: v })} />
+                  </div>
+                  <ManualField id="manual-recruiterEmail" label="Recruiter email" value={manualForm.recruiterEmail} onChange={(v) => setManualForm({ ...manualForm, recruiterEmail: v })} />
+                  <ManualField id="manual-applicationInstructions" label="Application instructions" value={manualForm.applicationInstructions} onChange={(v) => setManualForm({ ...manualForm, applicationInstructions: v })} textarea />
+                  <ManualField id="manual-description" label="Description" value={manualForm.description} onChange={(v) => setManualForm({ ...manualForm, description: v })} textarea />
+                  <ManualField id="manual-requirements" label="Requirements (one per line)" value={manualForm.requirements} onChange={(v) => setManualForm({ ...manualForm, requirements: v })} textarea />
+                </div>
+                <div className="panel-footer">
+                  <div className="form-actions" style={{ marginTop: 0 }}>
+                    <Button loading={manualSaving} disabled={!manualForm.title.trim()} onClick={submitManualEntry}>Save details</Button>
+                    <Button variant="secondary" onClick={() => setManualOpen(false)}>Cancel</Button>
                   </div>
                 </div>
-              ) : (
-                <div className="fit-result">
-                  <div className="fit-summary">
-                    <div className="fit-score-block">
-                      <div className="fit-score-top">
-                        <div>
-                          <span className="score-big">{job.fit.score ?? "—"}</span>
-                          <span className="score-label">/ 100</span>
-                        </div>
-                        {job.fit.priority && (
-                          <span className={`pill ${job.fit.priority === "high" ? "pill-success" : job.fit.priority === "medium" ? "pill-warn" : "pill-neutral"}`}>
-                            <span className="pill-dot" aria-hidden="true" />
-                            {job.fit.priority.charAt(0).toUpperCase() + job.fit.priority.slice(1)} priority
-                          </span>
-                        )}
-                      </div>
-                      <div className="score-meter" aria-hidden="true">
-                        <span className="score-meter-fill" style={{ width: `${Math.max(0, Math.min(100, Number.isFinite(Number(job.fit.score)) ? Number(job.fit.score) : 0))}%` }} />
-                      </div>
-                      <p className="meta" style={{ marginTop: 8 }}>Match score based on your profile evidence.</p>
+              </>
+            ) : (
+              <div className="panel-body">
+                <div className="fact-grid">
+                  {facts.map((f) => (
+                    <div className="fact" key={f.label}>
+                      <div className="fact-label">{f.label}</div>
+                      <div className={`fact-value ${!f.value ? "fact-value-empty" : ""}`}>{f.value || "Not found"}</div>
                     </div>
-                    <div className="fit-stats">
-                      <div className="fit-stat">
-                        <div className="fit-stat-value">{matched.length}</div>
-                        <div className="fit-stat-label">Matched</div>
-                      </div>
-                      <div className="fit-stat">
-                        <div className="fit-stat-value">{gaps.length}</div>
-                        <div className="fit-stat-label">Gaps</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {job.fit.rationale && (
-                    <div className="fit-rationale">
-                      <div className="subsection-title">Why this score</div>
-                      <p className="prose" style={{ maxWidth: "none" }}>{job.fit.rationale}</p>
+                  ))}
+                  {job.applicationInstructions && (
+                    <div className="fact fact-full">
+                      <div className="fact-label">Application instructions</div>
+                      <div className="fact-value">{job.applicationInstructions}</div>
                     </div>
                   )}
-
-                  <div className="fit-columns">
-                    <div className="fit-col">
-                      <div className="fit-col-header">
-                        <h3 className="subsection-title" style={{ marginBottom: 0 }}>Matched requirements</h3>
-                        <span className="meta">{matched.length}</span>
-                      </div>
-                      {matched.length > 0 ? (
-                        <ul className="fit-list">
-                          {matched.map((x, i) => (
-                            <li key={i} className="fit-list-item is-match">
-                              <span className="fit-list-mark" aria-hidden="true">✓</span>
-                              <div>
-                                <div className="fit-list-title">{x.requirement}</div>
-                                <div className="fit-list-evidence">{x.evidence}</div>
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="meta">No matched requirements yet.</p>
-                      )}
-                    </div>
-
-                    <div className="fit-col">
-                      <div className="fit-col-header">
-                        <h3 className="subsection-title" style={{ marginBottom: 0 }}>Gaps</h3>
-                        <span className="meta">{gaps.length}</span>
-                      </div>
-                      {gaps.length > 0 ? (
-                        <ul className="fit-list">
-                          {gaps.map((x, i) => (
-                            <li key={i} className="fit-list-item is-gap">
-                              <span className="fit-list-mark" aria-hidden="true">–</span>
-                              <div>
-                                <div className="fit-list-title">{x}</div>
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="meta">No gaps identified.</p>
-                      )}
-                    </div>
-                  </div>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
+
+          {!hasSource && fitAnalysisPanel}
+          {!hasSource && referenceSection}
 
           <div className="panel">
             <div className="panel-header">
               <div>
                 <h2 className="section-title">Application draft</h2>
-                <p className="meta" style={{ marginTop: 4 }}>Generated from your profile — every claim is checked against it. Nothing sends without your approval.</p>
+                <p className="meta" style={{ marginTop: 4 }}>Uses AI only for drafting — automatically falls back to your local template if AI is unavailable. Nothing sends without your approval.</p>
               </div>
               {latestDraft && (
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -656,97 +771,80 @@ export default function JobDetailPage() {
             </div>
           )}
 
-          <div className="reference-stack">
-            <p className="reference-label">Reference</p>
-            {reqs.length > 0 && (
-              <details className="details-toggle">
-                <summary><span>Requirements</span><span className="meta" style={{ marginLeft: "auto", marginRight: 8 }}>{reqs.length}</span></summary>
-                <div className="details-body">
-                  <div className="panel-body" style={{ paddingTop: 16, paddingBottom: 16 }}>
-                    <ul className="chips">{reqs.map((r, i) => <li key={i} className="chip">{r}</li>)}</ul>
-                  </div>
-                </div>
-              </details>
-            )}
-            {job.description && (
-              <details className="details-toggle">
-                <summary>Description</summary>
-                <div className="details-body">
-                  <div className="panel-body" style={{ paddingTop: 16, paddingBottom: 16 }}>
-                    <p className="prose">{job.description}</p>
-                  </div>
-                </div>
-              </details>
-            )}
-            <details className="details-toggle">
-              <summary>Raw capture</summary>
-              <div className="details-body">
-                <pre className="raw-block">{job.rawSource}</pre>
-              </div>
-            </details>
-          </div>
-
-
         </div>
 
-        {(job.sourceType === "image" || job.sourceType === "pdf") && (
-          <aside className="job-detail-side">
+        {hasSource && (
+          <aside className="job-detail-side stack">
             <div className="panel source-panel">
               <div className="panel-header">
                 <div>
                   <h2 className="section-title">Source file</h2>
                   <p className="meta" style={{ marginTop: 4 }}>Original {job.sourceType === "pdf" ? "PDF" : "image"} upload.</p>
                 </div>
-                <a className="btn btn-secondary btn-sm" href={`/api/jobs/${job.id}/file`} target="_blank" rel="noreferrer">Open</a>
+                <Button variant="secondary" size="sm" onClick={() => setSourcePreviewOpen(true)}>Preview</Button>
               </div>
               <div className="panel-body source-panel-body">
                 {job.sourceType === "image" ? (
-                  <a href={`/api/jobs/${job.id}/file`} target="_blank" rel="noreferrer" className="preview-media-link">
-                    <img src={`/api/jobs/${job.id}/file`} alt={`Uploaded source for ${job.title ?? "this job"}`} className="preview-image" loading="lazy" />
-                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSourcePreviewOpen(true)}
+                    className="preview-media-link"
+                    style={{ width: "100%", padding: 0, cursor: "pointer", display: "block" }}
+                    aria-label="Open full source image preview"
+                  >
+                    <img
+                      src={`/api/jobs/${job.id}/file`}
+                      alt={`Uploaded source for ${job.title ?? "this job"}`}
+                      className="preview-image"
+                      loading="lazy"
+                    />
+                  </button>
                 ) : (
-                  <div className="preview-doc">
-                    <object data={`/api/jobs/${job.id}/file`} type="application/pdf" className="preview-pdf">
-                      <div className="file-preview-doc" style={{ padding: 0 }}>
-                        <div className="file-preview-doc-icon" aria-hidden="true">PDF</div>
-                        <div className="file-preview-doc-meta">
-                          <div className="file-preview-name">PDF preview not available in this browser.</div>
-                          <a className="meta" href={`/api/jobs/${job.id}/file`} target="_blank" rel="noreferrer">Open the PDF</a>
-                        </div>
-                      </div>
-                    </object>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSourcePreviewOpen(true)}
+                    className="preview-doc"
+                    style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, cursor: "pointer", padding: 28 }}
+                    aria-label="Open PDF preview modal"
+                  >
+                    <div className="file-preview-doc-icon" aria-hidden="true">PDF</div>
+                    <span style={{ fontSize: 14, fontWeight: 550, color: "var(--ink)" }}>Click to preview PDF</span>
+                    <span className="meta">Opens in a full-size popup</span>
+                  </button>
                 )}
               </div>
             </div>
+
+            {fitAnalysisPanel}
+            {referenceSection}
           </aside>
         )}
       </div>
 
       <Dialog
-        open={manualOpen}
-        title="Manual entry"
-        onClose={() => setManualOpen(false)}
+        open={sourcePreviewOpen}
+        title={`Source file — ${job.title ?? "Job posting"}`}
+        onClose={() => setSourcePreviewOpen(false)}
         actions={
           <>
-            <Button variant="secondary" onClick={() => setManualOpen(false)}>Cancel</Button>
-            <Button loading={manualSaving} disabled={!manualForm.title.trim()} onClick={submitManualEntry}>Save details</Button>
+            <a className="btn btn-secondary" href={`/api/jobs/${job.id}/file`} target="_blank" rel="noreferrer">Open in new tab</a>
+            <Button onClick={() => setSourcePreviewOpen(false)}>Close</Button>
           </>
         }
       >
-        <div className="stack" style={{ gap: 12 }}>
-          <ManualField id="manual-company" label="Company" value={manualForm.company} onChange={(v) => setManualForm({ ...manualForm, company: v })} />
-          <ManualField id="manual-title" label="Title *" value={manualForm.title} onChange={(v) => setManualForm({ ...manualForm, title: v })} />
-          <ManualField id="manual-location" label="Location" value={manualForm.location} onChange={(v) => setManualForm({ ...manualForm, location: v })} />
-          <ManualField id="manual-employmentType" label="Employment type" value={manualForm.employmentType} onChange={(v) => setManualForm({ ...manualForm, employmentType: v })} />
-          <ManualField id="manual-language" label="Language" value={manualForm.language} onChange={(v) => setManualForm({ ...manualForm, language: v })} />
-          <ManualField id="manual-deadline" label="Deadline" value={manualForm.deadline} onChange={(v) => setManualForm({ ...manualForm, deadline: v })} />
-          <ManualField id="manual-recruiterEmail" label="Recruiter email" value={manualForm.recruiterEmail} onChange={(v) => setManualForm({ ...manualForm, recruiterEmail: v })} />
-          <ManualField id="manual-applicationInstructions" label="Application instructions" value={manualForm.applicationInstructions} onChange={(v) => setManualForm({ ...manualForm, applicationInstructions: v })} textarea />
-          <ManualField id="manual-description" label="Description" value={manualForm.description} onChange={(v) => setManualForm({ ...manualForm, description: v })} textarea />
-          <ManualField id="manual-requirements" label="Requirements (one per line)" value={manualForm.requirements} onChange={(v) => setManualForm({ ...manualForm, requirements: v })} textarea />
-        </div>
+        {job.sourceType === "image" ? (
+          <img
+            src={`/api/jobs/${job.id}/file`}
+            alt={`Full preview of ${job.title ?? "job source"}`}
+            style={{ width: "100%", maxHeight: "75vh", objectFit: "contain", borderRadius: 8, display: "block", background: "var(--bg-subtle)" }}
+          />
+        ) : (
+          <object data={`/api/jobs/${job.id}/file`} type="application/pdf" style={{ width: "100%", height: "72vh", border: 0, borderRadius: 8, background: "#fff" }}>
+            <p className="meta">PDF preview not available in this browser. <a href={`/api/jobs/${job.id}/file`} target="_blank" rel="noreferrer">Open PDF in new tab</a>.</p>
+          </object>
+        )}
       </Dialog>
+
       <Dialog
         open={confirmSendOpen}
         title="Send this application?"

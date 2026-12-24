@@ -12,14 +12,16 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String?
-  createdAt DateTime @default(now())
+  id          String   @id @default(cuid())
+  email       String?
+  isUnlimited Boolean  @default(false) // special user bypass for daily file upload limit
+  createdAt   DateTime @default(now())
   profile   CandidateProfile?
   cvs       CvDocument[]
   jobs      Job[]
   gmail     GmailAccount?
   settings  AppSettings?
+  @@index([email])
 }
 
 model CandidateProfile {
@@ -261,7 +263,9 @@ model AppSettings {
   id                String @id @default(cuid())
   userId            String @unique
   user              User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-  aiRouting         String? // JSON: {capability: {provider, model}}
+  aiRouting         String? // JSON: {default?: {provider, model}, capability?: {provider, model}}
+  aiKeysEnc         String? // AES-256-GCM encrypted JSON: {geminiApiKey?, openaiApiKey?, openaiBaseUrl?}
+  trainConsent      String? // null (not asked) | "full" (OCR + draft) | "ocr_only"
   monthlyBudgetUsd  Float?
   updatedAt         DateTime @updatedAt
 }
@@ -305,4 +309,17 @@ model AiUsageLog {
   tokensOut  Int?
   costUsd    Float?
   createdAt  DateTime @default(now())
+}
+
+// Compact diff-only feedback events for improving OCR parsing & email drafting.
+model FeedbackEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  jobId       String?
+  kind        String // extraction_edit | draft_sent | draft_accepted
+  metricsJson String // compact numeric/categorical metrics
+  diffJson    String? // only changed fields (null when accepted_as_is)
+  createdAt   DateTime @default(now())
+  @@index([userId, kind, createdAt])
+  @@index([jobId])
 }

@@ -1,8 +1,9 @@
 import { db } from "@/lib/db";
-import { extractJobForGoal, extractJobFromImageForGoal, loadUserAiSettings, type ResolvedAi } from "@/lib/ai/registry";
+import { extractJobFromImageForGoal, loadUserAiSettings, type ResolvedAi } from "@/lib/ai/registry";
 import { mapEffortForGoal } from "@/lib/ai/effort";
 import { similarity, DUPLICATE_THRESHOLD } from "@/lib/spike/dedupe";
 import { downscaleImage, extractPdfText } from "./capture";
+import { parseJobText } from "./parse-text";
 import { readStoredFile } from "@/lib/storage";
 import { setAiProgress, clearAiProgress, aiLockConflict } from "@/lib/ai/progress";
 
@@ -13,7 +14,6 @@ export function isExtractionTooLong(extracted: { description: string | null; req
   return (extracted.description?.length ?? 0) > MAX_EXTRACTED_DESCRIPTION_CHARS || extracted.requirements.length > MAX_EXTRACTED_REQUIREMENTS;
 }
 
-export const EXTRACT_TEXT_TIMEOUT_MS = Number(process.env.EXTRACT_TEXT_TIMEOUT_MS ?? 45_000);
 export const EXTRACT_VISION_TIMEOUT_MS = Number(process.env.EXTRACT_VISION_TIMEOUT_MS ?? 55_000);
 
 function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Promise<T> {
@@ -26,9 +26,9 @@ function withTimeout<T>(promise: Promise<T>, ms: number, what: string): Promise<
   });
 }
 
-/** Extraction pipeline: extract -> save -> dedupe-check.
- *  Runs synchronously in cloud/Vercel routes so serverless functions never drop work. */
-export async function processJob(jobId: string): Promise<void> {
+/** Extraction pipeline: free rule-based parsing by default (zero AI cost).
+ *  Vision AI is ONLY invoked when the caller explicitly sets `{ useVisionAi: true }`. */
+export async function processJob(jobId: string, opts: { useVisionAi?: boolean } = {}): Promise<void> {
   const job = await db.job.findUnique({ where: { id: jobId } });
   if (!job) return;
   if (aiLockConflict(jobId, "extract") || ["analyzing", "generating"].includes(job.status)) {
@@ -36,36 +36,46 @@ export async function processJob(jobId: string): Promise<void> {
     return;
   }
   try {
-    const aiSettings = await loadUserAiSettings(job.userId);
-    let resolved: ResolvedAi | null = null;
     await db.job.update({ where: { id: jobId }, data: { status: "extracting" } });
     setAiProgress(jobId, "extract", 0);
 
     let extracted;
+    let usedVision = false;
+    let resolved: ResolvedAi | null = null;
     setAiProgress(jobId, "extract", 1);
-    if (job.sourceType === "image" && job.rawFilePath) {
+
+    const isPlaceholder =
+      job.rawSource.startsWith("[image upload:") || job.rawSource.startsWith("[PDF upload:");
+
+    if (opts.useVisionAi && (job.sourceType === "image" || job.sourceType === "pdf") && job.rawFilePath) {
+      usedVision = true;
+      const aiSettings = await loadUserAiSettings(job.userId);
       const bytes = await readStoredFile(job.rawFilePath);
-      if (!bytes) throw new Error("Uploaded image not found in storage");
+      if (!bytes) throw new Error("Uploaded file not found in storage");
       const small = await downscaleImage(bytes);
       const dataUrl = `data:image/jpeg;base64,${small.toString("base64")}`;
       extracted = await withTimeout(
         extractJobFromImageForGoal(dataUrl, aiSettings, {}, (r) => { resolved = r; }),
         EXTRACT_VISION_TIMEOUT_MS,
-        "AI extraction (image)",
+        "Vision AI extraction",
       );
-    } else if (job.sourceType === "pdf" && job.rawFilePath) {
+    } else if (job.sourceType === "pdf" && job.rawFilePath && isPlaceholder) {
       const bytes = await readStoredFile(job.rawFilePath);
       if (!bytes) throw new Error("Uploaded PDF not found in storage");
       const text = await extractPdfText(new Uint8Array(bytes));
-      extracted = text.length >= 200
-        ? await withTimeout(extractJobForGoal(text, aiSettings, {}, (r) => { resolved = r; }), EXTRACT_TEXT_TIMEOUT_MS, "AI extraction (text)")
-        : await withTimeout(extractJobFromImageForGoal(`data:image/jpeg;base64,${(await downscaleImage(bytes)).toString("base64")}`, aiSettings, {}, (r) => { resolved = r; }), EXTRACT_VISION_TIMEOUT_MS, "AI extraction (image)");
+      if (text.length < 30) {
+        // Scanned PDF with no text layer — let user fill manually or explicitly click Vision AI
+        await db.job.update({ where: { id: jobId }, data: { status: "needs_attention" } });
+        return;
+      }
+      extracted = parseJobText(text);
+    } else if (job.sourceType === "image" && isPlaceholder) {
+      // No client-side OCR text yet — avoid spending Vision AI automatically
+      await db.job.update({ where: { id: jobId }, data: { status: "needs_attention" } });
+      return;
     } else {
-      extracted = await withTimeout(
-        extractJobForGoal(job.rawSource, aiSettings, {}, (r) => { resolved = r; }),
-        EXTRACT_TEXT_TIMEOUT_MS,
-        "AI extraction (text)",
-      );
+      // Zero-AI deterministic parser for OCR text, pasted text, URL text, or PDF text
+      extracted = parseJobText(job.rawSource);
     }
 
     if (isExtractionTooLong(extracted)) {
@@ -91,20 +101,22 @@ export async function processJob(jobId: string): Promise<void> {
         status: "extracted",
       },
     });
-    const used = resolved as ResolvedAi | null;
-    await db.aiUsageLog.create({
-      data: {
-        jobId,
-        capability: job.sourceType === "image" ? "vision" : "extract",
-        goal: job.sourceType === "image" ? "capture.extract-vision" : "capture.extract-text",
-        provider: used?.providerId ?? "unknown",
-        model: used?.model ?? "unknown",
-        effort: mapEffortForGoal(job.sourceType === "image" ? "capture.extract-vision" : "capture.extract-text"),
-      },
-    });
+
+    if (usedVision) {
+      const used = resolved as ResolvedAi | null;
+      await db.aiUsageLog.create({
+        data: {
+          jobId,
+          capability: "vision",
+          goal: "capture.extract-vision",
+          provider: used?.providerId ?? "unknown",
+          model: used?.model ?? "unknown",
+          effort: mapEffortForGoal("capture.extract-vision"),
+        },
+      });
+    }
 
     setAiProgress(jobId, "extract", 3);
-    // Bounded & projected duplicate check against recent non-archived jobs
     const others = await db.job.findMany({
       where: { id: { not: jobId }, userId: job.userId, status: { not: "archived" } },
       select: { id: true, company: true, title: true, rawSource: true },

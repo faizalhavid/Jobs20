@@ -1,7 +1,7 @@
 import { saveStoredFile } from "@/lib/storage";
 
 /** Capture preprocessing: URL fetch, PDF text layer via unpdf, image downscaling via sharp. */
-export const MAX_JOB_FILE_BYTES = 15 * 1024 * 1024;
+export { MAX_JOB_FILE_BYTES } from "./limits";
 
 export function stripHtml(html: string): string {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")

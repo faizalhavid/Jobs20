@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { db, getSingletonUser } from "@/lib/db";
 import { z } from "zod";
 import { getAiProgress, isAiBusyStatus } from "@/lib/ai/progress";
+import { recordExtractionFeedback } from "@/lib/training/feedback";
 
 const Body = z.object({
   title: z.string().min(1, "Title is required."),
@@ -35,5 +37,33 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     where: { id },
     data: { ...data, extractedAt: new Date(), status: "extracted" },
   });
+  after(() =>
+    recordExtractionFeedback({
+      userId: user.id,
+      jobId: id,
+      sourceType: job.sourceType,
+      ocrChars: job.rawSource.length,
+      before: {
+        company: job.company,
+        title: job.title,
+        location: job.location,
+        employmentType: job.employmentType,
+        language: job.language,
+        deadline: job.deadline,
+        recruiterEmail: job.recruiterEmail,
+        applicationInstructions: job.applicationInstructions,
+      },
+      after: {
+        company: updated.company,
+        title: updated.title,
+        location: updated.location,
+        employmentType: updated.employmentType,
+        language: updated.language,
+        deadline: updated.deadline,
+        recruiterEmail: updated.recruiterEmail,
+        applicationInstructions: updated.applicationInstructions,
+      },
+    }).catch(() => {}),
+  );
   return Response.json(updated);
 }

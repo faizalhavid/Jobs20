@@ -24,14 +24,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   return Response.json({ ...job, duplicates, aiProgress: getAiProgress(id) });
 }
 
-/** Retry extraction (e.g. after needs_attention). Raw source is reprocessed as-is. */
-export async function POST(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+/** Retry extraction (rule-based by default; pass {useVisionAi: true} to opt into Vision AI). */
+export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await getSingletonUser();
   const job = await db.job.findFirst({ where: { id, userId: user.id } });
   if (!job) return Response.json({ error: "not found" }, { status: 404 });
   if (isAiBusyStatus(job.status) || getAiProgress(id)) return busy409(job, id);
-  await processJob(id);
+  const body = await req.json().catch(() => ({}));
+  const useVisionAi = body?.useVisionAi === true;
+  await processJob(id, { useVisionAi });
   const updated = await db.job.findUnique({ where: { id } });
   return Response.json({ ok: true, job: updated });
 }

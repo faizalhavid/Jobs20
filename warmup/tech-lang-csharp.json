@@ -1,0 +1,291 @@
+{
+  "type": "technical",
+  "title": "C# & .NET Fundamentals",
+  "description": "Value vs reference types, LINQ, async/await & Tasks, OOP/interfaces, IDisposable, and Dependency Injection lifetimes.",
+  "instructions": "Choose the single best answer for each C# / .NET question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the key difference between a `struct` (value type) and a `class` (reference type) in C#?",
+      "options": [
+        "Structs are copied by value on assignment; classes copy a reference to a heap-allocated object",
+        "Classes cannot implement interfaces",
+        "Structs support inheritance from other structs",
+        "Classes are always immutable"
+      ],
+      "answer": "Structs are copied by value on assignment; classes copy a reference to a heap-allocated object",
+      "explanation": "Structs are great for small, short-lived, immutable data values.",
+      "category": "types-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "What is the main difference between `IEnumerable<T>` and `IQueryable<T>` in LINQ?",
+      "options": [
+        "`IEnumerable<T>` filters in-memory; `IQueryable<T>` builds an expression tree that providers (like EF Core) translate into SQL",
+        "`IQueryable<T>` only works with arrays",
+        "`IEnumerable<T>` cannot be used with `foreach`",
+        "They execute identically"
+      ],
+      "answer": "`IEnumerable<T>` filters in-memory; `IQueryable<T>` builds an expression tree that providers (like EF Core) translate into SQL",
+      "explanation": "Keep queries as `IQueryable<T>` until the final materialization (`.ToListAsync()`) so filtering runs on the database server.",
+      "category": "linq-collections",
+      "difficulty": "medium"
+    },
+    {
+      "no": 3,
+      "prompt": "Why should `async void` methods generally be avoided in C# (except for event handlers)?",
+      "options": [
+        "Callers cannot `await` them, and unhandled exceptions crash the process or synchronization context instead of returning a faulted Task",
+        "They run synchronously",
+        "They cannot access local variables",
+        "They leak database connections automatically"
+      ],
+      "answer": "Callers cannot `await` them, and unhandled exceptions crash the process or synchronization context instead of returning a faulted Task",
+      "explanation": "Always return `Task` or `Task<T>` for async methods so errors and completion can be tracked cleanly.",
+      "category": "async-await-tasks",
+      "difficulty": "medium"
+    },
+    {
+      "no": 4,
+      "prompt": "What are the three built-in Dependency Injection (DI) service lifetimes in ASP.NET Core?",
+      "options": [
+        "Transient, Scoped, and Singleton",
+        "Local, Global, and Static",
+        "Request, Thread, and Process",
+        "Public, Private, and Internal"
+      ],
+      "answer": "Transient, Scoped, and Singleton",
+      "explanation": "Transient = new instance per resolve; Scoped = one per HTTP request; Singleton = one for the entire application lifetime.",
+      "category": "di-dotnet",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "What is the 'captive dependency' bug in ASP.NET Core DI?",
+      "options": [
+        "Injecting a Scoped service (like a DbContext) into a Singleton service, causing it to live forever and become unsafe across requests",
+        "Forgetting to register a controller",
+        "Using constructor injection instead of property injection",
+        "Calling `app.Run()` twice"
+      ],
+      "answer": "Injecting a Scoped service (like a DbContext) into a Singleton service, causing it to live forever and become unsafe across requests",
+      "explanation": "ASP.NET Core validates scopes in Development mode to catch this early.",
+      "category": "di-dotnet",
+      "difficulty": "hard"
+    },
+    {
+      "no": 6,
+      "prompt": "What does the `using` statement do with an object implementing `IDisposable`?",
+      "options": [
+        "Guarantees `Dispose()` is called when the scope exits, even if an exception is thrown",
+        "Imports a namespace inside a method",
+        "Prevents garbage collection",
+        "Converts the object to JSON"
+      ],
+      "answer": "Guarantees `Dispose()` is called when the scope exits, even if an exception is thrown",
+      "explanation": "It compiles to a `try/finally` block that cleans up unmanaged resources deterministically.",
+      "category": "exceptions-idisposable",
+      "difficulty": "easy"
+    },
+    {
+      "no": 7,
+      "prompt": "What is deferred execution in LINQ?",
+      "options": [
+        "Queries like `Where()` and `Select()` are not evaluated until iterated or materialized (e.g., `foreach`, `.ToList()`, `.First()`)",
+        "Queries always wait 5 seconds before running",
+        "Queries run on a background thread pool automatically",
+        "Deferred execution caches results permanently"
+      ],
+      "answer": "Queries like `Where()` and `Select()` are not evaluated until iterated or materialized (e.g., `foreach`, `.ToList()`, `.First()`)",
+      "explanation": "Multiple enumerations of the same deferred query re-execute the logic each time unless materialized.",
+      "category": "linq-collections",
+      "difficulty": "medium"
+    },
+    {
+      "no": 8,
+      "prompt": "What is the difference between `throw;` and `throw ex;` inside a `catch (Exception ex)` block?",
+      "options": [
+        "`throw;` preserves the original stack trace; `throw ex;` resets the stack trace to the catch line",
+        "`throw ex;` is always preferred for debugging",
+        "`throw;` ignores the exception",
+        "They behave identically"
+      ],
+      "answer": "`throw;` preserves the original stack trace; `throw ex;` resets the stack trace to the catch line",
+      "explanation": "Use bare `throw;` when rethrowing so you never lose the true origin of the error.",
+      "category": "exceptions-idisposable",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What does a C# `record` give you out of the box compared to a plain `class`?",
+      "options": [
+        "Value-based equality, clean `ToString()`, and non-destructive mutation via `with` expressions",
+        "Automatic SQL table creation",
+        "Multiple base class inheritance",
+        "Zero heap allocation always"
+      ],
+      "answer": "Value-based equality, clean `ToString()`, and non-destructive mutation via `with` expressions",
+      "explanation": "Records are ideal for DTOs, messages, and immutable domain values.",
+      "category": "oop-interfaces",
+      "difficulty": "easy"
+    },
+    {
+      "no": 10,
+      "prompt": "What does `Task.WhenAll(t1, t2)` do?",
+      "options": [
+        "Asynchronously awaits all tasks to complete concurrently and returns when all finish",
+        "Runs tasks one after another sequentially",
+        "Cancels `t2` once `t1` finishes",
+        "Blocks the current thread like `Thread.Sleep`"
+      ],
+      "answer": "Asynchronously awaits all tasks to complete concurrently and returns when all finish",
+      "explanation": "Use `Task.WhenAll` to fan out independent I/O operations cleanly.",
+      "category": "async-await-tasks",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "What is boxing in C#?",
+      "options": [
+        "Wrapping a value type (like `int`) inside an `object` or interface reference on the heap",
+        "Packing files into a NuGet package",
+        "Converting a class into a struct",
+        "Encapsulating private fields"
+      ],
+      "answer": "Wrapping a value type (like `int`) inside an `object` or interface reference on the heap",
+      "explanation": "Generics (`List<int>`) avoid boxing overhead compared to legacy non-generic `ArrayList`.",
+      "category": "types-memory",
+      "difficulty": "medium"
+    },
+    {
+      "no": 12,
+      "prompt": "What does `FirstOrDefault()` return compared to `First()` when a sequence is empty?",
+      "options": [
+        "`FirstOrDefault()` returns the type's default (`null` / `0`); `First()` throws `InvalidOperationException`",
+        "Both throw an exception",
+        "`First()` returns `null`",
+        "`FirstOrDefault()` returns the last element"
+      ],
+      "answer": "`FirstOrDefault()` returns the type's default (`null` / `0`); `First()` throws `InvalidOperationException`",
+      "explanation": "Use `First()` when absence is truly unexpected; use `FirstOrDefault()` when empty is valid.",
+      "category": "linq-collections",
+      "difficulty": "easy"
+    },
+    {
+      "no": 13,
+      "prompt": "What is the purpose of `CancellationToken` in async .NET APIs?",
+      "options": [
+        "Cooperatively cancel ongoing async operations (e.g., when an HTTP client disconnects or a timeout fires)",
+        "Revoke JWT tokens automatically",
+        "Prevent garbage collection during awaits",
+        "Terminate the OS process immediately"
+      ],
+      "answer": "Cooperatively cancel ongoing async operations (e.g., when an HTTP client disconnects or a timeout fires)",
+      "explanation": "Pass `CancellationToken` down to EF Core and `HttpClient` calls to stop wasted work cleanly.",
+      "category": "async-await-tasks",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "What is the difference between `const` and `readonly` in C#?",
+      "options": [
+        "`const` is a compile-time constant (implicitly static); `readonly` can be assigned at runtime in a constructor",
+        "`readonly` cannot be used on instance fields",
+        "`const` accepts any `new` object instance",
+        "They are identical"
+      ],
+      "answer": "`const` is a compile-time constant (implicitly static); `readonly` can be assigned at runtime in a constructor",
+      "explanation": "Because `const` values are baked into callers at compile time, prefer `static readonly` for public library values that may change.",
+      "category": "types-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "What does the `sealed` modifier on a C# class do?",
+      "options": [
+        "Prevents other classes from inheriting from it",
+        "Prevents instantiating the class",
+        "Makes all methods static",
+        "Hides the class from other namespaces"
+      ],
+      "answer": "Prevents other classes from inheriting from it",
+      "explanation": "Sealing leaf classes clarifies design intent and can also unlock minor JIT devirtualization optimizations.",
+      "category": "oop-interfaces",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "Why is `string.IsNullOrWhiteSpace(s)` often preferred over `s == \"\"`?",
+      "options": [
+        "It safely handles `null`, empty strings, and strings containing only whitespace characters",
+        "It mutates `s` to trim spaces",
+        "It converts numbers to strings",
+        "It throws if `s` is null"
+      ],
+      "answer": "It safely handles `null`, empty strings, and strings containing only whitespace characters",
+      "explanation": "A concise defensive check for user input validation.",
+      "category": "types-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "What is the difference between `SingleOrDefault()` and `FirstOrDefault()`?",
+      "options": [
+        "`SingleOrDefault()` throws if more than one element matches; `FirstOrDefault()` simply returns the first match",
+        "`FirstOrDefault()` throws if more than one element matches",
+        "`SingleOrDefault()` sorts the sequence first",
+        "They are identical"
+      ],
+      "answer": "`SingleOrDefault()` throws if more than one element matches; `FirstOrDefault()` simply returns the first match",
+      "explanation": "Use `SingleOrDefault()` when uniqueness is a strict invariant (e.g., querying by primary key).",
+      "category": "linq-collections",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "What does the `init` accessor on a C# 9+ property allow?",
+      "options": [
+        "Setting the property only during object initialization (constructor or object initializer), after which it is immutable",
+        "Calling the property as a method",
+        "Automatic lazy database loading",
+        "Reassigning the property freely at any time"
+      ],
+      "answer": "Setting the property only during object initialization (constructor or object initializer), after which it is immutable",
+      "explanation": "`public string Email { get; init; }` gives ergonomic construction without sacrificing immutability.",
+      "category": "oop-interfaces",
+      "difficulty": "medium"
+    },
+    {
+      "no": 19,
+      "prompt": "What is the role of middleware in the ASP.NET Core HTTP pipeline?",
+      "options": [
+        "Components chained in order that can inspect, short-circuit, or modify incoming requests and outgoing responses",
+        "Only logging uncaught exceptions",
+        "Compiling Razor templates",
+        "Managing SQL Server indexes"
+      ],
+      "answer": "Components chained in order that can inspect, short-circuit, or modify incoming requests and outgoing responses",
+      "explanation": "Middleware ordering matters (e.g., routing -> CORS -> authentication -> authorization -> endpoints).",
+      "category": "di-dotnet",
+      "difficulty": "easy"
+    },
+    {
+      "no": 20,
+      "prompt": "What does `ConfigureAwait(false)` tell an `await` continuation in library code?",
+      "options": [
+        "Do not force resuming on the captured SynchronizationContext — run on a thread pool thread instead",
+        "Cancel the task after 0 milliseconds",
+        "Run the task synchronously",
+        "Suppress exceptions inside the task"
+      ],
+      "answer": "Do not force resuming on the captured SynchronizationContext — run on a thread pool thread instead",
+      "explanation": "Useful in reusable libraries to avoid unnecessary context switching and deadlocks on UI/legacy ASP.NET contexts.",
+      "category": "async-await-tasks",
+      "difficulty": "hard"
+    }
+  ]
+}

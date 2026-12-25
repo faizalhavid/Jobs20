@@ -2,9 +2,29 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { db } from "./db";
 
-type OptObj = { key?: string; text?: string; trait?: string; score?: number };
-type Q = { no: number; prompt: string; options: (string | OptObj)[]; answer?: string; explanation?: string; category?: string; difficulty?: string; points?: number };
-type Pack = { type: string; title: string; description?: string; instructions?: string; durationMinutes?: number; scoring: string; language?: string; questions: Q[] };
+export type OptObj = { key?: string; text?: string; trait?: string; score?: number };
+export type Q = {
+  no: number;
+  prompt: string;
+  code?: string;
+  codeLang?: string;
+  options: (string | OptObj)[];
+  answer?: string;
+  explanation?: string;
+  category?: string;
+  difficulty?: string;
+  points?: number;
+};
+export type Pack = {
+  type: string;
+  title: string;
+  description?: string;
+  instructions?: string;
+  durationMinutes?: number;
+  scoring: string;
+  language?: string;
+  questions: Q[];
+};
 
 const DIR = path.join(process.cwd(), "warmup");
 
@@ -45,30 +65,100 @@ export async function ensureWarmupImported() {
   }
 }
 
-export function optText(o: string | OptObj): string { return typeof o === "string" ? o : (o.text ?? o.key ?? ""); }
-export function optKey(o: string | OptObj, i: number): string { return typeof o === "string" ? o : (o.key ?? String.fromCharCode(65 + i)); }
+export function optText(o: string | OptObj): string {
+  return typeof o === "string" ? o : (o.text ?? o.key ?? "");
+}
+export function optKey(o: string | OptObj, i: number): string {
+  return typeof o === "string" ? o : (o.key ?? String.fromCharCode(65 + i));
+}
+
+export type CategoryBreakdownItem = {
+  category: string;
+  correct: number;
+  total: number;
+  pct: number;
+};
 
 export function scoreAttempt(scoring: string, questions: Q[], answers: Record<string, string>) {
-  const review: unknown[] = []; const traits: Record<string, number> = {};
-  let correct = 0, totalPoints = 0, earned = 0, answered = 0;
+  const review: unknown[] = [];
+  const traits: Record<string, number> = {};
+  const catStats: Record<string, { correct: number; total: number }> = {};
+  let correct = 0;
+  let totalPoints = 0;
+  let earned = 0;
+  let answered = 0;
+
   for (const q of questions) {
     const sel = answers[String(q.no)];
     if (sel !== undefined && sel !== "") answered++;
     if (scoring === "profile") {
       const idx = q.options.findIndex((o, i) => optKey(o, i) === sel || optText(o) === sel);
       const chosen = idx >= 0 ? q.options[idx] : null;
-      if (chosen && typeof chosen === "object" && chosen.trait) traits[chosen.trait] = (traits[chosen.trait] ?? 0) + (chosen.score ?? 1);
-      review.push({ no: q.no, prompt: q.prompt, category: q.category, selected: sel ?? null, trait: typeof chosen === "object" ? chosen?.trait ?? null : null });
+      if (chosen && typeof chosen === "object" && chosen.trait) {
+        traits[chosen.trait] = (traits[chosen.trait] ?? 0) + (chosen.score ?? 1);
+      }
+      review.push({
+        no: q.no,
+        prompt: q.prompt,
+        category: q.category,
+        selected: sel ?? null,
+        trait: typeof chosen === "object" ? chosen?.trait ?? null : null,
+      });
     } else {
-      const pts = q.points ?? 1; totalPoints += pts;
-      const ok = sel === q.answer; if (ok) { correct++; earned += pts; }
-      review.push({ no: q.no, prompt: q.prompt, category: q.category, difficulty: q.difficulty, selected: sel ?? null, correctAnswer: q.answer ?? null, ok, explanation: q.explanation ?? null, options: q.options.map(optText) });
+      const pts = q.points ?? 1;
+      totalPoints += pts;
+      const ok = sel === q.answer;
+      if (ok) {
+        correct++;
+        earned += pts;
+      }
+      if (q.category) {
+        const entry = (catStats[q.category] ??= { correct: 0, total: 0 });
+        entry.total++;
+        if (ok) entry.correct++;
+      }
+      review.push({
+        no: q.no,
+        prompt: q.prompt,
+        code: q.code ?? null,
+        codeLang: q.codeLang ?? null,
+        category: q.category,
+        difficulty: q.difficulty,
+        selected: sel ?? null,
+        correctAnswer: q.answer ?? null,
+        ok,
+        explanation: q.explanation ?? null,
+        options: q.options.map(optText),
+      });
     }
   }
+
   if (scoring === "profile") {
     const max = Math.max(1, ...Object.values(traits));
-    const breakdown = Object.entries(traits).sort((a, b) => b[1] - a[1]).map(([trait, score]) => ({ trait, score, pct: Math.round((score / max) * 100) }));
+    const breakdown = Object.entries(traits)
+      .sort((a, b) => b[1] - a[1])
+      .map(([trait, score]) => ({ trait, score, pct: Math.round((score / max) * 100) }));
     return { scoring, answered, total: questions.length, traits, breakdown, review };
   }
-  return { scoring, correct, total: questions.length, earned, totalPoints, pct: totalPoints ? Math.round((earned / totalPoints) * 100) : 0, answered, review };
+
+  const categoryBreakdown: CategoryBreakdownItem[] = Object.entries(catStats)
+    .map(([category, s]) => ({
+      category,
+      correct: s.correct,
+      total: s.total,
+      pct: s.total ? Math.round((s.correct / s.total) * 100) : 0,
+    }))
+    .sort((a, b) => a.pct - b.pct || b.total - a.total);
+
+  return {
+    scoring,
+    correct,
+    total: questions.length,
+    earned,
+    totalPoints,
+    pct: totalPoints ? Math.round((earned / totalPoints) * 100) : 0,
+    answered,
+    categoryBreakdown,
+    review,
+  };
 }

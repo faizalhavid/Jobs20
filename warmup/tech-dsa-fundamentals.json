@@ -1,0 +1,233 @@
+{
+  "type": "technical",
+  "title": "Data Structures & Algorithms",
+  "description": "Essential Big-O complexity, arrays, hash maps, stacks, queues, linked lists, trees/BST, graphs, sorting, and dynamic programming.",
+  "instructions": "Select the best answer for each question. Analyze time and space complexity carefully.",
+  "durationMinutes": 25,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the worst-case time complexity of binary search on a sorted array of size n?",
+      "options": ["O(log n)", "O(n)", "O(n log n)", "O(1)"],
+      "answer": "O(log n)",
+      "explanation": "Each comparison halves the remaining search interval, giving O(log n) worst-case time.",
+      "category": "sorting-searching",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "Which data structure operates in LIFO (Last In, First Out) order?",
+      "options": ["Stack", "Queue", "Min-Heap", "Hash Table"],
+      "answer": "Stack",
+      "explanation": "A stack pushes and pops elements from the same end (top), making the most recently added item leave first.",
+      "category": "stacks-queues",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What is the average-case time complexity of lookup and insertion in a hash table with a good hash function?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "answer": "O(1)",
+      "explanation": "Hash maps compute a bucket index directly in constant amortized time (worst-case O(n) under pathological collisions).",
+      "category": "hash-maps",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "Which traversal of a Binary Search Tree (BST) visits nodes in sorted ascending order?",
+      "options": ["In-order (Left, Root, Right)", "Pre-order (Root, Left, Right)", "Post-order (Left, Right, Root)", "Level-order (BFS)"],
+      "answer": "In-order (Left, Root, Right)",
+      "explanation": "Because every left subtree holds smaller keys and every right subtree holds larger keys, in-order traversal outputs sorted keys.",
+      "category": "trees-bst",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "Which algorithm finds the shortest path (minimum number of edges) in an unweighted graph?",
+      "options": ["Breadth-First Search (BFS)", "Depth-First Search (DFS)", "In-order traversal", "Topological sort"],
+      "answer": "Breadth-First Search (BFS)",
+      "explanation": "BFS explores vertices layer by layer using a queue, guaranteeing the shortest path in edge count.",
+      "category": "graphs",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What is the time complexity of the following nested loop?",
+      "code": "for (let i = 0; i < n; i++) {\n  for (let j = i; j < n; j++) {\n    count++;\n  }\n}",
+      "codeLang": "js",
+      "options": ["O(n²)", "O(n log n)", "O(n)", "O(2^n)"],
+      "answer": "O(n²)",
+      "explanation": "It executes n + (n-1) + ... + 1 = n(n+1)/2 iterations, which simplifies to O(n²).",
+      "category": "complexity-big-o",
+      "difficulty": "easy"
+    },
+    {
+      "no": 7,
+      "prompt": "What is the worst-case time complexity of Merge Sort and Quicksort respectively?",
+      "options": [
+        "Merge Sort: O(n log n), Quicksort: O(n²)",
+        "Merge Sort: O(n²), Quicksort: O(n log n)",
+        "Both are O(n)",
+        "Both are O(n²)"
+      ],
+      "answer": "Merge Sort: O(n log n), Quicksort: O(n²)",
+      "explanation": "Merge Sort always divides in half (O(n log n) time, O(n) space). Quicksort hits O(n²) with consistently poor pivots.",
+      "category": "sorting-searching",
+      "difficulty": "medium"
+    },
+    {
+      "no": 8,
+      "prompt": "How do you detect a cycle in a singly linked list using O(1) extra space?",
+      "options": [
+        "Floyd's slow and fast pointers (tortoise and hare)",
+        "Store every visited node in a HashSet",
+        "Sort the linked list and check adjacent nodes",
+        "Reverse the list and compare the tail pointer"
+      ],
+      "answer": "Floyd's slow and fast pointers (tortoise and hare)",
+      "explanation": "Advancing fast by 2 steps and slow by 1 step guarantees they meet inside a cycle using constant extra memory.",
+      "category": "linked-lists",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What is the time complexity of building a binary heap from an unsorted array of n elements using bottom-up heapify?",
+      "options": ["O(n)", "O(n log n)", "O(log n)", "O(n²)"],
+      "answer": "O(n)",
+      "explanation": "Most nodes are near the bottom and sift down very few levels; the geometric series converges to O(n).",
+      "category": "trees-bst",
+      "difficulty": "hard"
+    },
+    {
+      "no": 10,
+      "prompt": "Which algorithmic technique solves Two Sum on an unsorted array in O(n) time?",
+      "options": [
+        "Hash map storing seen numbers and their indices",
+        "Nested double loop checking all pairs",
+        "Binary search without sorting",
+        "DFS recursion"
+      ],
+      "answer": "Hash map storing seen numbers and their indices",
+      "explanation": "For each x, check if (target - x) is already in the hash map in O(1) average time.",
+      "category": "hash-maps",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "What distinguishes a Trie (prefix tree) from a standard hash map when storing strings?",
+      "options": [
+        "Efficient prefix lookups and autocomplete in O(length of prefix)",
+        "Guaranteed O(1) space regardless of alphabet size",
+        "Automatic sorting of integers only",
+        "No need to store characters"
+      ],
+      "answer": "Efficient prefix lookups and autocomplete in O(length of prefix)",
+      "explanation": "Tries share common prefixes along paths from the root, making prefix search and lexicographical enumeration fast.",
+      "category": "trees-bst",
+      "difficulty": "medium"
+    },
+    {
+      "no": 12,
+      "prompt": "When can Dijkstra's shortest path algorithm produce an incorrect result?",
+      "options": [
+        "When the graph contains negative edge weights",
+        "When the graph is directed",
+        "When the graph is disconnected",
+        "When the graph contains cycles of positive weight"
+      ],
+      "answer": "When the graph contains negative edge weights",
+      "explanation": "Dijkstra assumes once a node is popped from the min-heap its distance is final, which breaks with negative edges. Use Bellman-Ford instead.",
+      "category": "graphs",
+      "difficulty": "medium"
+    },
+    {
+      "no": 13,
+      "prompt": "What are the two core properties required for a problem to be solved with Dynamic Programming?",
+      "options": [
+        "Optimal substructure and overlapping subproblems",
+        "Sorted input and constant space",
+        "Undirected edges and positive weights",
+        "Tail recursion and immutability"
+      ],
+      "answer": "Optimal substructure and overlapping subproblems",
+      "explanation": "DP avoids recomputing identical subproblems by memoizing or tabulating results while building optimal solutions from sub-solutions.",
+      "category": "dp-recursion",
+      "difficulty": "medium"
+    },
+    {
+      "no": 14,
+      "prompt": "What is the time complexity of inserting at the front (index 0) of a contiguous dynamic array of length n?",
+      "options": ["O(n)", "O(1)", "O(log n)", "O(n log n)"],
+      "answer": "O(n)",
+      "explanation": "All n existing elements must be shifted one slot to the right to make room at index 0.",
+      "category": "arrays-strings",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "Which structure is best suited to implement an LRU (Least Recently Used) Cache with O(1) get and put?",
+      "options": [
+        "Hash map + doubly linked list",
+        "Sorted array + binary search",
+        "Single stack",
+        "Unbalanced BST"
+      ],
+      "answer": "Hash map + doubly linked list",
+      "explanation": "The hash map locates nodes in O(1), while the doubly linked list moves accessed nodes to the front and evicts the tail in O(1).",
+      "category": "linked-lists",
+      "difficulty": "medium"
+    },
+    {
+      "no": 16,
+      "prompt": "What type of graph allows a valid topological ordering?",
+      "options": [
+        "Directed Acyclic Graph (DAG)",
+        "Any undirected graph",
+        "Any cyclic directed graph",
+        "Only complete graphs"
+      ],
+      "answer": "Directed Acyclic Graph (DAG)",
+      "explanation": "Cycles create circular dependencies with no valid linear ordering; only DAGs admit a topological sort.",
+      "category": "graphs",
+      "difficulty": "medium"
+    },
+    {
+      "no": 17,
+      "prompt": "What is the space complexity of recursive Fibonacci without memoization?",
+      "options": ["O(n) call stack depth", "O(1)", "O(2^n) stack space", "O(log n)"],
+      "answer": "O(n) call stack depth",
+      "explanation": "Time is O(2^n), while the maximum active recursion depth along a single branch is O(n).",
+      "category": "dp-recursion",
+      "difficulty": "hard"
+    },
+    {
+      "no": 18,
+      "prompt": "Which technique efficiently solves 'longest substring without repeating characters' in O(n)?",
+      "options": ["Sliding window with a hash set/map", "Bubble sort", "Binary heap", "Matrix multiplication"],
+      "answer": "Sliding window with a hash set/map",
+      "explanation": "Expand the right pointer and advance the left pointer when a duplicate appears; each character is visited at most twice.",
+      "category": "arrays-strings",
+      "difficulty": "medium"
+    },
+    {
+      "no": 19,
+      "prompt": "In a balanced binary tree with n nodes, what is the height of the tree?",
+      "options": ["O(log n)", "O(n)", "O(√n)", "O(1)"],
+      "answer": "O(log n)",
+      "explanation": "Each level roughly doubles the number of nodes, keeping height logarithmic in n.",
+      "category": "trees-bst",
+      "difficulty": "easy"
+    },
+    {
+      "no": 20,
+      "prompt": "Which data structure is typically used to validate balanced parentheses like '{[()]}'?",
+      "options": ["Stack", "Queue", "Trie", "Disjoint Set (Union-Find)"],
+      "answer": "Stack",
+      "explanation": "Push opening brackets and pop to verify each closing bracket matches the most recent unclosed opening bracket.",
+      "category": "stacks-queues",
+      "difficulty": "easy"
+    }
+  ]
+}

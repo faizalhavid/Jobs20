@@ -1,0 +1,263 @@
+{
+  "type": "technical",
+  "title": "Go (Golang) Fundamentals",
+  "description": "Slices vs arrays, maps, goroutines & channels, interfaces, error handling, defer/panic/recover, and pointers.",
+  "instructions": "Choose the single best answer for each Go question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the key difference between an array and a slice in Go?",
+      "options": [
+        "Arrays have a fixed compile-time length and are copied by value; slices are dynamic descriptors referencing an underlying array",
+        "Slices cannot be passed to functions",
+        "Arrays can grow with `append()`",
+        "Slices only store strings"
+      ],
+      "answer": "Arrays have a fixed compile-time length and are copied by value; slices are dynamic descriptors referencing an underlying array",
+      "explanation": "A slice header stores a pointer, length, and capacity pointing to a backing array.",
+      "category": "slices-arrays-maps",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "In what order do multiple `defer` statements execute when a function returns?",
+      "options": ["LIFO (Last In, First Out)", "FIFO (First In, First Out)", "Random order", "Alphabetical order"],
+      "answer": "LIFO (Last In, First Out)",
+      "explanation": "Deferred calls are pushed onto a stack and run in reverse order right before the enclosing function returns.",
+      "category": "defer-panic-recover",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What happens if you read from and write to a `nil` map in Go?",
+      "options": [
+        "Reading returns the zero value safely; writing causes a runtime panic",
+        "Both panic immediately",
+        "Writing automatically initializes the map",
+        "Reading panics; writing succeeds"
+      ],
+      "answer": "Reading returns the zero value safely; writing causes a runtime panic",
+      "explanation": "Always initialize maps with `make(map[K]V)` or a map literal before inserting keys.",
+      "category": "slices-arrays-maps",
+      "difficulty": "medium"
+    },
+    {
+      "no": 4,
+      "prompt": "How does a type satisfy an interface in Go?",
+      "options": [
+        "Implicitly, by implementing all methods declared in the interface",
+        "Explicitly using the `implements` keyword",
+        "By embedding the interface struct inside every method",
+        "By registering it inside `init()`"
+      ],
+      "answer": "Implicitly, by implementing all methods declared in the interface",
+      "explanation": "Go uses structural typing for interfaces — no explicit declaration is required.",
+      "category": "interfaces",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "What happens when you send a value on an unbuffered channel with no receiver ready?",
+      "options": [
+        "The sending goroutine blocks until another goroutine receives from the channel",
+        "The value is silently dropped",
+        "The channel automatically allocates a buffer of size 10",
+        "It returns a boolean false"
+      ],
+      "answer": "The sending goroutine blocks until another goroutine receives from the channel",
+      "explanation": "Unbuffered channels synchronize sender and receiver directly.",
+      "category": "goroutines-channels",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What does `v, ok := m[\"key\"]` check on a map?",
+      "options": [
+        "Whether \"key\" actually exists in the map (distinguishing missing keys from stored zero values)",
+        "Whether the map is thread-safe",
+        "Whether the value is non-nil",
+        "Whether the key is sorted"
+      ],
+      "answer": "Whether \"key\" actually exists in the map (distinguishing missing keys from stored zero values)",
+      "explanation": "The comma-ok idiom tells you if the key was present in the map.",
+      "category": "slices-arrays-maps",
+      "difficulty": "easy"
+    },
+    {
+      "no": 7,
+      "prompt": "Are Go maps safe for concurrent reads and writes from multiple goroutines?",
+      "options": [
+        "No — concurrent map writes can cause a fatal runtime error unless synchronized (e.g., Mutex or sync.Map)",
+        "Yes, Go maps are lock-free and thread-safe",
+        "Only if the map keys are integers",
+        "Only when running inside `main()`"
+      ],
+      "answer": "No — concurrent map writes can cause a fatal runtime error unless synchronized (e.g., Mutex or sync.Map)",
+      "explanation": "Protect shared maps with `sync.RWMutex` or use `sync.Map` for specialized concurrent read-heavy workloads.",
+      "category": "goroutines-channels",
+      "difficulty": "medium"
+    },
+    {
+      "no": 8,
+      "prompt": "When should a Go method use a pointer receiver `(s *Service)` instead of a value receiver `(s Service)`?",
+      "options": [
+        "When the method mutates the receiver or when copying the struct is expensive",
+        "Only when returning an error",
+        "Never — value receivers always mutate the caller's struct",
+        "Only on interfaces"
+      ],
+      "answer": "When the method mutates the receiver or when copying the struct is expensive",
+      "explanation": "Value receivers operate on a copy; pointer receivers share the underlying instance.",
+      "category": "pointers-structs",
+      "difficulty": "easy"
+    },
+    {
+      "no": 9,
+      "prompt": "What is the standard idiom for wrapping errors in Go 1.13+ so callers can inspect them with `errors.Is` / `errors.As`?",
+      "options": ["fmt.Errorf(\"context: %w\", err)", "fmt.Errorf(\"context: %v\", err)", "panic(err)", "err.String()"],
+      "answer": "fmt.Errorf(\"context: %w\", err)",
+      "explanation": "The `%w` verb wraps the original error while preserving it in the error chain.",
+      "category": "error-handling",
+      "difficulty": "medium"
+    },
+    {
+      "no": 10,
+      "prompt": "Where must `recover()` be called to catch a panic?",
+      "options": ["Directly inside a deferred function", "Inside `main()` before the panic happens", "Inside a separate goroutine", "Inside an `if err != nil` block"],
+      "answer": "Directly inside a deferred function",
+      "explanation": "`recover()` only stops a panicking goroutine when invoked directly by a deferred function.",
+      "category": "defer-panic-recover",
+      "difficulty": "medium"
+    },
+    {
+      "no": 11,
+      "prompt": "What is the result of `fmt.Println(len(s), cap(s))`?",
+      "code": "s := make([]int, 2, 5)",
+      "codeLang": "go",
+      "options": ["2 5", "5 2", "5 5", "0 5"],
+      "answer": "2 5",
+      "explanation": "`make([]int, len, cap)` allocates a slice of length 2 backed by a capacity-5 array.",
+      "category": "slices-arrays-maps",
+      "difficulty": "easy"
+    },
+    {
+      "no": 12,
+      "prompt": "What is the classic 'typed nil in interface' gotcha in Go?",
+      "options": [
+        "An interface holding a nil concrete pointer (`(*MyErr)(nil)`) is NOT equal to `nil`",
+        "Returning `nil` from `main()` crashes the binary",
+        "Interfaces cannot hold pointers",
+        "A `nil` slice cannot be looped over with `range`"
+      ],
+      "answer": "An interface holding a nil concrete pointer (`(*MyErr)(nil)`) is NOT equal to `nil`",
+      "explanation": "An interface value is `nil` only when both its dynamic type and dynamic value are `nil`.",
+      "category": "interfaces",
+      "difficulty": "hard"
+    },
+    {
+      "no": 13,
+      "prompt": "What does `select` do with channels in Go?",
+      "options": [
+        "Waits until one of multiple channel operations is ready to proceed",
+        "Queries a SQL database",
+        "Sorts values inside a slice",
+        "Cancels all goroutines automatically"
+      ],
+      "answer": "Waits until one of multiple channel operations is ready to proceed",
+      "explanation": "`select` lets a goroutine multiplex across multiple channel sends/receives (plus an optional `default` non-blocking branch).",
+      "category": "goroutines-channels",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "How do you safely wait for a group of launched goroutines to finish?",
+      "options": ["sync.WaitGroup", "time.Sleep(1 * time.Second)", "defer os.Exit(0)", "runtime.GC()"],
+      "answer": "sync.WaitGroup",
+      "explanation": "Call `wg.Add(1)` before launching each goroutine, `defer wg.Done()` inside, and `wg.Wait()` in the coordinator.",
+      "category": "goroutines-channels",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "What is the idiomatic way in Go to handle expected failures like 'file not found' or invalid input?",
+      "options": [
+        "Return an explicit `error` value as the last return parameter",
+        "Call `panic()` and catch it everywhere with `recover()`",
+        "Log and return silently",
+        "Throw a checked exception"
+      ],
+      "answer": "Return an explicit `error` value as the last return parameter",
+      "explanation": "Go treats errors as ordinary values; reserve `panic` for truly unrecoverable programming bugs.",
+      "category": "error-handling",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "What does `context.Context` primarily carry across API boundaries and goroutines?",
+      "options": [
+        "Cancellation signals, deadlines, and request-scoped values",
+        "Compiled binary assets",
+        "Global database schemas",
+        "HTTP static HTML templates"
+      ],
+      "answer": "Cancellation signals, deadlines, and request-scoped values",
+      "explanation": "Passing `ctx` enables clean timeout propagation and cancellation of downstream I/O.",
+      "category": "goroutines-channels",
+      "difficulty": "medium"
+    },
+    {
+      "no": 17,
+      "prompt": "When are arguments to a `defer`red function evaluated?",
+      "options": [
+        "Immediately when the `defer` statement is executed",
+        "Right when the deferred function runs on return",
+        "At compile time",
+        "Inside the garbage collector"
+      ],
+      "answer": "Immediately when the `defer` statement is executed",
+      "explanation": "Arguments are captured eagerly at the `defer` line, even though the call itself is delayed until function exit.",
+      "category": "defer-panic-recover",
+      "difficulty": "medium"
+    },
+    {
+      "no": 18,
+      "prompt": "What happens if you pass a slice to a function that calls `append` and reallocates the backing array?",
+      "options": [
+        "The caller's slice header still points to the old backing array unless the new slice is returned",
+        "The caller's slice length automatically updates",
+        "Go throws a compile-time error",
+        "The backing array is deleted immediately"
+      ],
+      "answer": "The caller's slice header still points to the old backing array unless the new slice is returned",
+      "explanation": "Because slice headers are passed by value, always return the updated slice from helper functions that `append`.",
+      "category": "slices-arrays-maps",
+      "difficulty": "hard"
+    },
+    {
+      "no": 19,
+      "prompt": "What does the empty interface `any` (alias for `interface{}`) represent?",
+      "options": [
+        "A type that can hold a value of any Go type",
+        "A compile-time macro",
+        "An uninitialized pointer",
+        "A numeric-only union"
+      ],
+      "answer": "A type that can hold a value of any Go type",
+      "explanation": "Since Go 1.18, `any` is a built-in alias for `interface{}`.",
+      "category": "interfaces",
+      "difficulty": "easy"
+    },
+    {
+      "no": 20,
+      "prompt": "What is the zero value of a struct field of type `bool`, `int`, and `string` respectively?",
+      "options": ["false, 0, \"\"", "null, null, null", "true, -1, \"\"", "undefined, 0, \"\""],
+      "answer": "false, 0, \"\"",
+      "explanation": "Go initializes every variable to a deterministic zero value (no uninitialized garbage memory).",
+      "category": "pointers-structs",
+      "difficulty": "easy"
+    }
+  ]
+}

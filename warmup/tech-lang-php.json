@@ -1,0 +1,281 @@
+{
+  "type": "technical",
+  "title": "PHP Fundamentals",
+  "description": "Type juggling & strict equality, arrays/closures, OOP & traits, error handling, Composer/PSR standards, and web security.",
+  "instructions": "Choose the single best answer for each PHP question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the key difference between `==` and `===` in PHP?",
+      "options": [
+        "`===` checks both value and type; `==` performs loose type juggling",
+        "`==` is stricter than `===`",
+        "`===` only works on integers",
+        "There is no difference in PHP 8"
+      ],
+      "answer": "`===` checks both value and type; `==` performs loose type juggling",
+      "explanation": "Prefer `===` to avoid surprising loose comparison bugs (e.g., `'0' == false` is true).",
+      "category": "types-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "What does `declare(strict_types=1);` do at the top of a PHP file?",
+      "options": [
+        "Enforces strict scalar type checking for function calls and return values made within that file",
+        "Disables arrays completely",
+        "Makes all properties immutable",
+        "Prevents exceptions from being thrown"
+      ],
+      "answer": "Enforces strict scalar type checking for function calls and return values made within that file",
+      "explanation": "With strict types, passing `'123'` to an `int` parameter throws a `TypeError` instead of silently coercing.",
+      "category": "types-equality",
+      "difficulty": "medium"
+    },
+    {
+      "no": 3,
+      "prompt": "How do you safely prevent SQL Injection when querying a database in PHP using PDO?",
+      "options": [
+        "Prepared statements with bound parameters",
+        "Concatenating variables directly with double quotes",
+        "Using `strip_tags()` on SQL queries",
+        "Base64-encoding the entire query string"
+      ],
+      "answer": "Prepared statements with bound parameters",
+      "explanation": "Prepared statements separate SQL structure from user-supplied data at the driver/database level.",
+      "category": "security-web",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "What is the difference between `include` and `require` in PHP?",
+      "options": [
+        "`require` triggers a fatal error and halts execution if the file is missing; `include` emits a warning and continues",
+        "`include` only loads JSON files",
+        "`require` skips syntax checks",
+        "They are identical"
+      ],
+      "answer": "`require` triggers a fatal error and halts execution if the file is missing; `include` emits a warning and continues",
+      "explanation": "Use `require` / `require_once` (or Composer autoloading) for essential dependencies.",
+      "category": "composer-psr",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "What does the null coalescing operator `$a ?? $b` return?",
+      "options": [
+        "`$a` if it exists and is not `null`; otherwise `$b`",
+        "`$a` only if it is truthy (skips `0` and `''`)",
+        "The boolean AND of `$a` and `$b`",
+        "`$b` always"
+      ],
+      "answer": "`$a` if it exists and is not `null`; otherwise `$b`",
+      "explanation": "`??` does not trigger an undefined array key warning when reading `$arr['key'] ?? 'default'`.",
+      "category": "types-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What are PHP Traits used for?",
+      "options": [
+        "Horizontal code reuse across classes that do not share the same inheritance hierarchy",
+        "Replacing database migrations",
+        "Declaring HTTP routes",
+        "Defining runtime constants only"
+      ],
+      "answer": "Horizontal code reuse across classes that do not share the same inheritance hierarchy",
+      "explanation": "Because PHP supports single class inheritance, traits allow mixing reusable methods into multiple classes.",
+      "category": "oop-traits",
+      "difficulty": "easy"
+    },
+    {
+      "no": 7,
+      "prompt": "What is the difference between a standard closure `function () use ($x)` and an arrow function `fn() => $x` in PHP 7.4+?",
+      "options": [
+        "Arrow functions automatically capture outer variables by value; standard closures require explicit `use (...)`",
+        "Arrow functions mutate outer variables automatically",
+        "Standard closures cannot return values",
+        "Arrow functions only work inside classes"
+      ],
+      "answer": "Arrow functions automatically capture outer variables by value; standard closures require explicit `use (...)`",
+      "explanation": "Arrow functions are concise single-expression closures with implicit by-value capture.",
+      "category": "arrays-closures",
+      "difficulty": "medium"
+    },
+    {
+      "no": 8,
+      "prompt": "How should passwords be hashed and verified in modern PHP?",
+      "options": [
+        "`password_hash()` and `password_verify()`",
+        "`md5()` and `===`",
+        "`sha1()` without salt",
+        "`base64_encode()`"
+      ],
+      "answer": "`password_hash()` and `password_verify()`",
+      "explanation": "`password_hash()` uses strong adaptive algorithms (bcrypt/Argon2) with random per-user salts, and `password_verify()` checks in constant time.",
+      "category": "security-web",
+      "difficulty": "easy"
+    },
+    {
+      "no": 9,
+      "prompt": "What standard does PSR-4 define in the PHP ecosystem?",
+      "options": [
+        "Autoloading classes from file paths mapped to namespaces",
+        "SQL query formatting",
+        "Docker container naming",
+        "Unit test assertion syntax"
+      ],
+      "answer": "Autoloading classes from file paths mapped to namespaces",
+      "explanation": "Composer uses PSR-4 to map namespace prefixes like `App\\` directly to directories like `src/`.",
+      "category": "composer-psr",
+      "difficulty": "easy"
+    },
+    {
+      "no": 10,
+      "prompt": "What does `htmlspecialchars($str, ENT_QUOTES, 'UTF-8')` protect against?",
+      "options": ["Cross-Site Scripting (XSS)", "SQL Injection", "DDoS attacks", "Buffer overflow"],
+      "answer": "Cross-Site Scripting (XSS)",
+      "explanation": "It escapes `<`, `>`, `&`, and quotes so untrusted user input renders as text instead of executable HTML/JS.",
+      "category": "security-web",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "What is the key improvement of PHP 8's `match` expression over `switch`?",
+      "options": [
+        "`match` uses strict comparison (`===`), returns a value, and does not fall through",
+        "`match` performs loose comparison (`==`)",
+        "`match` automatically loops over arrays",
+        "`match` ignores unmatched cases silently"
+      ],
+      "answer": "`match` uses strict comparison (`===`), returns a value, and does not fall through",
+      "explanation": "`match` also throws `UnhandledMatchError` if no arm matches and no `default` branch is provided.",
+      "category": "types-equality",
+      "difficulty": "medium"
+    },
+    {
+      "no": 12,
+      "prompt": "What is the difference between `self::` and `static::` inside a PHP class?",
+      "options": [
+        "`self::` binds to the class where it is written; `static::` uses late static binding (resolving to the runtime subclass)",
+        "`static::` only works inside traits",
+        "`self::` can access private properties of child classes",
+        "They are identical"
+      ],
+      "answer": "`self::` binds to the class where it is written; `static::` uses late static binding (resolving to the runtime subclass)",
+      "explanation": "Late static binding (`static::`) allows inherited factory methods to instantiate the called child class.",
+      "category": "oop-traits",
+      "difficulty": "hard"
+    },
+    {
+      "no": 13,
+      "prompt": "What does `array_map()` do with array keys compared to `array_filter()`?",
+      "options": [
+        "`array_filter()` preserves original keys; `array_map()` re-indexes numerically when passed multiple arrays (preserves keys for single array)",
+        "`array_map()` deletes all values",
+        "`array_filter()` sorts the array alphabetically",
+        "Neither accepts closures"
+      ],
+      "answer": "`array_filter()` preserves original keys; `array_map()` re-indexes numerically when passed multiple arrays (preserves keys for single array)",
+      "explanation": "Wrap `array_filter(...)` in `array_values(...)` if you need a zero-indexed JSON array instead of an object.",
+      "category": "arrays-closures",
+      "difficulty": "medium"
+    },
+    {
+      "no": 14,
+      "prompt": "What is the common root interface for both `Exception` and `Error` in PHP 7+?",
+      "options": ["Throwable", "Errorable", "Object", "BaseException"],
+      "answer": "Throwable",
+      "explanation": "Catching `Throwable` catches both user-level `Exception`s and engine `Error`s (like `TypeError`).",
+      "category": "exceptions-errors",
+      "difficulty": "medium"
+    },
+    {
+      "no": 15,
+      "prompt": "What does Composer's `composer.lock` file guarantee?",
+      "options": [
+        "Every developer and deployment installs the exact same locked dependency versions",
+        "Encrypts all PHP source files",
+        "Replaces `php.ini`",
+        "Disables autoloading in production"
+      ],
+      "answer": "Every developer and deployment installs the exact same locked dependency versions",
+      "explanation": "Commit `composer.lock` for applications so `composer install` produces deterministic builds.",
+      "category": "composer-psr",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "What does the spaceship operator `$a <=> $b` return?",
+      "options": [
+        "-1 if $a < $b, 0 if equal, 1 if $a > $b",
+        "true or false",
+        "The difference `$a - $b`",
+        "Always 0"
+      ],
+      "answer": "-1 if $a < $b, 0 if equal, 1 if $a > $b",
+      "explanation": "Ideal for concise comparators inside `usort()`.",
+      "category": "types-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "What feature in PHP 8 removes repetitive constructor boilerplate for assigning properties?",
+      "options": [
+        "Constructor property promotion",
+        "Magic `__call` overloading",
+        "Global variables",
+        "Type juggling"
+      ],
+      "answer": "Constructor property promotion",
+      "explanation": "Writing `public function __construct(public string $name) {}` declares and assigns the property in one step.",
+      "category": "oop-traits",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "What is a classic pitfall with `strpos($haystack, $needle)`?",
+      "options": [
+        "It returns `0` when found at the start of the string, which is falsy — always check `!== false`",
+        "It returns `-1` when not found",
+        "It is case-insensitive by default",
+        "It modifies `$haystack` in place"
+      ],
+      "answer": "It returns `0` when found at the start of the string, which is falsy — always check `!== false`",
+      "explanation": "In PHP 8, `str_contains()` is even clearer for simple substring existence checks.",
+      "category": "types-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 19,
+      "prompt": "What does `readonly` on a PHP 8.1+ class property guarantee?",
+      "options": [
+        "It can only be initialized once (from inside the class scope) and cannot be modified afterward",
+        "It is automatically static",
+        "It becomes nullable",
+        "It is hidden from JSON serialization"
+      ],
+      "answer": "It can only be initialized once (from inside the class scope) and cannot be modified afterward",
+      "explanation": "PHP 8.2 also added `readonly class` to mark every declared property readonly at once.",
+      "category": "oop-traits",
+      "difficulty": "medium"
+    },
+    {
+      "no": 20,
+      "prompt": "Why should you use `csrf` tokens on state-changing cookie-authenticated web forms?",
+      "options": [
+        "To verify the request originated from your application and not a malicious third-party site",
+        "To compress HTTP responses",
+        "To speed up DNS lookups",
+        "To encrypt passwords in transit"
+      ],
+      "answer": "To verify the request originated from your application and not a malicious third-party site",
+      "explanation": "Browsers automatically send cookies on cross-site requests; CSRF tokens prevent unauthorized forged submissions.",
+      "category": "security-web",
+      "difficulty": "easy"
+    }
+  ]
+}

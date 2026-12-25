@@ -1,0 +1,253 @@
+{
+  "type": "technical",
+  "title": "Python Fundamentals",
+  "description": "Mutability, default arguments, comprehensions, generators, decorators, scoping, OOP dunder methods, and the GIL.",
+  "instructions": "Choose the single best answer for each Python question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What does this snippet output?",
+      "code": "def add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(add_item(1))\nprint(add_item(2))",
+      "codeLang": "python",
+      "options": ["[1] then [1, 2]", "[1] then [2]", "[1] then [1]", "TypeError"],
+      "answer": "[1] then [1, 2]",
+      "explanation": "Default mutable arguments are evaluated once at function definition time, so both calls mutate the same list. Use `bucket=None` instead.",
+      "category": "mutability-types",
+      "difficulty": "medium"
+    },
+    {
+      "no": 2,
+      "prompt": "Which built-in Python type is immutable?",
+      "options": ["tuple", "list", "dict", "set"],
+      "answer": "tuple",
+      "explanation": "Tuples (along with str, int, float, frozenset) cannot be modified after creation.",
+      "category": "mutability-types",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What is the main difference between `is` and `==` in Python?",
+      "options": [
+        "`is` checks object identity (same object in memory); `==` checks value equality",
+        "`is` only works on integers",
+        "`==` checks memory address; `is` checks string length",
+        "They are interchangeable"
+      ],
+      "answer": "`is` checks object identity (same object in memory); `==` checks value equality",
+      "explanation": "Use `is None` for singletons like None, and `==` for comparing values.",
+      "category": "mutability-types",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "Why are generators memory-efficient compared to list comprehensions for huge sequences?",
+      "options": [
+        "They yield one item lazily on demand instead of storing the entire sequence in memory",
+        "They automatically compress items with gzip",
+        "They run on the GPU by default",
+        "They skip odd indices"
+      ],
+      "answer": "They yield one item lazily on demand instead of storing the entire sequence in memory",
+      "explanation": "A generator produces values lazily via `yield`, keeping memory usage near O(1).",
+      "category": "generators-iterators",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "What does `[x * x for x in range(5) if x % 2 == 0]` evaluate to?",
+      "options": ["[0, 4, 16]", "[1, 9]", "[0, 1, 4, 9, 16]", "[0, 2, 4]"],
+      "answer": "[0, 4, 16]",
+      "explanation": "Even values in `range(5)` are 0, 2, 4; squaring them yields [0, 4, 16].",
+      "category": "comprehensions",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What is the CPython GIL (Global Interpreter Lock)?",
+      "options": [
+        "A mutex allowing only one thread to execute Python bytecode at a time inside a single process",
+        "A database lock for SQLite connections",
+        "A security sandbox blocking file access",
+        "A compiler flag for type annotations"
+      ],
+      "answer": "A mutex allowing only one thread to execute Python bytecode at a time inside a single process",
+      "explanation": "For CPU-bound parallelism in CPython, use `multiprocessing` or native extensions; for I/O-bound work, threading or `asyncio` works well.",
+      "category": "concurrency-gil",
+      "difficulty": "medium"
+    },
+    {
+      "no": 7,
+      "prompt": "What is a Python decorator?",
+      "options": [
+        "A callable that takes a function/class and returns a wrapped or modified callable",
+        "A comment syntax for documentation",
+        "A CSS helper for Flask templates",
+        "A keyword that deletes local variables"
+      ],
+      "answer": "A callable that takes a function/class and returns a wrapped or modified callable",
+      "explanation": "`@dec` above `def f(): ...` is syntactic sugar for `f = dec(f)`.",
+      "category": "decorators-closures",
+      "difficulty": "easy"
+    },
+    {
+      "no": 8,
+      "prompt": "Why is `@functools.wraps(func)` recommended inside a custom decorator?",
+      "options": [
+        "It preserves the wrapped function's metadata like `__name__` and `__doc__`",
+        "It speeds up loops by 10x",
+        "It makes the function thread-safe",
+        "It prevents exceptions from propagating"
+      ],
+      "answer": "It preserves the wrapped function's metadata like `__name__` and `__doc__`",
+      "explanation": "Without `@wraps`, debugging and introspection show the inner wrapper's name instead of the original function's name.",
+      "category": "decorators-closures",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What order does Python follow when resolving a variable name (LEGB rule)?",
+      "options": [
+        "Local -> Enclosing -> Global -> Built-in",
+        "Global -> Local -> Built-in -> Enclosing",
+        "Built-in -> Global -> Enclosing -> Local",
+        "Local -> Global -> Built-in -> Enclosing"
+      ],
+      "answer": "Local -> Enclosing -> Global -> Built-in",
+      "explanation": "Python searches the current function (Local), outer nested functions (Enclosing), module level (Global), and finally Built-in names.",
+      "category": "decorators-closures",
+      "difficulty": "medium"
+    },
+    {
+      "no": 10,
+      "prompt": "What does `with open('data.txt') as f:` guarantee?",
+      "options": [
+        "The file is automatically closed when exiting the block, even if an exception occurs",
+        "The file is loaded into memory as JSON",
+        "The file becomes read-only on disk",
+        "Errors inside the block are silently ignored"
+      ],
+      "answer": "The file is automatically closed when exiting the block, even if an exception occurs",
+      "explanation": "Context managers implement `__enter__` and `__exit__` to ensure deterministic cleanup.",
+      "category": "oop-dunder",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "Which dunder method defines the developer-friendly representation returned by `repr(obj)`?",
+      "options": ["__repr__", "__str__", "__init__", "__call__"],
+      "answer": "__repr__",
+      "explanation": "`__repr__` is aimed at developers/debugging (ideally unambiguous), while `__str__` is for human-readable output.",
+      "category": "oop-dunder",
+      "difficulty": "easy"
+    },
+    {
+      "no": 12,
+      "prompt": "What is the time complexity of `x in my_set` vs `x in my_list` on average?",
+      "options": [
+        "set: O(1), list: O(n)",
+        "set: O(n), list: O(1)",
+        "Both are O(log n)",
+        "Both are O(1)"
+      ],
+      "answer": "set: O(1), list: O(n)",
+      "explanation": "Sets are backed by hash tables, so membership checks are constant time on average.",
+      "category": "mutability-types",
+      "difficulty": "easy"
+    },
+    {
+      "no": 13,
+      "prompt": "What does `a, *middle, b = [1, 2, 3, 4, 5]` assign to `middle`?",
+      "options": ["[2, 3, 4]", "(2, 3, 4)", "3", "[1, 2, 3]"],
+      "answer": "[2, 3, 4]",
+      "explanation": "Starred unpacking collects all remaining middle items into a `list`.",
+      "category": "comprehensions",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "What happens when you call `next()` on an exhausted generator?",
+      "options": ["It raises StopIteration", "It returns None forever", "It restarts from the beginning", "It raises IndexError"],
+      "answer": "It raises StopIteration",
+      "explanation": "Iterators signal completion by raising `StopIteration`, which `for` loops catch automatically.",
+      "category": "generators-iterators",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "What is the difference between a shallow copy (`copy.copy`) and a deep copy (`copy.deepcopy`)?",
+      "options": [
+        "Shallow copy duplicates only the outer container; deep copy recursively duplicates nested objects",
+        "Deep copy only works on dictionaries",
+        "Shallow copy converts lists into tuples",
+        "There is no difference for nested lists"
+      ],
+      "answer": "Shallow copy duplicates only the outer container; deep copy recursively duplicates nested objects",
+      "explanation": "Mutating an inner list inside a shallow copy also affects the original.",
+      "category": "mutability-types",
+      "difficulty": "medium"
+    },
+    {
+      "no": 16,
+      "prompt": "Which module is best for running CPU-bound Python functions across multiple cores?",
+      "options": ["multiprocessing", "threading", "asyncio", "itertools"],
+      "answer": "multiprocessing",
+      "explanation": "Each process has its own Python interpreter and GIL, enabling true parallel CPU execution.",
+      "category": "concurrency-gil",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "What does `{k: v for k, v in d.items() if v > 0}` create?",
+      "options": [
+        "A new dictionary containing only positive-valued entries from `d`",
+        "A set of tuples",
+        "A generator of keys",
+        "A syntax error"
+      ],
+      "answer": "A new dictionary containing only positive-valued entries from `d`",
+      "explanation": "Dict comprehensions concisely transform or filter key-value mappings.",
+      "category": "comprehensions",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "In Python classes, what is the difference between `@staticmethod` and `@classmethod`?",
+      "options": [
+        "`@classmethod` receives `cls` as its first argument; `@staticmethod` receives neither `self` nor `cls`",
+        "`@staticmethod` can only be called on instances",
+        "`@classmethod` cannot access class attributes",
+        "They behave identically"
+      ],
+      "answer": "`@classmethod` receives `cls` as its first argument; `@staticmethod` receives neither `self` nor `cls`",
+      "explanation": "`@classmethod` is great for alternative constructors that respect subclasses via `cls`.",
+      "category": "oop-dunder",
+      "difficulty": "medium"
+    },
+    {
+      "no": 19,
+      "prompt": "Which exception should you generally avoid catching with a bare `except:`?",
+      "options": [
+        "A bare `except:` also catches KeyboardInterrupt and SystemExit, hiding exits and bugs",
+        "ValueError",
+        "KeyError",
+        "ZeroDivisionError"
+      ],
+      "answer": "A bare `except:` also catches KeyboardInterrupt and SystemExit, hiding exits and bugs",
+      "explanation": "Catch specific exceptions (or at minimum `except Exception:`) so termination signals still work.",
+      "category": "oop-dunder",
+      "difficulty": "easy"
+    },
+    {
+      "no": 20,
+      "prompt": "What does `dict.get('missing', 0)` return if `'missing'` is not a key in `dict`?",
+      "options": ["0", "None", "Raises KeyError", "False"],
+      "answer": "0",
+      "explanation": "`dict.get(key, default)` safely returns `default` instead of raising KeyError.",
+      "category": "mutability-types",
+      "difficulty": "easy"
+    }
+  ]
+}

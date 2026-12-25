@@ -1,0 +1,286 @@
+{
+  "type": "technical",
+  "title": "Java Fundamentals",
+  "description": "OOP, Collections & Generics, Streams/Lambdas, memory & strings, exceptions, and concurrency fundamentals.",
+  "instructions": "Choose the single best answer for each Java question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the difference between `==` and `.equals()` on Java `String` objects?",
+      "options": [
+        "`==` compares object references; `.equals()` compares character contents",
+        "`.equals()` compares memory addresses",
+        "`==` performs case-insensitive comparison",
+        "They are identical for Strings"
+      ],
+      "answer": "`==` compares object references; `.equals()` compares character contents",
+      "explanation": "Use `.equals()` (or `Objects.equals(a, b)`) to compare String values safely.",
+      "category": "strings-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "Why is `StringBuilder` preferred over `String` concatenation inside a loop?",
+      "options": [
+        "`String` is immutable so each `+` allocates a new String; `StringBuilder` mutates an internal buffer in amortized O(1)",
+        "`StringBuilder` automatically executes loops in parallel",
+        "`String` cannot hold more than 255 characters",
+        "`StringBuilder` encrypts characters in memory"
+      ],
+      "answer": "`String` is immutable so each `+` allocates a new String; `StringBuilder` mutates an internal buffer in amortized O(1)",
+      "explanation": "Repeated `+` in a loop degrades to O(n²) allocations, whereas `StringBuilder.append()` stays linear O(n).",
+      "category": "strings-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What contract connects `equals()` and `hashCode()` in Java?",
+      "options": [
+        "If two objects are equal via `equals()`, they MUST return the same `hashCode()`",
+        "Two objects with the same `hashCode()` must always be equal",
+        "`hashCode()` must return a unique prime for every instance",
+        "Overriding `equals()` automatically overrides `hashCode()`"
+      ],
+      "answer": "If two objects are equal via `equals()`, they MUST return the same `hashCode()`",
+      "explanation": "Hash-based collections like `HashMap` and `HashSet` rely on equal keys landing in the same bucket.",
+      "category": "strings-equality",
+      "difficulty": "medium"
+    },
+    {
+      "no": 4,
+      "prompt": "What is the key difference between `ArrayList` and `LinkedList`?",
+      "options": [
+        "`ArrayList` offers O(1) random access via a backing array; `LinkedList` offers O(1) head/tail insertions via doubly linked nodes",
+        "`LinkedList` is faster for random index lookups",
+        "`ArrayList` cannot grow dynamically",
+        "`LinkedList` is thread-safe by default"
+      ],
+      "answer": "`ArrayList` offers O(1) random access via a backing array; `LinkedList` offers O(1) head/tail insertions via doubly linked nodes",
+      "explanation": "In practice `ArrayList` is also faster for most iterations due to CPU cache locality.",
+      "category": "collections-generics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "Which statement about checked vs unchecked exceptions is true?",
+      "options": [
+        "Checked exceptions must be declared or caught at compile time; unchecked exceptions extend `RuntimeException`",
+        "Unchecked exceptions cannot be caught with `try/catch`",
+        "Checked exceptions only occur in the JVM garbage collector",
+        "`NullPointerException` is a checked exception"
+      ],
+      "answer": "Checked exceptions must be declared or caught at compile time; unchecked exceptions extend `RuntimeException`",
+      "explanation": "Examples: `IOException` is checked; `NullPointerException` and `IllegalArgumentException` are unchecked.",
+      "category": "exceptions-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What is the difference between `HashMap` and `ConcurrentHashMap`?",
+      "options": [
+        "`ConcurrentHashMap` is designed for safe concurrent access with fine-grained locking; `HashMap` is not thread-safe",
+        "`HashMap` forbids null keys while `ConcurrentHashMap` allows them",
+        "`ConcurrentHashMap` keeps keys sorted alphabetically",
+        "`HashMap` is slower in single-threaded code"
+      ],
+      "answer": "`ConcurrentHashMap` is designed for safe concurrent access with fine-grained locking; `HashMap` is not thread-safe",
+      "explanation": "Note that `ConcurrentHashMap` also forbids `null` keys and values to avoid ambiguity under concurrency.",
+      "category": "concurrency-threads",
+      "difficulty": "medium"
+    },
+    {
+      "no": 7,
+      "prompt": "What does the `final` keyword mean when applied to a variable, method, and class respectively?",
+      "options": [
+        "Variable cannot be reassigned; method cannot be overridden; class cannot be subclassed",
+        "Variable is garbage collected immediately; method runs asynchronously; class is abstract",
+        "Variable is static; method is private; class is an interface",
+        "Variable is immutable deeply; method cannot throw; class is singleton"
+      ],
+      "answer": "Variable cannot be reassigned; method cannot be overridden; class cannot be subclassed",
+      "explanation": "For object references, `final` prevents reassigning the reference, though internal mutable state can still change.",
+      "category": "oop-inheritance",
+      "difficulty": "easy"
+    },
+    {
+      "no": 8,
+      "prompt": "What does a `record` (introduced in Java 16) generate automatically?",
+      "options": [
+        "Final fields, canonical constructor, accessors, `equals()`, `hashCode()`, and `toString()`",
+        "A database table and REST controller",
+        "Mutable getters and setters",
+        "Thread pools for async IO"
+      ],
+      "answer": "Final fields, canonical constructor, accessors, `equals()`, `hashCode()`, and `toString()`",
+      "explanation": "Records provide concise immutable data carriers without boilerplate.",
+      "category": "oop-inheritance",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What is type erasure in Java Generics?",
+      "options": [
+        "Generic type parameters are checked at compile time and replaced with bounds/`Object` in bytecode",
+        "Generics delete unused methods at runtime",
+        "Generics only exist in JavaScript",
+        "Type erasure converts all `List`s into arrays"
+      ],
+      "answer": "Generic type parameters are checked at compile time and replaced with bounds/`Object` in bytecode",
+      "explanation": "That's why you cannot write `new T()` or `instanceof List<String>` directly at runtime.",
+      "category": "collections-generics",
+      "difficulty": "hard"
+    },
+    {
+      "no": 10,
+      "prompt": "What is the purpose of `try-with-resources` in Java?",
+      "options": [
+        "Automatically closes `AutoCloseable` resources when exiting the block, even if exceptions occur",
+        "Retries failed HTTP calls 3 times",
+        "Allocates objects on the stack instead of the heap",
+        "Suppresses all runtime exceptions permanently"
+      ],
+      "answer": "Automatically closes `AutoCloseable` resources when exiting the block, even if exceptions occur",
+      "explanation": "It prevents resource leaks (streams, JDBC connections) cleanly without verbose `finally` blocks.",
+      "category": "exceptions-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "When are intermediate operations on a Java `Stream` (like `filter` or `map`) executed?",
+      "options": [
+        "Lazily, only when a terminal operation (like `collect`, `count`, or `forEach`) is invoked",
+        "Immediately when each method is called",
+        "At compile time",
+        "Only on a background thread"
+      ],
+      "answer": "Lazily, only when a terminal operation (like `collect`, `count`, or `forEach`) is invoked",
+      "explanation": "Lazy evaluation lets streams fuse operations and short-circuit with `findFirst()` or `limit()`.",
+      "category": "streams-lambdas",
+      "difficulty": "medium"
+    },
+    {
+      "no": 12,
+      "prompt": "What does the `volatile` keyword guarantee for a shared field in Java?",
+      "options": [
+        "Visibility across threads (reads/writes go through main memory) and prevents certain reorderings, though NOT atomicity of compound ops like `i++`",
+        "Full mutual exclusion like `synchronized`",
+        "Automatic persistence to disk",
+        "Compile-time immutability"
+      ],
+      "answer": "Visibility across threads (reads/writes go through main memory) and prevents certain reorderings, though NOT atomicity of compound ops like `i++`",
+      "explanation": "For atomic counters use `AtomicInteger` or synchronization.",
+      "category": "concurrency-threads",
+      "difficulty": "hard"
+    },
+    {
+      "no": 13,
+      "prompt": "What is the main purpose of `Optional<T>`?",
+      "options": [
+        "Explicitly represent a possibly absent return value to reduce unexpected `NullPointerException`s",
+        "Replace every array and List in Java",
+        "Compress nullable fields in memory",
+        "Mark parameters as optional in constructors"
+      ],
+      "answer": "Explicitly represent a possibly absent return value to reduce unexpected `NullPointerException`s",
+      "explanation": "`Optional` is best used as a return type for methods that may find no result.",
+      "category": "streams-lambdas",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "What is the difference between an `interface` and an `abstract class` in modern Java?",
+      "options": [
+        "A class can implement multiple interfaces, whereas it can extend only one abstract class (which can hold instance fields/state)",
+        "Interfaces cannot have any method bodies",
+        "Abstract classes cannot have constructors",
+        "Interfaces can hold mutable instance fields"
+      ],
+      "answer": "A class can implement multiple interfaces, whereas it can extend only one abstract class (which can hold instance fields/state)",
+      "explanation": "Java 8+ interfaces support `default` and `static` methods, but still cannot declare instance fields.",
+      "category": "oop-inheritance",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "Where are Java objects stored and where are local primitive variables stored?",
+      "options": [
+        "Objects on the Heap; local primitives and references on the thread Stack",
+        "Objects on the Stack; primitives on the Heap",
+        "Both on disk",
+        "Both inside the CPU cache permanently"
+      ],
+      "answer": "Objects on the Heap; local primitives and references on the thread Stack",
+      "explanation": "The JVM garbage collector manages Heap memory, while stack frames are reclaimed automatically on method return.",
+      "category": "exceptions-memory",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "What is the difference between method overloading and method overriding?",
+      "options": [
+        "Overloading shares a name with different parameters (compile-time); overriding redefines an inherited method with the same signature (runtime polymorphism)",
+        "Overriding requires different parameter counts",
+        "Overloading only works across subclasses",
+        "They mean the same thing"
+      ],
+      "answer": "Overloading shares a name with different parameters (compile-time); overriding redefines an inherited method with the same signature (runtime polymorphism)",
+      "explanation": "Always annotate overrides with `@Override` so the compiler verifies the signature.",
+      "category": "oop-inheritance",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "Which functional interface takes one input of type `T` and returns a boolean?",
+      "options": ["Predicate<T>", "Consumer<T>", "Supplier<T>", "Function<T, R>"],
+      "answer": "Predicate<T>",
+      "explanation": "`Predicate<T>` defines `boolean test(T t)`, used by `Stream.filter()`.",
+      "category": "streams-lambdas",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "What does `Map.computeIfAbsent(key, k -> new ArrayList<>())` do?",
+      "options": [
+        "If `key` has no value (or is mapped to null), computes and inserts the new value and returns it; otherwise returns the existing value",
+        "Deletes `key` if it is missing",
+        "Always overwrites the existing value",
+        "Throws if `key` is already present"
+      ],
+      "answer": "If `key` has no value (or is mapped to null), computes and inserts the new value and returns it; otherwise returns the existing value",
+      "explanation": "It is the idiomatic one-liner for grouping items into a `Map<K, List<V>>`.",
+      "category": "collections-generics",
+      "difficulty": "medium"
+    },
+    {
+      "no": 19,
+      "prompt": "Why should you prefer `ExecutorService` thread pools over manually spawning `new Thread()` per request?",
+      "options": [
+        "Thread pools bound resource usage, reuse threads, and avoid expensive OS thread creation overhead",
+        "`new Thread()` cannot execute lambdas",
+        "Pools eliminate all race conditions automatically",
+        "`ExecutorService` makes I/O synchronous"
+      ],
+      "answer": "Thread pools bound resource usage, reuse threads, and avoid expensive OS thread creation overhead",
+      "explanation": "Unbounded thread creation can exhaust memory and crash the JVM under load.",
+      "category": "concurrency-threads",
+      "difficulty": "medium"
+    },
+    {
+      "no": 20,
+      "prompt": "What is a Java `Stream` able to do once a terminal operation finishes on it?",
+      "options": [
+        "Nothing — a Stream can only be consumed once; calling another operation throws `IllegalStateException`",
+        "It automatically resets to index 0",
+        "It caches results on disk",
+        "It mutates the original Collection into a sorted array"
+      ],
+      "answer": "Nothing — a Stream can only be consumed once; calling another operation throws `IllegalStateException`",
+      "explanation": "Create a new stream from the source collection if you need to iterate again.",
+      "category": "streams-lambdas",
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "type": "technical",
+  "title": "SQL & Database Fundamentals",
+  "description": "Core relational database concepts: JOINs, GROUP BY/HAVING, window functions, CTEs, indexing, ACID transactions, and query optimization.",
+  "instructions": "Choose the single best answer for each question. Read any SQL snippet carefully.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is the key difference between WHERE and HAVING in SQL?",
+      "options": [
+        "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+        "HAVING runs before FROM; WHERE runs after ORDER BY",
+        "WHERE only works with numbers; HAVING only works with strings",
+        "There is no functional difference between them"
+      ],
+      "answer": "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+      "explanation": "WHERE removes individual rows prior to GROUP BY, whereas HAVING filters aggregated groups produced by GROUP BY.",
+      "category": "aggregation",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "Which JOIN returns all rows from the left table and matching rows from the right table, filling unmatched right columns with NULL?",
+      "options": ["LEFT JOIN", "INNER JOIN", "CROSS JOIN", "SELF JOIN"],
+      "answer": "LEFT JOIN",
+      "explanation": "LEFT OUTER JOIN preserves every row from the left table and fills missing right-side matches with NULL.",
+      "category": "joins",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What does the following query return?",
+      "code": "SELECT COUNT(*), COUNT(bonus)\nFROM employees;",
+      "codeLang": "sql",
+      "options": [
+        "COUNT(*) counts all rows; COUNT(bonus) counts only rows where bonus is NOT NULL",
+        "Both always return the exact same number",
+        "COUNT(*) ignores NULL rows in all columns",
+        "COUNT(bonus) counts distinct values of bonus"
+      ],
+      "answer": "COUNT(*) counts all rows; COUNT(bonus) counts only rows where bonus is NOT NULL",
+      "explanation": "COUNT(*) counts every row in the result set, while COUNT(column) skips rows where that column is NULL.",
+      "category": "aggregation",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "What is the standard logical execution order of SQL clauses?",
+      "options": [
+        "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+        "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT",
+        "FROM -> SELECT -> WHERE -> ORDER BY -> GROUP BY -> HAVING -> LIMIT",
+        "WHERE -> FROM -> SELECT -> GROUP BY -> LIMIT -> ORDER BY"
+      ],
+      "answer": "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY -> LIMIT",
+      "explanation": "Even though SELECT is written first, the SQL engine resolves tables (FROM/JOIN), filters rows (WHERE), groups (GROUP BY/HAVING), projects (SELECT), sorts (ORDER BY), and paginates (LIMIT).",
+      "category": "query-basics",
+      "difficulty": "medium"
+    },
+    {
+      "no": 5,
+      "prompt": "Which window function assigns identical ranks to tied rows and does NOT leave gaps in the ranking sequence?",
+      "options": ["DENSE_RANK()", "RANK()", "ROW_NUMBER()", "NTILE()"],
+      "answer": "DENSE_RANK()",
+      "explanation": "For ties, DENSE_RANK() produces 1, 1, 2 whereas RANK() produces 1, 1, 3 and ROW_NUMBER() assigns unique sequential numbers.",
+      "category": "window-functions",
+      "difficulty": "medium"
+    },
+    {
+      "no": 6,
+      "prompt": "Why can NOT IN return zero rows unexpectedly when the subquery contains a NULL?",
+      "code": "SELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
+      "codeLang": "sql",
+      "options": [
+        "Because comparisons against NULL evaluate to UNKNOWN, making the whole NOT IN predicate false/unknown",
+        "Because SQL forbids subqueries inside NOT IN",
+        "Because NULL is treated as 0 and matches every ID",
+        "Because NOT IN only works on indexed columns"
+      ],
+      "answer": "Because comparisons against NULL evaluate to UNKNOWN, making the whole NOT IN predicate false/unknown",
+      "explanation": "In SQL three-valued logic, x NOT IN (1, NULL) expands to x != 1 AND x != NULL (UNKNOWN), filtering out every row. Prefer NOT EXISTS.",
+      "category": "subqueries-cte",
+      "difficulty": "hard"
+    },
+    {
+      "no": 7,
+      "prompt": "What is the main difference between UNION and UNION ALL?",
+      "options": [
+        "UNION removes duplicate rows; UNION ALL keeps all rows including duplicates",
+        "UNION ALL sorts the output automatically; UNION does not",
+        "UNION only works with two columns; UNION ALL works with any number",
+        "UNION ALL removes NULL values"
+      ],
+      "answer": "UNION removes duplicate rows; UNION ALL keeps all rows including duplicates",
+      "explanation": "UNION incurs an extra deduplication step (sort/hash), so UNION ALL is faster when duplicates are acceptable or impossible.",
+      "category": "query-basics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 8,
+      "prompt": "With a composite B-tree index on (tenant_id, created_at), which WHERE clause uses the index most effectively?",
+      "options": [
+        "WHERE tenant_id = 42 AND created_at >= '2025-01-01'",
+        "WHERE created_at >= '2025-01-01'",
+        "WHERE LOWER(tenant_id) = '42'",
+        "WHERE tenant_id + 1 = 43"
+      ],
+      "answer": "WHERE tenant_id = 42 AND created_at >= '2025-01-01'",
+      "explanation": "B-tree composite indexes follow the leftmost prefix rule. Filtering only on the second column or wrapping the indexed column in a function usually prevents an index range scan.",
+      "category": "indexing",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What does the 'A' in ACID stand for?",
+      "options": ["Atomicity", "Availability", "Aggregation", "Authentication"],
+      "answer": "Atomicity",
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity ensures a transaction succeeds completely or rolls back completely.",
+      "category": "transactions-acid",
+      "difficulty": "easy"
+    },
+    {
+      "no": 10,
+      "prompt": "What is a 'dirty read' in database transactions?",
+      "options": [
+        "Reading uncommitted data written by another transaction that might later roll back",
+        "Reading a row after its table has been dropped",
+        "Reading stale data from a browser cache",
+        "Reading NULL values from a nullable column"
+      ],
+      "answer": "Reading uncommitted data written by another transaction that might later roll back",
+      "explanation": "Dirty reads happen under READ UNCOMMITTED isolation when a transaction reads uncommitted changes from another concurrent transaction.",
+      "category": "transactions-acid",
+      "difficulty": "medium"
+    },
+    {
+      "no": 11,
+      "prompt": "Which pattern retrieves the previous row's value within a partition without a self-join?",
+      "options": ["LAG()", "LEAD()", "FIRST_VALUE()", "COALESCE()"],
+      "answer": "LAG()",
+      "explanation": "LAG(col, 1) OVER (PARTITION BY ... ORDER BY ...) accesses the preceding row's value cleanly in a single pass.",
+      "category": "window-functions",
+      "difficulty": "easy"
+    },
+    {
+      "no": 12,
+      "prompt": "What does COALESCE(a, b, c) return?",
+      "options": [
+        "The first non-NULL value among a, b, and c",
+        "The sum of a, b, and c",
+        "TRUE if any value is NULL",
+        "The last value regardless of NULL"
+      ],
+      "answer": "The first non-NULL value among a, b, and c",
+      "explanation": "COALESCE evaluates arguments left-to-right and returns the first non-NULL expression (or NULL if all are NULL).",
+      "category": "query-basics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 13,
+      "prompt": "Why do heavy write tables suffer when you add too many indexes?",
+      "options": [
+        "Every INSERT, UPDATE, and DELETE must also maintain each affected index",
+        "Indexes prevent SELECT queries from running in parallel",
+        "Databases limit tables to a single index per database",
+        "Indexes compress row data and corrupt foreign keys"
+      ],
+      "answer": "Every INSERT, UPDATE, and DELETE must also maintain each affected index",
+      "explanation": "While indexes speed up reads, they add write amplification and extra storage overhead on mutations.",
+      "category": "indexing",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "What is a 'covering index'?",
+      "options": [
+        "An index that contains all columns needed by a query so the engine avoids reading the main table heap",
+        "A primary key that automatically encrypts the table",
+        "An index created on every single table in a schema",
+        "A backup copy of a table stored on a replica"
+      ],
+      "answer": "An index that contains all columns needed by a query so the engine avoids reading the main table heap",
+      "explanation": "Covering indexes allow index-only scans, reducing random disk I/O significantly.",
+      "category": "indexing",
+      "difficulty": "hard"
+    },
+    {
+      "no": 15,
+      "prompt": "Which statement about CTEs (WITH clauses) is true?",
+      "options": [
+        "They improve readability and allow recursive queries (WITH RECURSIVE)",
+        "They permanently store a new physical table on disk",
+        "They replace the need for foreign keys",
+        "They can only be used inside DELETE statements"
+      ],
+      "answer": "They improve readability and allow recursive queries (WITH RECURSIVE)",
+      "explanation": "CTEs define named temporary result sets scoped to a single statement and support recursion for hierarchical data.",
+      "category": "subqueries-cte",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "What is the N+1 query problem in backend applications?",
+      "options": [
+        "Running 1 query to fetch a list of N rows, followed by N extra queries to fetch each row's related record",
+        "Having N primary keys and 1 foreign key on a table",
+        "Returning N+1 duplicate rows because of a CROSS JOIN",
+        "Exceeding the maximum column limit by 1"
+      ],
+      "answer": "Running 1 query to fetch a list of N rows, followed by N extra queries to fetch each row's related record",
+      "explanation": "N+1 multiplies database roundtrips dramatically. Fix it with a JOIN, eager loading, or a batched WHERE id IN (...).",
+      "category": "query-optimization",
+      "difficulty": "medium"
+    },
+    {
+      "no": 17,
+      "prompt": "What does this anti-join query return?",
+      "code": "SELECT d.name\nFROM departments d\nLEFT JOIN employees e ON e.department_id = d.id\nWHERE e.id IS NULL;",
+      "codeLang": "sql",
+      "options": [
+        "Departments that have no employees",
+        "Employees who have no department",
+        "Departments with at least one employee",
+        "All departments and all employees"
+      ],
+      "answer": "Departments that have no employees",
+      "explanation": "LEFT JOIN keeps all departments; filtering WHERE e.id IS NULL leaves only those without a matching employee row.",
+      "category": "joins",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "Which constraint guarantees that every non-NULL value in a child column matches an existing primary/unique key in the parent table?",
+      "options": ["FOREIGN KEY", "CHECK", "DEFAULT", "NOT NULL"],
+      "answer": "FOREIGN KEY",
+      "explanation": "FOREIGN KEY enforces referential integrity between related tables.",
+      "category": "transactions-acid",
+      "difficulty": "easy"
+    },
+    {
+      "no": 19,
+      "prompt": "In pagination over large tables, why is keyset (cursor) pagination preferred over large OFFSET values?",
+      "options": [
+        "OFFSET still scans and discards skipped rows, whereas keyset seeks directly using an indexed WHERE predicate",
+        "OFFSET cannot be combined with ORDER BY",
+        "Keyset pagination returns rows in random order",
+        "OFFSET deletes rows from the table after reading"
+      ],
+      "answer": "OFFSET still scans and discards skipped rows, whereas keyset seeks directly using an indexed WHERE predicate",
+      "explanation": "Keyset pagination (e.g., WHERE id > last_id ORDER BY id LIMIT 20) stays O(log N + page_size) even deep into the dataset.",
+      "category": "query-optimization",
+      "difficulty": "hard"
+    },
+    {
+      "no": 20,
+      "prompt": "Which isolation level prevents both dirty reads and non-repeatable reads in standard SQL (though phantom reads may still occur in strict SQL-92)?",
+      "options": ["REPEATABLE READ", "READ UNCOMMITTED", "READ COMMITTED", "NONE"],
+      "answer": "REPEATABLE READ",
+      "explanation": "REPEATABLE READ guarantees that re-reading the same row within a transaction returns the same values.",
+      "category": "transactions-acid",
+      "difficulty": "medium"
+    }
+  ]
+}

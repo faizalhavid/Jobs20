@@ -1,0 +1,270 @@
+{
+  "type": "technical",
+  "title": "JavaScript & TypeScript Fundamentals",
+  "description": "Closures, event loop, promises/async-await, equality & coercion, prototypes, and TypeScript type system essentials.",
+  "instructions": "Choose the single best answer. Predict snippet outputs carefully.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "What is logged by the following snippet?",
+      "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3'));\nconsole.log('4');",
+      "codeLang": "js",
+      "options": ["1, 4, 3, 2", "1, 2, 3, 4", "1, 3, 4, 2", "1, 4, 2, 3"],
+      "answer": "1, 4, 3, 2",
+      "explanation": "Synchronous code runs first (1, 4), then microtasks such as Promise callbacks (3), then macrotasks like setTimeout (2).",
+      "category": "event-loop-async",
+      "difficulty": "medium"
+    },
+    {
+      "no": 2,
+      "prompt": "What is a closure in JavaScript?",
+      "options": [
+        "A function bundled with references to its lexical outer scope",
+        "A block that catches runtime exceptions",
+        "A method that permanently freezes an object",
+        "A syntax for closing database connections"
+      ],
+      "answer": "A function bundled with references to its lexical outer scope",
+      "explanation": "Closures let inner functions keep accessing variables from their enclosing function even after the outer function has returned.",
+      "category": "closures-scope",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "What does `typeof null` return in JavaScript?",
+      "options": ["\"object\"", "\"null\"", "\"undefined\"", "\"boolean\""],
+      "answer": "\"object\"",
+      "explanation": "A historical quirk from JS's first implementation causes `typeof null` to evaluate to 'object'. Check `x === null` explicitly.",
+      "category": "coercion-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "What is the key difference between `==` and `===`?",
+      "options": [
+        "=== compares value and type without coercion; == performs type coercion",
+        "== is faster and stricter than ===",
+        "=== only works for numbers and strings",
+        "There is no difference in modern ES2020+"
+      ],
+      "answer": "=== compares value and type without coercion; == performs type coercion",
+      "explanation": "Strict equality (`===`) avoids surprising coercions like `0 == ''` or `'5' == 5`.",
+      "category": "coercion-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "In TypeScript, what is the main advantage of `unknown` over `any`?",
+      "options": [
+        "`unknown` forces you to narrow or check the type before operating on it",
+        "`unknown` disables all type checking at runtime",
+        "`unknown` can only hold null or undefined",
+        "`unknown` automatically converts JSON strings into objects"
+      ],
+      "answer": "`unknown` forces you to narrow or check the type before operating on it",
+      "explanation": "`unknown` is the type-safe counterpart of `any`: anything can be assigned to it, but you must narrow before calling methods or reading properties.",
+      "category": "types-generics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What happens when a function uses `var` inside a `for` loop with `setTimeout`?",
+      "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+      "codeLang": "js",
+      "options": ["Logs 3, 3, 3", "Logs 0, 1, 2", "Logs 0, 0, 0", "Throws ReferenceError"],
+      "answer": "Logs 3, 3, 3",
+      "explanation": "`var` is function-scoped, so all callbacks share the same binding which is 3 after the loop finishes. Using `let` creates a fresh block-scoped binding per iteration.",
+      "category": "closures-scope",
+      "difficulty": "medium"
+    },
+    {
+      "no": 7,
+      "prompt": "How does `Promise.all([p1, p2, p3])` behave if `p2` rejects?",
+      "options": [
+        "It immediately rejects with `p2`'s rejection reason",
+        "It waits for all promises and returns partial results",
+        "It retries `p2` automatically",
+        "It resolves to an array with `null` at index 1"
+      ],
+      "answer": "It immediately rejects with `p2`'s rejection reason",
+      "explanation": "Use `Promise.allSettled` if you need every promise's outcome regardless of individual rejections.",
+      "category": "event-loop-async",
+      "difficulty": "easy"
+    },
+    {
+      "no": 8,
+      "prompt": "How is `this` determined inside an arrow function?",
+      "options": [
+        "Lexically inherited from its surrounding scope",
+        "Bound dynamically to the object before the dot at call time",
+        "Always bound to `window` / `globalThis`",
+        "Always `undefined`"
+      ],
+      "answer": "Lexically inherited from its surrounding scope",
+      "explanation": "Arrow functions do not create their own `this` binding; they capture the enclosing `this` lexically.",
+      "category": "objects-prototypes",
+      "difficulty": "medium"
+    },
+    {
+      "no": 9,
+      "prompt": "What does the TypeScript utility type `Partial<User>` produce?",
+      "options": [
+        "A type where every property of User is optional",
+        "A type where every property of User is readonly",
+        "A type with only the string keys of User",
+        "A union of User's values"
+      ],
+      "answer": "A type where every property of User is optional",
+      "explanation": "`Partial<T>` marks all properties of `T` optional (`?`), which is ideal for PATCH update payloads.",
+      "category": "types-generics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 10,
+      "prompt": "Which array method returns a new array containing only elements that satisfy a predicate?",
+      "options": ["filter()", "map()", "reduce()", "forEach()"],
+      "answer": "filter()",
+      "explanation": "`filter()` returns a shallow new array keeping elements where the callback returns truthy.",
+      "category": "array-methods",
+      "difficulty": "easy"
+    },
+    {
+      "no": 11,
+      "prompt": "What is the Temporal Dead Zone (TDZ) in JavaScript?",
+      "options": [
+        "The time between entering a block scope and the declaration line of a `let` or `const` variable",
+        "The period after a Promise rejects without a catch handler",
+        "The idle time between garbage collection cycles",
+        "The delay before a script tag downloads"
+      ],
+      "answer": "The time between entering a block scope and the declaration line of a `let` or `const` variable",
+      "explanation": "Accessing a `let`/`const` binding inside its TDZ throws a ReferenceError.",
+      "category": "closures-scope",
+      "difficulty": "medium"
+    },
+    {
+      "no": 12,
+      "prompt": "What is the difference between `??` (nullish coalescing) and `||` (logical OR)?",
+      "options": [
+        "?? only falls back for null or undefined; || falls back for any falsy value (0, '', false)",
+        "|| only works with booleans",
+        "?? mutates the left operand in place",
+        "They are identical in JavaScript"
+      ],
+      "answer": "?? only falls back for null or undefined; || falls back for any falsy value (0, '', false)",
+      "explanation": "`0 ?? 10` yields `0`, whereas `0 || 10` yields `10`.",
+      "category": "coercion-equality",
+      "difficulty": "easy"
+    },
+    {
+      "no": 13,
+      "prompt": "What does `Object.freeze(obj)` do in JavaScript?",
+      "options": [
+        "Performs a shallow freeze preventing top-level property changes/additions/deletions",
+        "Recursively deep-freezes all nested objects automatically",
+        "Converts the object to an immutable JSON string",
+        "Prevents the object from being garbage collected"
+      ],
+      "answer": "Performs a shallow freeze preventing top-level property changes/additions/deletions",
+      "explanation": "Nested objects inside a frozen object remain mutable unless frozen recursively.",
+      "category": "objects-prototypes",
+      "difficulty": "medium"
+    },
+    {
+      "no": 14,
+      "prompt": "In TypeScript, what is the `never` type used to represent?",
+      "options": [
+        "A value or branch that can never occur (e.g., exhaustive switch checks or functions that always throw)",
+        "A variable that might be null",
+        "An empty object literal",
+        "A deprecated API field"
+      ],
+      "answer": "A value or branch that can never occur (e.g., exhaustive switch checks or functions that always throw)",
+      "explanation": "Assigning a switch's default value to `never` lets the compiler flag unhandled union members.",
+      "category": "types-generics",
+      "difficulty": "medium"
+    },
+    {
+      "no": 15,
+      "prompt": "Which statement about TypeScript types at runtime is true?",
+      "options": [
+        "TypeScript types are erased during compilation and do not exist at runtime",
+        "TypeScript automatically validates incoming HTTP JSON bodies at runtime",
+        "Interfaces consume extra memory in V8 at runtime",
+        "Type assertions (`as Foo`) convert values at runtime"
+      ],
+      "answer": "TypeScript types are erased during compilation and do not exist at runtime",
+      "explanation": "Use a runtime schema validator like Zod to validate untrusted external data.",
+      "category": "types-generics",
+      "difficulty": "easy"
+    },
+    {
+      "no": 16,
+      "prompt": "What does `[1, 2, 3].map(x => x * 2)` return?",
+      "options": ["[2, 4, 6]", "6", "[1, 2, 3]", "undefined"],
+      "answer": "[2, 4, 6]",
+      "explanation": "`map()` transforms each element and returns a new array of the same length.",
+      "category": "array-methods",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "Why does `Array.prototype.sort()` return `[1, 10, 2]` for `[10, 2, 1].sort()`?",
+      "options": [
+        "By default it converts elements to strings and sorts in UTF-16 lexicographical order",
+        "Because JavaScript arrays cannot sort numbers",
+        "Because sort() always sorts descending first",
+        "Because 10 is treated as binary"
+      ],
+      "answer": "By default it converts elements to strings and sorts in UTF-16 lexicographical order",
+      "explanation": "Always pass a numeric comparator `(a, b) => a - b` when sorting numbers.",
+      "category": "array-methods",
+      "difficulty": "easy"
+    },
+    {
+      "no": 18,
+      "prompt": "What does `async` guarantee about a function's return value?",
+      "options": [
+        "It always wraps the return value in a Promise",
+        "It runs the function on a separate OS thread",
+        "It makes synchronous loops run in parallel",
+        "It blocks the event loop until resolved"
+      ],
+      "answer": "It always wraps the return value in a Promise",
+      "explanation": "Even returning a plain value like `42` from an `async` function returns `Promise.resolve(42)`.",
+      "category": "event-loop-async",
+      "difficulty": "easy"
+    },
+    {
+      "no": 19,
+      "prompt": "How does prototypal inheritance resolve a missing property lookup on an object?",
+      "options": [
+        "It walks up the `[[Prototype]]` chain until it finds the property or reaches `null`",
+        "It searches all global variables",
+        "It throws immediately without checking prototypes",
+        "It copies every method onto every instance at creation"
+      ],
+      "answer": "It walks up the `[[Prototype]]` chain until it finds the property or reaches `null`",
+      "explanation": "If the property isn't found anywhere on the prototype chain, JS returns `undefined`.",
+      "category": "objects-prototypes",
+      "difficulty": "medium"
+    },
+    {
+      "no": 20,
+      "prompt": "What does `Omit<User, 'password'>` do in TypeScript?",
+      "options": [
+        "Constructs a type with all properties of User except 'password'",
+        "Deletes the 'password' field from the object at runtime",
+        "Makes 'password' optional",
+        "Picks only the 'password' property"
+      ],
+      "answer": "Constructs a type with all properties of User except 'password'",
+      "explanation": "`Omit<T, K>` removes the specified keys at the type level (commonly used for public API responses).",
+      "category": "types-generics",
+      "difficulty": "easy"
+    }
+  ]
+}

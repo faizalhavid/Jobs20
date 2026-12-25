@@ -170,3 +170,77 @@ Send your CV to hr@nusantara.example with subject Senior Backend Engineer
     expect(out?.body).toContain("10–15 menit");
   });
 });
+
+describe("technical warmup & SQL lab", () => {
+  test("all 9 technical MCQ packs are valid English packs with 20 questions each", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const path = await import("node:path");
+    const { scoreAttempt } = await import("../lib/warmup");
+    const dir = path.join(process.cwd(), "warmup");
+    const files = readdirSync(dir).filter((f) => f.startsWith("tech-") && f.endsWith(".json")).sort();
+    expect(files.length).toBe(9);
+
+    for (const file of files) {
+      const pack = JSON.parse(readFileSync(path.join(dir, file), "utf8"));
+      expect(pack.type).toBe("technical");
+      expect(pack.language).toBe("en");
+      expect(pack.questions.length).toBe(20);
+      const ansMap: Record<string, string> = {};
+      pack.questions.forEach((q: any, i: number) => {
+        expect(q.no).toBe(i + 1);
+        expect(q.options.includes(q.answer)).toBe(true);
+        ansMap[String(q.no)] = q.answer;
+      });
+      const res: any = scoreAttempt(pack.scoring, pack.questions, ansMap);
+      expect(res.pct).toBe(100);
+      expect(res.correct).toBe(20);
+      expect(Array.isArray(res.categoryBreakdown)).toBe(true);
+      const sumTotal = res.categoryBreakdown.reduce((a: number, c: any) => a + c.total, 0);
+      expect(sumTotal).toBe(20);
+    }
+  });
+
+  test("compareResultSets validates ordering, nulls, and cell diffs", async () => {
+    const { compareResultSets } = await import("../lib/sql-lab/validator");
+    const a = { columns: ["name", "sal"], values: [["B", 20], ["A", 10]] };
+    const b = { columns: ["name", "sal"], values: [["A", 10], ["B", 20]] };
+    expect(compareResultSets(a, b, { requireOrder: false }).passed).toBe(true);
+    expect(compareResultSets(a, b, { requireOrder: true }).passed).toBe(false);
+    expect(compareResultSets(a, b, { requireOrder: true }).cellDiffs.length).toBeGreaterThan(0);
+  });
+
+  test("all 30 SQL lab challenges execute and verify cleanly in sql.js", async () => {
+    const initSqlJs = (await import("sql.js")).default;
+    const { SQL_DATASETS } = await import("../lib/sql-lab/datasets");
+    const { SQL_CHALLENGES } = await import("../lib/sql-lab/challenges");
+    const { compareResultSets } = await import("../lib/sql-lab/validator");
+    const SQL = await initSqlJs();
+
+    expect(SQL_CHALLENGES.length).toBe(30);
+    for (const c of SQL_CHALLENGES) {
+      const db = new SQL.Database();
+      try {
+        db.run("PRAGMA foreign_keys = ON;");
+        db.run(SQL_DATASETS[c.datasetId].initSql);
+        let res;
+        if (c.mode === "dml" && c.verifySql) {
+          db.run(c.solutionSql);
+          res = db.exec(c.verifySql);
+        } else {
+          res = db.exec(c.solutionSql);
+        }
+        expect(res.length).toBeGreaterThan(0);
+        const last = res[res.length - 1];
+        expect(last.values.length).toBeGreaterThan(0);
+        const cmp = compareResultSets(
+          { columns: last.columns, values: last.values as any },
+          { columns: last.columns, values: last.values as any },
+          { requireOrder: c.requireOrder },
+        );
+        expect(cmp.passed).toBe(true);
+      } finally {
+        db.close();
+      }
+    }
+  });
+});

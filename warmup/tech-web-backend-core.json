@@ -1,0 +1,271 @@
+{
+  "type": "technical",
+  "title": "Web, Backend & System Design Core",
+  "description": "HTTP methods/status codes, REST idempotency, Auth/JWT/OAuth, caching strategies, CAP theorem, and Git workflow.",
+  "instructions": "Choose the single best answer for each backend & system design question.",
+  "durationMinutes": 20,
+  "scoring": "correct_answer",
+  "language": "en",
+  "questions": [
+    {
+      "no": 1,
+      "prompt": "Which HTTP status code specifically indicates 'rate limit exceeded'?",
+      "options": ["429 Too Many Requests", "401 Unauthorized", "403 Forbidden", "502 Bad Gateway"],
+      "answer": "429 Too Many Requests",
+      "explanation": "APIs return 429 (often with a `Retry-After` header) when clients exceed request quotas.",
+      "category": "http-rest",
+      "difficulty": "easy"
+    },
+    {
+      "no": 2,
+      "prompt": "What is the difference between HTTP 401 and 403?",
+      "options": [
+        "401 means unauthenticated (missing/invalid credentials); 403 means authenticated but lacking permission",
+        "403 means the URL does not exist",
+        "401 means server crashed",
+        "They are interchangeable"
+      ],
+      "answer": "401 means unauthenticated (missing/invalid credentials); 403 means authenticated but lacking permission",
+      "explanation": "Remember: 401 = Who are you? 403 = I know who you are, but you aren't allowed.",
+      "category": "http-rest",
+      "difficulty": "easy"
+    },
+    {
+      "no": 3,
+      "prompt": "Which HTTP method is NOT idempotent by specification?",
+      "options": ["POST", "GET", "PUT", "DELETE"],
+      "answer": "POST",
+      "explanation": "Repeating identical PUT/DELETE/GET requests has the same server state effect; repeating POST typically creates duplicate resources unless an idempotency key is used.",
+      "category": "http-rest",
+      "difficulty": "easy"
+    },
+    {
+      "no": 4,
+      "prompt": "How is a JWT (JSON Web Token) signed payload protected?",
+      "options": [
+        "It is Base64URL-encoded and cryptographically signed (integrity), NOT encrypted by default — anyone can decode the payload",
+        "It is automatically AES-256 encrypted so clients cannot read it",
+        "It is stored only inside the browser's CSS cache",
+        "It cannot contain expiration timestamps"
+      ],
+      "answer": "It is Base64URL-encoded and cryptographically signed (integrity), NOT encrypted by default — anyone can decode the payload",
+      "explanation": "Never put secrets or passwords inside a standard JWS JWT payload.",
+      "category": "auth-security",
+      "difficulty": "easy"
+    },
+    {
+      "no": 5,
+      "prompt": "What is the 'cache-aside' (lazy loading) caching pattern?",
+      "options": [
+        "The app checks the cache first; on a miss it reads from the DB, populates the cache, and returns the data",
+        "Every write goes only to the cache and never to the DB",
+        "The DB automatically pushes every table row into the browser",
+        "The cache is only read during server startup"
+      ],
+      "answer": "The app checks the cache first; on a miss it reads from the DB, populates the cache, and returns the data",
+      "explanation": "Cache-aside is simple and resilient: if the cache is empty or down, the app still reads from the DB.",
+      "category": "caching",
+      "difficulty": "easy"
+    },
+    {
+      "no": 6,
+      "prompt": "What is a 'cache stampede' (thundering herd)?",
+      "options": [
+        "Many concurrent requests miss the same expired hot key simultaneously and overwhelm the database",
+        "Deleting unused Redis keys at midnight",
+        "Exceeding the browser localStorage quota",
+        "Returning 304 Not Modified responses"
+      ],
+      "answer": "Many concurrent requests miss the same expired hot key simultaneously and overwhelm the database",
+      "explanation": "Mitigate with request coalescing/locking, jittered TTLs, or stale-while-revalidate.",
+      "category": "caching",
+      "difficulty": "medium"
+    },
+    {
+      "no": 7,
+      "prompt": "According to the CAP theorem, during a network partition (P) a distributed data store must choose between which two guarantees?",
+      "options": ["Consistency (C) and Availability (A)", "Latency and Throughput", "SQL and NoSQL", "Authentication and Authorization"],
+      "answer": "Consistency (C) and Availability (A)",
+      "explanation": "When nodes cannot communicate (P), you either reject writes/reads to stay consistent (CP) or keep serving possibly stale responses (AP).",
+      "category": "databases-cap",
+      "difficulty": "medium"
+    },
+    {
+      "no": 8,
+      "prompt": "What is the primary purpose of an HTTP-only (`HttpOnly`) cookie?",
+      "options": [
+        "Prevents client-side JavaScript (`document.cookie`) from reading the cookie, mitigating XSS token theft",
+        "Blocks HTTPS connections",
+        "Allows cross-origin scripts to share session tokens",
+        "Compresses the cookie payload"
+      ],
+      "answer": "Prevents client-side JavaScript (`document.cookie`) from reading the cookie, mitigating XSS token theft",
+      "explanation": "Pair `HttpOnly` with `Secure` and `SameSite=Lax` (or `Strict`) for session cookies.",
+      "category": "auth-security",
+      "difficulty": "easy"
+    },
+    {
+      "no": 9,
+      "prompt": "What is the main difference between `git merge` and `git rebase`?",
+      "options": [
+        "`merge` combines histories with a merge commit; `rebase` replays commits onto a new base for a linear history",
+        "`rebase` pushes directly to production without review",
+        "`merge` deletes all local branches",
+        "They produce identical commit hashes"
+      ],
+      "answer": "`merge` combines histories with a merge commit; `rebase` replays commits onto a new base for a linear history",
+      "explanation": "Never rebase shared branches that others are actively basing work on, because rebasing rewrites commit hashes.",
+      "category": "git-workflow",
+      "difficulty": "easy"
+    },
+    {
+      "no": 10,
+      "prompt": "What is an idempotency key used for in payment APIs?",
+      "options": [
+        "Allowing clients to safely retry a POST request without double-charging the customer",
+        "Encrypting the credit card number",
+        "Increasing the HTTP timeout",
+        "Bypassing authentication"
+      ],
+      "answer": "Allowing clients to safely retry a POST request without double-charging the customer",
+      "explanation": "The server stores the result keyed by the client-supplied idempotency key and replays it on retries.",
+      "category": "system-design",
+      "difficulty": "medium"
+    },
+    {
+      "no": 11,
+      "prompt": "What does CORS (Cross-Origin Resource Sharing) enforce?",
+      "options": [
+        "A browser security policy controlling whether JS on one origin may read responses from another origin",
+        "A server firewall blocking curl requests",
+        "A TLS certificate encryption format",
+        "A database replication protocol"
+      ],
+      "answer": "A browser security policy controlling whether JS on one origin may read responses from another origin",
+      "explanation": "CORS is enforced by browsers, not by server-to-server HTTP clients.",
+      "category": "auth-security",
+      "difficulty": "easy"
+    },
+    {
+      "no": 12,
+      "prompt": "Why do high-traffic systems place a message queue (e.g., Kafka, SQS, RabbitMQ) between services?",
+      "options": [
+        "To decouple producers/consumers, smooth traffic spikes, and process slow tasks asynchronously",
+        "To eliminate all database storage",
+        "To replace DNS resolution",
+        "To make every API response synchronous"
+      ],
+      "answer": "To decouple producers/consumers, smooth traffic spikes, and process slow tasks asynchronously",
+      "explanation": "Queues improve resilience and let background workers retry transient failures without blocking users.",
+      "category": "system-design",
+      "difficulty": "easy"
+    },
+    {
+      "no": 13,
+      "prompt": "What is the difference between horizontal scaling and vertical scaling?",
+      "options": [
+        "Horizontal adds more machines/instances; vertical upgrades CPU/RAM on a single machine",
+        "Vertical adds more machines; horizontal adds more RAM",
+        "Horizontal only works with SQLite",
+        "They are synonyms"
+      ],
+      "answer": "Horizontal adds more machines/instances; vertical upgrades CPU/RAM on a single machine",
+      "explanation": "Stateless services scale horizontally cleanly behind a load balancer.",
+      "category": "system-design",
+      "difficulty": "easy"
+    },
+    {
+      "no": 14,
+      "prompt": "What does a `502 Bad Gateway` error usually indicate?",
+      "options": [
+        "A reverse proxy/gateway received an invalid or failed response from an upstream server",
+        "The user typed the wrong password",
+        "The JSON body is missing a field",
+        "The browser is offline"
+      ],
+      "answer": "A reverse proxy/gateway received an invalid or failed response from an upstream server",
+      "explanation": "Check upstream app logs, health checks, or crashed worker processes.",
+      "category": "http-rest",
+      "difficulty": "easy"
+    },
+    {
+      "no": 15,
+      "prompt": "What is eventual consistency in distributed databases?",
+      "options": [
+        "If no new updates occur, all replicas will converge to the same value after a short replication delay",
+        "Data is permanently lost after 5 minutes",
+        "Every read blocks until every replica on Earth agrees",
+        "Writes are disallowed after midnight"
+      ],
+      "answer": "If no new updates occur, all replicas will converge to the same value after a short replication delay",
+      "explanation": "Read replicas and distributed caches typically trade strict instant consistency for lower latency and higher availability.",
+      "category": "databases-cap",
+      "difficulty": "medium"
+    },
+    {
+      "no": 16,
+      "prompt": "Which HTTP status code means a request succeeded and created a new resource?",
+      "options": ["201 Created", "200 OK", "204 No Content", "301 Moved Permanently"],
+      "answer": "201 Created",
+      "explanation": "201 Created is standard for successful POST creation endpoints (often paired with a `Location` header).",
+      "category": "http-rest",
+      "difficulty": "easy"
+    },
+    {
+      "no": 17,
+      "prompt": "What does `Cache-Control: private, max-age=60` tell browsers and CDNs?",
+      "options": [
+        "Only the user's browser may cache the response for 60 seconds; shared CDNs must NOT cache it",
+        "Any public CDN may cache it for 60 minutes",
+        "Never cache the response anywhere",
+        "Delete cookies after 60 seconds"
+      ],
+      "answer": "Only the user's browser may cache the response for 60 seconds; shared CDNs must NOT cache it",
+      "explanation": "Use `private` for user-specific responses so one user's data is never served to another from a shared edge cache.",
+      "category": "caching",
+      "difficulty": "medium"
+    },
+    {
+      "no": 18,
+      "prompt": "What is the purpose of a health check endpoint like `/healthz` or `/ready`?",
+      "options": [
+        "Allow load balancers and orchestrators to detect unhealthy instances and stop routing traffic to them",
+        "Serve marketing analytics",
+        "Trigger database migrations on every call",
+        "Expose environment variables for debugging"
+      ],
+      "answer": "Allow load balancers and orchestrators to detect unhealthy instances and stop routing traffic to them",
+      "explanation": "Keep liveness checks lightweight and readiness checks aware of critical dependencies (like DB connectivity).",
+      "category": "system-design",
+      "difficulty": "easy"
+    },
+    {
+      "no": 19,
+      "prompt": "What is the difference between `git revert` and `git reset --hard`?",
+      "options": [
+        "`git revert` creates a new commit undoing changes (safe for shared branches); `git reset --hard` rewrites history and discards working changes",
+        "`git revert` deletes the repository",
+        "`git reset --hard` is safe to run on `main` after pushing",
+        "They are identical"
+      ],
+      "answer": "`git revert` creates a new commit undoing changes (safe for shared branches); `git reset --hard` rewrites history and discards working changes",
+      "explanation": "Prefer `git revert` for undoing commits that have already been pushed.",
+      "category": "git-workflow",
+      "difficulty": "easy"
+    },
+    {
+      "no": 20,
+      "prompt": "What does database connection pooling solve in serverless or high-concurrency backends?",
+      "options": [
+        "Reuses open database connections instead of paying TCP/TLS/auth setup cost and exhausting max_connections on every request",
+        "Encrypts SQL tables automatically",
+        "Compresses query result rows",
+        "Eliminates the need for indexes"
+      ],
+      "answer": "Reuses open database connections instead of paying TCP/TLS/auth setup cost and exhausting max_connections on every request",
+      "explanation": "That's why Neon provides a pooled `DATABASE_URL` for runtime queries and a direct URL for migrations.",
+      "category": "databases-cap",
+      "difficulty": "medium"
+    }
+  ]
+}

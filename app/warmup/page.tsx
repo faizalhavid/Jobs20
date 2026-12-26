@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CardsSkeleton, EmptyState, Notice, PageHeaderSkeleton } from "../components/ui";
+import { CardsSkeleton, EmptyState, Notice } from "../components/ui";
 
 type Test = {
   id: string;
@@ -17,10 +17,11 @@ type Test = {
   lastAttempt: { createdAt: string; result: string } | null;
 };
 
+type CategoryTab = "all" | "labs" | "technical" | "iq" | "psychological";
 type TechFocus = "all" | "sql" | "dsa" | "js" | "python" | "go" | "java" | "php" | "csharp" | "backend";
 
 const TECH_FOCUS_OPTIONS: { key: TechFocus; label: string; match: (slug: string) => boolean }[] = [
-  { key: "all", label: "All Technical", match: () => true },
+  { key: "all", label: "All technical topics", match: () => true },
   { key: "sql", label: "SQL", match: (s) => s.includes("sql") },
   { key: "dsa", label: "Data Structures", match: (s) => s.includes("dsa") },
   { key: "js", label: "JS / TypeScript", match: (s) => s.includes("javascript") },
@@ -33,15 +34,19 @@ const TECH_FOCUS_OPTIONS: { key: TechFocus; label: string; match: (slug: string)
 ];
 
 const FOCUS_KEY = "job20:warmup-tech-focus";
-const TYPE_LABEL: Record<string, string> = { iq: "IQ", psychological: "Psychological", technical: "Technical" };
-const TYPE_HEADING: Record<string, string> = { iq: "IQ / Cognitive", psychological: "Psychological", technical: "Technical" };
+const TYPE_HEADING: Record<string, string> = {
+  technical: "Technical quizzes",
+  iq: "IQ & cognitive",
+  psychological: "Psychological & work style",
+};
 
 export default function WarmupPage() {
   const [tests, setTests] = useState<Test[]>([]);
-  const [filter, setFilter] = useState("all");
+  const [tab, setTab] = useState<CategoryTab>("all");
   const [techFocus, setTechFocus] = useState<TechFocus>("all");
   const [query, setQuery] = useState("");
   const [sqlLabSolved, setSqlLabSolved] = useState<{ solved: number; total: number }>({ solved: 0, total: 30 });
+  const [codeLabSolved, setCodeLabSolved] = useState<{ solved: number; total: number }>({ solved: 0, total: 18 });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
@@ -65,6 +70,15 @@ export default function WarmupPage() {
         }
       })
       .catch(() => {});
+
+    fetch("/api/warmup/code-lab")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.solvedIds)) {
+          setCodeLabSolved({ solved: d.solvedIds.length, total: d.total ?? 18 });
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const chooseTechFocus = (k: TechFocus) => {
@@ -72,13 +86,20 @@ export default function WarmupPage() {
     try { localStorage.setItem(FOCUS_KEY, k); } catch { /* ignore */ }
   };
 
-  const focusMatcher = TECH_FOCUS_OPTIONS.find((o) => o.key === techFocus)?.match ?? (() => true);
+  const resetFilters = () => {
+    setTab("all");
+    setQuery("");
+    chooseTechFocus("all");
+  };
 
+  const focusMatcher = TECH_FOCUS_OPTIONS.find((o) => o.key === techFocus)?.match ?? (() => true);
   const normalizedQuery = query.trim().toLowerCase();
 
-  const visibleTests = tests.filter((x) => {
-    if (x.slug === "sql-lab-interactive") return false; // shown as featured hero card
-    if (filter !== "all" && x.type !== filter) return false;
+  const nonLabTests = tests.filter((t) => t.slug !== "sql-lab-interactive" && t.slug !== "code-lab-interactive");
+
+  const visibleTests = nonLabTests.filter((x) => {
+    if (tab === "labs") return false;
+    if (tab !== "all" && x.type !== tab) return false;
     if (x.type === "technical" && !focusMatcher(x.slug)) return false;
     if (normalizedQuery) {
       const hay = `${x.title} ${x.description ?? ""} ${x.slug}`.toLowerCase();
@@ -87,21 +108,26 @@ export default function WarmupPage() {
     return true;
   });
 
-  const groups = ["technical", "iq", "psychological"]
+  const groups = (["technical", "iq", "psychological"] as const)
     .map((t) => ({ type: t, items: visibleTests.filter((x) => x.type === t) }))
-    .filter((g) => g.items.length);
+    .filter((g) => g.items.length > 0);
 
-  const showSqlLabHero =
-    (filter === "all" || filter === "technical") &&
-    (techFocus === "all" || techFocus === "sql") &&
+  const showSqlLab =
+    (tab === "all" || tab === "labs" || tab === "technical") &&
+    (tab === "labs" || techFocus === "all" || techFocus === "sql") &&
     (!normalizedQuery || "interactive sql lab sqlite".includes(normalizedQuery));
 
-  const warmupStats = (() => {
-    const nonLab = tests.filter((t) => t.slug !== "sql-lab-interactive");
-    const totalAttempts = nonLab.reduce((sum, t) => sum + (t._count?.attempts ?? 0), 0);
+  const showCodeLab =
+    (tab === "all" || tab === "labs" || tab === "technical") &&
+    (tab === "labs" || techFocus === "all" || techFocus === "js" || techFocus === "python" || techFocus === "dsa") &&
+    (!normalizedQuery || "logical coding lab hackerrank javascript python".includes(normalizedQuery));
+
+  const hasLabSection = showSqlLab || showCodeLab;
+
+  const stats = (() => {
     const pctScores: number[] = [];
     let latest: { slug: string; title: string; ts: number } | null = null;
-    for (const t of nonLab) {
+    for (const t of nonLabTests) {
       if (!t.lastAttempt) continue;
       const ts = new Date(t.lastAttempt.createdAt).getTime();
       if (!latest || ts > latest.ts) latest = { slug: t.slug, title: t.title, ts };
@@ -111,194 +137,208 @@ export default function WarmupPage() {
       } catch { /* ignore */ }
     }
     const avgPct = pctScores.length ? Math.round(pctScores.reduce((a, b) => a + b, 0) / pctScores.length) : null;
-    const practicedCount = nonLab.filter((t) => t._count.attempts > 0).length;
-    return { totalAttempts, avgPct, practicedCount, packCount: nonLab.length, latest };
+    const practicedCount = nonLabTests.filter((t) => t._count.attempts > 0).length;
+    return { avgPct, practicedCount, packCount: nonLabTests.length, latest };
   })();
 
   const lastPct = (t: Test) => {
     try {
       const r = JSON.parse(t.lastAttempt?.result ?? "{}");
-      return r.pct != null ? `${r.pct}%` : r.breakdown?.[0] ? `${r.breakdown[0].trait}: ${r.breakdown[0].score}` : null;
+      if (r.pct != null) return `${r.pct}%`;
+      if (r.breakdown?.[0]) return `${r.breakdown[0].trait}`;
+      return null;
     } catch {
       return null;
     }
   };
 
+  const hasActiveFilter = tab !== "all" || techFocus !== "all" || normalizedQuery.length > 0;
+  const sqlPct = Math.round((sqlLabSolved.solved / Math.max(1, sqlLabSolved.total)) * 100);
+  const codePct = Math.round((codeLabSolved.solved / Math.max(1, codeLabSolved.total)) * 100);
+
   return (
-    <main className="page-enter">
-      <div className="page-header">
-        <div className="page-header-main">
+    <main className="page-enter warmup-hub">
+      <header className="warmup-hub-header">
+        <div>
           <h1 className="page-title">Warmup</h1>
           <p className="page-subtitle">
-            Practice interactive SQL, technical language fundamentals, data structures, IQ, and psychological tests — zero AI cost, instant scoring.
+            Interactive SQL &amp; coding labs plus timed technical, IQ, and HR practice.
           </p>
         </div>
-        <div className="filter-row" aria-label="Warmup test filters">
-          {([
-            ["all", "All"],
-            ["technical", "Technical"],
-            ["iq", "IQ"],
-            ["psychological", "Psychological"],
-          ] as const).map(([k, l]) => (
-            <button
-              key={k}
-              type="button"
-              className={`filter-chip${filter === k ? " is-active" : ""}`}
-              onClick={() => setFilter(k)}
-            >
-              {l}
-            </button>
-          ))}
-        </div>
-      </div>
+        {!loading && (
+          <div className="warmup-inline-status">
+            <span className="meta tabular">
+              SQL <strong className="warmup-inline-num">{sqlLabSolved.solved}/{sqlLabSolved.total}</strong>
+            </span>
+            <span className="warmup-inline-dot" aria-hidden="true" />
+            <span className="meta tabular">
+              Coding <strong className="warmup-inline-num">{codeLabSolved.solved}/{codeLabSolved.total}</strong>
+            </span>
+            <span className="warmup-inline-dot" aria-hidden="true" />
+            <span className="meta tabular">
+              Quizzes <strong className="warmup-inline-num">{stats.practicedCount}/{stats.packCount}</strong>
+              {stats.avgPct != null ? ` (${stats.avgPct}%)` : ""}
+            </span>
+            {stats.latest && (
+              <Link href={`/warmup/${stats.latest.slug}`} className="btn btn-ghost btn-sm">
+                Resume last →
+              </Link>
+            )}
+          </div>
+        )}
+      </header>
 
       {error && <div className="mb-16"><Notice tone="danger">{error}</Notice></div>}
 
-      {!loading && (
-        <section className="stats-grid mb-16" aria-label="Warmup progress summary">
-          <div className="panel stat-card">
-            <div className="panel-body">
-              <div className="stat-label">SQL Lab</div>
-              <div className="stat-value tabular">{sqlLabSolved.solved}/{sqlLabSolved.total}</div>
-              <div className="stat-hint">Interactive challenges solved</div>
-            </div>
-          </div>
-          <div className="panel stat-card">
-            <div className="panel-body">
-              <div className="stat-label">Avg. quiz score</div>
-              <div className="stat-value tabular">{warmupStats.avgPct != null ? `${warmupStats.avgPct}%` : "—"}</div>
-              <div className="stat-hint">Latest objective pack scores</div>
-            </div>
-          </div>
-          <div className="panel stat-card">
-            <div className="panel-body">
-              <div className="stat-label">Packs practiced</div>
-              <div className="stat-value tabular">{warmupStats.practicedCount}/{warmupStats.packCount}</div>
-              <div className="stat-hint">{warmupStats.totalAttempts} total attempt{warmupStats.totalAttempts === 1 ? "" : "s"}</div>
-            </div>
-          </div>
-          <div className="panel stat-card">
-            <div className="panel-body">
-              <div className="stat-label">Jump back in</div>
-              <div className="stat-hint" style={{ marginTop: 8, minHeight: 28 }}>
-                {warmupStats.latest ? warmupStats.latest.title : "Interactive SQL Lab"}
-              </div>
-              <Link
-                href={warmupStats.latest ? `/warmup/${warmupStats.latest.slug}` : "/warmup/sql-lab"}
-                className="btn btn-secondary btn-sm mt-8"
-              >
-                {warmupStats.latest ? "Continue" : "Start SQL Lab"}
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {!loading && (
-        <div className="mb-16" style={{ maxWidth: 380 }}>
-          <input
-            type="search"
-            className="input"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search warmup packs (e.g. SQL, Go, DISC, DSA)…"
-            aria-label="Search warmup packs"
-          />
-        </div>
-      )}
-
-      {!loading && showSqlLabHero && (
-        <section className="panel sql-lab-hero mb-16">
-          <div className="panel-body sql-lab-hero-body">
-            <div>
-              <div className="sql-lab-meta-row">
-                <span className="badge badge-ok">Interactive · SQLite WASM</span>
-                <span className="meta tabular">
-                  <strong>{sqlLabSolved.solved}</strong>/{sqlLabSolved.total} solved
-                </span>
-              </div>
-              <h2 className="sql-lab-hero-title">Interactive SQL Lab</h2>
-              <p className="muted small" style={{ marginTop: 6, maxWidth: 640, lineHeight: 1.6 }}>
-                Write and execute real SQL queries against 3 realistic datasets right in your browser — with a live Schema Explorer, expected-output diff checker, <code>EXPLAIN QUERY PLAN</code>, and progressive hints.
-              </p>
-            </div>
-            <div className="sql-lab-hero-cta">
-              <Link href="/warmup/sql-lab" className="btn btn-primary">
-                {sqlLabSolved.solved > 0 ? "Continue SQL Lab" : "Open SQL Lab"}
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {!loading && (filter === "all" || filter === "technical") && (
-        <div className="tech-subfilter-row mb-16" aria-label="Technical topic and language filters">
-          {TECH_FOCUS_OPTIONS.map((o) => (
+      {/* Single unified control bar — eliminates double pill rows & orphaned search */}
+      <div className="warmup-toolbar" role="region" aria-label="Warmup filters">
+        <div className="warmup-tabs" role="tablist" aria-label="Category filter">
+          {([
+            ["all", "All"],
+            ["labs", "Labs"],
+            ["technical", "Technical"],
+            ["iq", "IQ"],
+            ["psychological", "Psych"],
+          ] as const).map(([k, label]) => (
             <button
-              key={o.key}
+              key={k}
               type="button"
-              className={`filter-chip${techFocus === o.key ? " is-active" : ""}`}
-              onClick={() => chooseTechFocus(o.key)}
+              role="tab"
+              aria-selected={tab === k}
+              className={`warmup-tab${tab === k ? " is-active" : ""}`}
+              onClick={() => setTab(k)}
             >
-              {o.label}
+              {label}
             </button>
           ))}
         </div>
-      )}
+
+        <div className="warmup-toolbar-right">
+          {(tab === "all" || tab === "technical") && (
+            <select
+              className="input warmup-topic-select"
+              aria-label="Filter technical topic"
+              value={techFocus}
+              onChange={(e) => chooseTechFocus(e.target.value as TechFocus)}
+            >
+              {TECH_FOCUS_OPTIONS.map((o) => (
+                <option key={o.key} value={o.key}>{o.label}</option>
+              ))}
+            </select>
+          )}
+          <input
+            type="search"
+            className="input warmup-search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search…"
+            aria-label="Search warmup packs"
+          />
+          {hasActiveFilter && (
+            <button type="button" className="btn btn-ghost btn-sm" onClick={resetFilters}>
+              Reset
+            </button>
+          )}
+        </div>
+      </div>
 
       {loading ? (
-        <div style={{ marginBottom: 20 }}>
-          <PageHeaderSkeleton />
-          <CardsSkeleton count={6} />
-        </div>
-      ) : groups.length === 0 && !showSqlLabHero && !error ? (
+        <CardsSkeleton count={4} />
+      ) : !hasLabSection && groups.length === 0 && !error ? (
         <EmptyState
-          title="No warmup tests available"
-          text="No matching test packs were found for this filter."
+          title="No matching warmup items"
+          text="Try clearing the search query or switching back to all topics."
           action={
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => { setFilter("all"); chooseTechFocus("all"); }}
-            >
-              Show all tests
+            <button type="button" className="btn btn-secondary btn-sm" onClick={resetFilters}>
+              Show all warmup
             </button>
           }
         />
       ) : (
-        groups.map((g) => (
-          <section key={g.type} style={{ marginBottom: 28 }}>
-            <h2 className="section-title" style={{ marginBottom: 12 }}>{TYPE_HEADING[g.type] ?? g.type} ({g.items.length})</h2>
-            <div className="warmup-grid">
-              {g.items.map((t) => (
-                <div key={t.id} className="panel warmup-card">
-                  <div className="panel-body" style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                    <div className="warmup-card-top">
-                      <span className={`badge ${t.type === "iq" ? "badge-muted" : ""}`}>{TYPE_LABEL[t.type] ?? t.type}</span>
-                      <span className="meta">
-                        {t.scoring === "profile" ? "Trait profile" : t.scoring === "keyed" ? "Keyed answers" : "Scored"}
-                        {t.language ? ` · ${t.language.toUpperCase()}` : ""}
+        <div className="stack" style={{ gap: 28 }}>
+          {hasLabSection && (
+            <section aria-label="Interactive labs">
+              <div className="warmup-section-head">
+                <h2 className="section-title">Interactive labs</h2>
+                <span className="meta">Hands-on browser sandboxes</span>
+              </div>
+              <div className="warmup-labs-grid">
+                {showSqlLab && (
+                  <Link href="/warmup/sql-lab" className="panel warmup-lab-tile">
+                    <div className="warmup-lab-tile-top">
+                      <span className="warmup-lab-title">Interactive SQL Lab</span>
+                      <span className="meta tabular">{sqlLabSolved.solved}/{sqlLabSolved.total} solved</span>
+                    </div>
+                    <p className="warmup-lab-desc">
+                      Query 3 real schemas in SQLite WASM with Schema Explorer, diff check, and <code>EXPLAIN QUERY PLAN</code>.
+                    </p>
+                    <div className="warmup-lab-foot">
+                      <div className="warmup-mini-track" aria-hidden="true">
+                        <span className="warmup-mini-fill" style={{ width: `${sqlPct}%` }} />
+                      </div>
+                      <span className="warmup-lab-cta">
+                        {sqlLabSolved.solved > 0 ? "Continue" : "Open lab"} →
                       </span>
                     </div>
-                    <h3 className="warmup-title">{t.title}</h3>
-                    <p className="warmup-desc">{t.description}</p>
-                    <div className="warmup-facts">
-                      <span className="warmup-fact"><strong className="tabular">{t.questionCount}</strong> questions</span>
-                      <span className="warmup-fact">{t.durationMinutes ? <><strong className="tabular">{t.durationMinutes}</strong> min</> : "Untimed"}</span>
-                      <span className="warmup-fact"><strong className="tabular">{t._count.attempts}</strong> attempt{t._count.attempts === 1 ? "" : "s"}</span>
+                  </Link>
+                )}
+                {showCodeLab && (
+                  <Link href="/warmup/code-lab" className="panel warmup-lab-tile">
+                    <div className="warmup-lab-tile-top">
+                      <span className="warmup-lab-title">Logical Coding Lab</span>
+                      <span className="meta tabular">{codeLabSolved.solved}/{codeLabSolved.total} solved</span>
                     </div>
-                    <div className="warmup-foot">
-                      <span className="warmup-last">{lastPct(t) ? <>Last: <strong>{lastPct(t)}</strong></> : "Not tried yet"}</span>
-                      <Link className="btn btn-primary btn-sm" href={`/warmup/${t.slug}`}>
-                        {t._count.attempts ? "Practice again" : "Start warmup"}
-                      </Link>
+                    <p className="warmup-lab-desc">
+                      Solve 18 logic &amp; fundamental problems in JavaScript or Python WASM with hidden edge-case tests.
+                    </p>
+                    <div className="warmup-lab-foot">
+                      <div className="warmup-mini-track" aria-hidden="true">
+                        <span className="warmup-mini-fill" style={{ width: `${codePct}%` }} />
+                      </div>
+                      <span className="warmup-lab-cta">
+                        {codeLabSolved.solved > 0 ? "Continue" : "Open lab"} →
+                      </span>
                     </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        ))
+                  </Link>
+                )}
+              </div>
+            </section>
+          )}
+
+          {groups.map((g) => (
+            <section key={g.type} aria-label={TYPE_HEADING[g.type]}>
+              <div className="warmup-section-head">
+                <h2 className="section-title">{TYPE_HEADING[g.type] ?? g.type}</h2>
+                <span className="meta tabular">{g.items.length} pack{g.items.length === 1 ? "" : "s"}</span>
+              </div>
+              <div className="panel warmup-list-panel">
+                {g.items.map((t) => {
+                  const score = lastPct(t);
+                  return (
+                    <Link key={t.id} href={`/warmup/${t.slug}`} className="warmup-row">
+                      <div className="warmup-row-main">
+                        <div className="warmup-row-title-line">
+                          <span className="warmup-row-title">{t.title}</span>
+                          {t.language && <span className="warmup-lang-tag">{t.language.toUpperCase()}</span>}
+                        </div>
+                        {t.description && <p className="warmup-row-desc">{t.description}</p>}
+                      </div>
+                      <div className="warmup-row-meta">
+                        <span className="meta tabular">
+                          {t.questionCount} Q · {t.durationMinutes ? `${t.durationMinutes} min` : "Untimed"}
+                        </span>
+                        {score && <span className="warmup-score-tag tabular">{score}</span>}
+                        <span className="warmup-row-action">
+                          {t._count.attempts ? "Retry" : "Start"} →
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
       )}
     </main>
   );

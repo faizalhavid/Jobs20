@@ -243,4 +243,45 @@ describe("technical warmup & SQL lab", () => {
       }
     }
   });
+
+  test("all 18 coding lab JS reference solutions pass every sample & hidden test", async () => {
+    const { CODE_CHALLENGES } = await import("../lib/code-lab/challenges");
+    const { tokenizeCode } = await import("../lib/code-lab/highlight");
+    expect(CODE_CHALLENGES.length).toBe(18);
+
+    for (const c of CODE_CHALLENGES) {
+      expect(c.sampleTests.length).toBeGreaterThan(0);
+      expect(c.hiddenTests.length).toBeGreaterThan(0);
+      expect(tokenizeCode(c.referenceSolution.javascript, "javascript").length).toBeGreaterThan(0);
+      expect(tokenizeCode(c.referenceSolution.python, "python").length).toBeGreaterThan(0);
+
+      const factory = new Function(
+        `"use strict";\n${c.referenceSolution.javascript}\n;return ${c.functionName};`,
+      );
+      const fn = factory();
+      expect(typeof fn).toBe("function");
+
+      for (const tc of [...c.sampleTests, ...c.hiddenTests]) {
+        const clonedArgs = JSON.parse(JSON.stringify(tc.args));
+        const actual = fn(...clonedArgs);
+        expect(actual).toEqual(tc.expected);
+      }
+    }
+  });
+
+  test("coding lab worker sandboxes harden postMessage, network/worker APIs, and hidden tests", async () => {
+    const { JS_WORKER_SRC, PY_WORKER_SRC } = await import("../lib/code-lab/runner");
+    for (const src of [JS_WORKER_SRC, PY_WORKER_SRC]) {
+      expect(src).toContain("self.postMessage = __blocked");
+      expect(src).toContain("self.fetch = __blocked");
+      expect(src).toContain("self.Worker = function () { __blocked(); }");
+      expect(src).toContain("self.EventSource = function () { __blocked(); }");
+      expect(src).toContain("self.BroadcastChannel = function () { __blocked(); }");
+      expect(src).toContain("runId");
+    }
+    expect(JS_WORKER_SRC).toContain("sendBeacon");
+    expect(JS_WORKER_SRC).toContain("structuredClone");
+    expect(PY_WORKER_SRC).toContain("def __strict_eq(a, b):");
+    expect(PY_WORKER_SRC).toContain("isinstance(a, bool) != isinstance(b, bool)");
+  });
 });
